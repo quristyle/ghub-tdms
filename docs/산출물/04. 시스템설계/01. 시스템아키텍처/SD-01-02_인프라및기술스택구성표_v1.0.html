@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SD-01-02 인프라 및 기술 스택 구성표 (Infrastructure &amp; Tech Stack Specification) — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 16mm 14mm 16mm 14mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.8pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1080px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id { font-family: "Noto Sans Mono CJK KR", monospace; font-size: 11pt; font-weight: 700; background: rgba(255,255,255,0.16); padding: 3px 10px; border-radius: 4px; }
+h1 { font-size: 18pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 13pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 22px 0 10px 0; }
+h3 { font-size: 10.5pt; color: #2c4a75; margin: 15px 0 6px 0; }
+h4 { font-size: 9.8pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 6px 0 9px 0; }
+ul, ol { margin: 5px 0 10px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 16px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.4pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 9px 14px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 8px 0 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 8px;
+  border: 1px solid #1B365D;
+  white-space: nowrap;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.7pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 4px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 180px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 10px 0 14px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 8pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.8pt;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 24px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 8pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">04. 시스템설계 표준 산출물</div>
+      </div>
+      <div class="doc-id">SD-01-02 · v1.0</div>
+    </div>
+    <h1>인프라 및 기술 스택 구성표 (Infrastructure &amp; Tech Stack Specification)</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>SD-01-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전</strong></td><td style="text-align:left"><code>v1.0</code></td></tr><tr><td style="text-align:left"><strong>작성 기준일</strong></td><td style="text-align:left">2026-12-01</td></tr><tr><td style="text-align:left"><strong>최종 산출물 형식</strong></td><td style="text-align:left">Excel (<code>.xlsx</code>) / PDF (<code>.pdf</code>) 병행</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>04. 시스템설계 &gt; 01. 시스템아키텍처</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 서버 및 컨테이너 인프라 구성</h2>
+<h3>1.1 호스트 및 컨테이너 노드 사양</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">구분</th><th style="text-align:left">컴포넌트 / 컨테이너명</th><th style="text-align:left">베이스 이미지 / OS</th><th style="text-align:left">바인딩 포트 / 네트워크</th><th style="text-align:left">역할 및 비고</th></tr></thead><tbody><tr><td style="text-align:left"><strong>운영 호스트</strong></td><td style="text-align:left"><code>han</code> (운영 서버)</td><td style="text-align:left">Ubuntu 24.04 LTS (x86_64)</td><td style="text-align:left">외부 <code>443/tcp</code>, <code>80/tcp</code></td><td style="text-align:left">호스트 Nginx(TLS 종단), PostgreSQL 16, Docker Engine, GitHub Self-Hosted Runner(<code>tdms</code>)</td></tr><tr><td style="text-align:left"><strong>호스트 DB</strong></td><td style="text-align:left">PostgreSQL 16.15</td><td style="text-align:left">Ubuntu PGDG 패키지</td><td style="text-align:left"><code>31015/tcp</code> (<code>host.docker.internal:31015</code>)</td><td style="text-align:left">주 데이터·세션·작업큐·감사로그 저장소 (<code>ghub_tdms</code> DB/스키마). 운영 전환 시 접근 IP 제한 권고</td></tr><tr><td style="text-align:left"><strong>컨테이너 1</strong></td><td style="text-align:left"><code>web</code> (<code>ghub-tdms-web</code>)</td><td style="text-align:left"><code>nginx:1.28-alpine</code></td><td style="text-align:left"><code>127.0.0.1:5570 → 8080</code></td><td style="text-align:left">Vue SPA 정적 서빙, <code>/api/</code> 프록시(동적 DNS <code>resolve</code>), <code>/_blob/</code> internal 커널 <code>sendfile</code> 직송</td></tr><tr><td style="text-align:left"><strong>컨테이너 2</strong></td><td style="text-align:left"><code>api</code> (<code>ghub-tdms-api</code>)</td><td style="text-align:left"><code>node:22-bookworm-slim</code></td><td style="text-align:left">내부 <code>8080</code> (호스트 포트 미개방)</td><td style="text-align:left">Fastify 5 REST API 서버, 세션·권한·감사·업로드 스트리밍, UID 1000(<code>node</code>), Healthcheck 20s</td></tr><tr><td style="text-align:left"><strong>컨테이너 3</strong></td><td style="text-align:left"><code>worker</code> (<code>ghub-tdms-worker</code>)</td><td style="text-align:left"><code>python:3.12-slim-bookworm</code></td><td style="text-align:left">포트 없음 (DB <code>LISTEN</code> 기반)</td><td style="text-align:left">DWG/DXF→PDF 변환, 엑셀 전량 내보내기, 반출 Zip 빌드, DB/Blob 백업, UID 1000(<code>tdms</code>), <code>replicas: 1</code>(확장 가능)</td></tr></tbody></table></div>
+<h3>1.2 포트 및 네트워크 매트릭스</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">출발지</th><th style="text-align:left">목적지</th><th style="text-align:left">프로토콜 / 포트</th><th style="text-align:left">암호화</th><th style="text-align:left">용도</th></tr></thead><tbody><tr><td style="text-align:left">사용자 브라우저</td><td style="text-align:left">호스트 Nginx</td><td style="text-align:left">HTTPS <code>443</code> / HTTP <code>80</code>(→443)</td><td style="text-align:left">TLS 1.2/1.3 (Let&#x27;s Encrypt, HSTS 1년)</td><td style="text-align:left">웹 접속, API 호출, 파일 다운로드, SSE</td></tr><tr><td style="text-align:left">호스트 Nginx</td><td style="text-align:left"><code>web</code> 컨테이너 Nginx</td><td style="text-align:left">HTTP <code>127.0.0.1:5570</code></td><td style="text-align:left">로컬 루프백</td><td style="text-align:left">리버스 프록시 (<code>proxy_buffering off</code>, 300s 타임아웃, 최대 2GB 업로드)</td></tr><tr><td style="text-align:left"><code>web</code> 컨테이너</td><td style="text-align:left"><code>api</code> 컨테이너</td><td style="text-align:left">HTTP <code>api:8080</code> (Docker 브리지)</td><td style="text-align:left">컨테이너 내부망</td><td style="text-align:left"><code>/api/</code> → <code>/</code> 프리픽스 제거 프록시, <code>X-Request-Id</code> 전달</td></tr><tr><td style="text-align:left"><code>api</code> / <code>worker</code> 컨테이너</td><td style="text-align:left">호스트 PostgreSQL</td><td style="text-align:left">TCP <code>host.docker.internal:31015</code></td><td style="text-align:left">호스트 게이트웨이</td><td style="text-align:left">SQL 쿼리, <code>LISTEN/NOTIFY</code>, <code>pg_dump</code></td></tr><tr><td style="text-align:left">GitHub Actions Runner</td><td style="text-align:left">GHCR (<code>ghcr.io</code>)</td><td style="text-align:left">HTTPS <code>443</code></td><td style="text-align:left">TLS</td><td style="text-align:left">이미지 푸시(빌드 러너) / 풀(자체호스팅 러너)</td></tr></tbody></table></div>
+<hr />
+<h2>2. 계층별 기술 스택 및 라이브러리 버전 명세</h2>
+<h3>2.1 모노레포 및 빌드 도구</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">영역</th><th style="text-align:left">기술 / 패키지</th><th style="text-align:left">버전</th><th style="text-align:left">용도 및 선정 근거</th></tr></thead><tbody><tr><td style="text-align:left"><strong>런타임 (JS)</strong></td><td style="text-align:left">Node.js</td><td style="text-align:left"><code>&gt;=22</code> (개발 <code>22.20.0</code>, 운영 <code>node:22-bookworm-slim</code>)</td><td style="text-align:left">LTS, 내장 <code>fetch</code>·<code>node:crypto</code>·<code>node:zlib</code>(<code>crc32</code>) 활용</td></tr><tr><td style="text-align:left"><strong>패키지 매니저</strong></td><td style="text-align:left">pnpm</td><td style="text-align:left"><code>10.33.0</code></td><td style="text-align:left">모노레포 워크스페이스(<code>packages/*</code>), 하드링크 저장소, <code>--frozen-lockfile</code></td></tr><tr><td style="text-align:left"><strong>언어 / 컴파일러</strong></td><td style="text-align:left">TypeScript</td><td style="text-align:left"><code>^5.9.3</code></td><td style="text-align:left"><code>ES2023</code>, <code>strict</code>, <code>noUncheckedIndexedAccess</code>, <code>verbatimModuleSyntax</code></td></tr><tr><td style="text-align:left"><strong>테스트 러너</strong></td><td style="text-align:left">Vitest</td><td style="text-align:left"><code>^3.2.4</code> / <code>^3.2.7</code></td><td style="text-align:left">계약(<code>@tdms/contracts</code>), 백엔드(<code>@tdms/api</code>), 프론트엔드(<code>@tdms/web</code>) 단위 테스트</td></tr><tr><td style="text-align:left"><strong>개발 실행기</strong></td><td style="text-align:left">tsx</td><td style="text-align:left"><code>^4.20.6</code></td><td style="text-align:left">백엔드 TypeScript watch 개발 실행</td></tr></tbody></table></div>
+<h3>2.2 계약 패키지 (<code>@tdms/contracts</code>)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">패키지</th><th style="text-align:left">버전</th><th style="text-align:left">용도</th></tr></thead><tbody><tr><td style="text-align:left"><code>zod</code></td><td style="text-align:left"><code>^4.1.12</code></td><td style="text-align:left">API 요청/응답 스키마 단일 정의, <code>ErrorResponse</code>, <code>PageQuery</code>, <code>BoolParam</code>, 도메인 타입 추론</td></tr></tbody></table></div>
+<h3>2.3 백엔드 API (<code>@tdms/api</code>)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">패키지</th><th style="text-align:left">버전</th><th style="text-align:left">용도</th></tr></thead><tbody><tr><td style="text-align:left"><code>fastify</code></td><td style="text-align:left"><code>^5.6.1</code></td><td style="text-align:left">고성능 웹 프레임워크, 컴파일 기반 응답 직렬화, 훅 라이프사이클</td></tr><tr><td style="text-align:left"><code>fastify-type-provider-zod</code></td><td style="text-align:left"><code>^5.0.3</code></td><td style="text-align:left">Zod 스키마 기반 요청 검증기 및 <code>fast-json-stringify</code> 직렬화 컴파일러</td></tr><tr><td style="text-align:left"><code>fastify-plugin</code></td><td style="text-align:left"><code>^5.1.0</code></td><td style="text-align:left">Fastify 플러그인 캡슐화 제어</td></tr><tr><td style="text-align:left"><code>@fastify/cookie</code></td><td style="text-align:left"><code>^11.0.2</code></td><td style="text-align:left"><code>tdms_sid</code> 세션 쿠키 파싱 및 보안 속성 설정</td></tr><tr><td style="text-align:left"><code>@fastify/multipart</code></td><td style="text-align:left"><code>^9.2.1</code></td><td style="text-align:left">대용량 파일 스트리밍 업로드 (상한 2GB, 최대 50파일/200필드/250파트)</td></tr><tr><td style="text-align:left"><code>pg</code></td><td style="text-align:left"><code>^8.16.3</code></td><td style="text-align:left">PostgreSQL 드라이버, 커넥션 풀(<code>max=16</code>), <code>LISTEN/NOTIFY</code> 전용 클라이언트</td></tr><tr><td style="text-align:left"><code>lru-cache</code></td><td style="text-align:left"><code>^11.2.2</code></td><td style="text-align:left">인프로세스 4채널 LRU 캐시 (<code>cache_perm</code>, <code>cache_tree</code>, <code>cache_types</code>, <code>cache_menu</code>)</td></tr><tr><td style="text-align:left"><code>pino</code> / <code>pino-pretty</code></td><td style="text-align:left"><code>^9.13.1</code> / <code>^13.1.2</code></td><td style="text-align:left">구조화 JSON 로깅, 민감정보(<code>cookie</code>, <code>authorization</code>, <code>password</code>) 자동 redact</td></tr><tr><td style="text-align:left"><code>qrcode</code></td><td style="text-align:left"><code>^1.5.4</code></td><td style="text-align:left">TOTP 2차 인증 등록용 SVG QR 코드 생성</td></tr><tr><td style="text-align:left"><code>yauzl</code></td><td style="text-align:left"><code>^3.4.0</code></td><td style="text-align:left">편집기 Zip 폴더 업로드 중앙 디렉터리 지연 파싱 (반입 Zip은 자체 <code>zip.ts</code> 사용)</td></tr></tbody></table></div>
+<h3>2.4 프론트엔드 (<code>@tdms/web</code>)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">패키지</th><th style="text-align:left">버전</th><th style="text-align:left">용도</th></tr></thead><tbody><tr><td style="text-align:left"><code>vue</code></td><td style="text-align:left"><code>^3.5.22</code></td><td style="text-align:left">Composition API (<code>&lt;script setup&gt;</code>) 반응형 UI 프레임워크</td></tr><tr><td style="text-align:left"><code>vue-router</code></td><td style="text-align:left"><code>^4.6.3</code></td><td style="text-align:left">동적 메뉴 라우팅(<code>syncDynamicRoutes</code>), 라우트별 코드 스플리팅, 권한 가드</td></tr><tr><td style="text-align:left"><code>pinia</code></td><td style="text-align:left"><code>^3.0.3</code></td><td style="text-align:left">세션·권한·메뉴·레이아웃 설정 스토어 (<code>useSession</code>)</td></tr><tr><td style="text-align:left"><code>@tanstack/vue-query</code></td><td style="text-align:left"><code>^5.90.5</code></td><td style="text-align:left">서버 상태 캐싱(<code>staleTime</code> 차등화), 목록→상세 뒤로가기 즉시 복원, hover prefetch</td></tr><tr><td style="text-align:left"><code>@tanstack/vue-virtual</code></td><td style="text-align:left"><code>^3.13.12</code></td><td style="text-align:left">대량 도면 목록 가상 스크롤 (<code>DataTable.vue</code>)</td></tr><tr><td style="text-align:left"><code>vite</code> / <code>@vitejs/plugin-vue</code> / <code>vue-tsc</code></td><td style="text-align:left"><code>^7.1.9</code> / <code>^6.0.1</code> / <code>^3.1.1</code></td><td style="text-align:left">ESM 번들러(<code>vendor</code>/<code>query</code> manualChunks), Vue 타입 검증</td></tr><tr><td style="text-align:left"><code>xlsx</code> (SheetJS)</td><td style="text-align:left"><code>^0.18.5</code></td><td style="text-align:left">클라이언트 측 간이 엑셀 내보내기 (<code>lib/xlsx.ts</code>)</td></tr><tr><td style="text-align:left"><code>PDF.js</code> + <code>dms-*.js</code> (17종)</td><td style="text-align:left">정적 배포본 (<code>public/pdfjs/</code>)</td><td style="text-align:left">도면 PDF 렌더링, 도형·스탬프·회전·복사·보관 마크업 뷰어</td></tr></tbody></table></div>
+<h3>2.5 비동기 워커 (<code>tdms-worker</code>, Python 3.12)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">패키지 / 시스템 바이너리</th><th style="text-align:left">버전</th><th style="text-align:left">용도</th></tr></thead><tbody><tr><td style="text-align:left"><code>Python</code></td><td style="text-align:left"><code>&gt;=3.12</code> (<code>3.12-slim-bookworm</code>)</td><td style="text-align:left">비동기 배치 워커 런타임</td></tr><tr><td style="text-align:left"><code>psycopg[binary]</code></td><td style="text-align:left"><code>&gt;=3.2</code></td><td style="text-align:left">PostgreSQL 연결, <code>LISTEN/NOTIFY</code>, 서버 커서(<code>export_cursor</code>), <code>COPY TO STDOUT</code></td></tr><tr><td style="text-align:left"><code>openpyxl</code></td><td style="text-align:left"><code>&gt;=3.1</code></td><td style="text-align:left"><code>write_only</code> 스트리밍 대용량 엑셀 생성 및 반출 매니페스트(<code>반출목록.xlsx</code>) 작성</td></tr><tr><td style="text-align:left"><code>ezdxf</code></td><td style="text-align:left"><code>&gt;=1.3</code></td><td style="text-align:left">DXF 파싱(<code>recover</code>), 한글 글꼴 치환(<code>TDMS_KO</code>), 도면 드로잉 프론트엔드</td></tr><tr><td style="text-align:left"><code>pymupdf</code> (<code>fitz</code>)</td><td style="text-align:left"><code>&gt;=1.24</code></td><td style="text-align:left"><code>PyMuPdfBackend</code> 기반 DXF→PDF 고해상도 벡터 렌더링</td></tr><tr><td style="text-align:left"><code>pillow</code></td><td style="text-align:left"><code>&gt;=10.0</code></td><td style="text-align:left"><code>ezdxf.addons.drawing</code> 이미지 렌더링 보조 의존성</td></tr><tr><td style="text-align:left"><code>python-dotenv</code></td><td style="text-align:left"><code>&gt;=1.0</code></td><td style="text-align:left">로컬 개발 환경 <code>.env</code> 로드</td></tr><tr><td style="text-align:left"><code>GNU LibreDWG</code> (<code>dwg2dxf</code>, <code>dwglayers</code>)</td><td style="text-align:left"><code>0.13.4</code> (SHA-256 검증 소스 빌드)</td><td style="text-align:left">DWG→DXF 변환 및 원본 레이어 켜짐/얼림 상태 추출 (선택적 ODA File Converter 우선 지원)</td></tr><tr><td style="text-align:left"><code>postgresql-client-16</code> (<code>pg_dump</code>)</td><td style="text-align:left"><code>16.x</code></td><td style="text-align:left">백업 핸들러용 스키마/데이터 덤프</td></tr><tr><td style="text-align:left"><code>fonts-nanum</code> (<code>NanumGothic.ttf</code>)</td><td style="text-align:left">Debian 패키지</td><td style="text-align:left">CAD SHX 한글 글꼴 대체 렌더링</td></tr></tbody></table></div>
+<hr />
+<h2>3. 스토리지 및 볼륨 구성</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">호스트 경로</th><th style="text-align:left">컨테이너 마운트</th><th style="text-align:left">접근 권한</th><th style="text-align:left">용도 및 운영 정책</th></tr></thead><tbody><tr><td style="text-align:left"><code>/srv/tdms/blobs</code></td><td style="text-align:left"><code>api</code>: rw, <code>worker</code>: rw, <code>web</code>: <strong>ro</strong></td><td style="text-align:left">UID/GID <code>1000:1000</code></td><td style="text-align:left">Content-Addressed 파일 원천 저장소 (<code>{hex[0:2]}/{hex[2:4]}/{hex}</code>). 불변 파일, <code>refcount=0</code> 고아 파일은 GC 대상</td></tr><tr><td style="text-align:left"><code>/srv/tdms/tmp</code></td><td style="text-align:left"><code>api</code>: rw, <code>worker</code>: rw</td><td style="text-align:left">UID/GID <code>1000:1000</code></td><td style="text-align:left">멀티파트 업로드 임시 파일, DWG/DXF 변환 작업 폴더, Zip·엑셀·덤프 임시 생성 공간</td></tr><tr><td style="text-align:left"><code>/srv/tdms/backup</code></td><td style="text-align:left"><code>api</code>: rw, <code>worker</code>: rw</td><td style="text-align:left">UID/GID <code>1000:1000</code></td><td style="text-align:left"><code>backup_runs</code> 아카이브 Zip 보관 위치 (<code>BACKUP_ROOT</code>). <code>api</code>는 다운로드 및 파일 삭제 수행</td></tr><tr><td style="text-align:left"><code>/srv/tdms/.env</code></td><td style="text-align:left"><code>api</code>·<code>worker</code> <code>env_file</code></td><td style="text-align:left"><code>chmod 600</code> (<code>lee:lee</code>)</td><td style="text-align:left">운영 DB 접속 정보, <code>SESSION_SECRET</code>, 배포 <code>TAG</code> 관리 (이미지 내부 미포함)</td></tr><tr><td style="text-align:left"><code>/srv/tdms/docker-compose.yml</code></td><td style="text-align:left">호스트 운영 정본</td><td style="text-align:left"><code>0644</code></td><td style="text-align:left">CI/CD 릴리스 시 <code>deploy/docker-compose.yml</code>에서 자동 반영</td></tr><tr><td style="text-align:left"><code>/var/www/tdms-down/</code></td><td style="text-align:left">호스트 Nginx 전용 (<code>internal</code>)</td><td style="text-align:left"><code>0644</code></td><td style="text-align:left"><code>web</code> 컨테이너 다운·배포 중 503 점검 화면(<code>index.html</code>, <code>api.json</code>)</td></tr></tbody></table></div>
+<hr />
+<h2>4. PostgreSQL 16 튜닝 기준 (<code>deploy/postgresql.tuning.conf</code>)</h2>
+<p>16GB RAM / 4 vCPU / NVMe SSD 기준 권장 설정값:</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">파라미터</th><th style="text-align:left">권장값</th><th style="text-align:left">설계 근거</th></tr></thead><tbody><tr><td style="text-align:left"><code>shared_buffers</code></td><td style="text-align:left"><code>4GB</code></td><td style="text-align:left">전체 메모리의 25%, 핫 인덱스·폴더/도면 페이지 상주</td></tr><tr><td style="text-align:left"><code>effective_cache_size</code></td><td style="text-align:left"><code>12GB</code></td><td style="text-align:left">OS 페이지 캐시 포함 플래너 인덱스 스캔 유도</td></tr><tr><td style="text-align:left"><code>work_mem</code></td><td style="text-align:left"><code>32MB</code></td><td style="text-align:left">정렬·해시 조인 메모리 여유 확보 (풀 16연결 기준 안전 범위)</td></tr><tr><td style="text-align:left"><code>maintenance_work_mem</code></td><td style="text-align:left"><code>1GB</code></td><td style="text-align:left"><code>VACUUM</code>, <code>CREATE INDEX</code>(GIN/GiST) 속도 향상</td></tr><tr><td style="text-align:left"><code>random_page_cost</code> / <code>effective_io_concurrency</code></td><td style="text-align:left"><code>1.1</code> / <code>200</code></td><td style="text-align:left">NVMe 스토리지 랜덤 I/O 특성 반영</td></tr><tr><td style="text-align:left"><code>jit</code></td><td style="text-align:left"><strong><code>off</code></strong></td><td style="text-align:left">짧은 OLTP 목록 쿼리에서 JIT 컴파일 오버헤드가 실행 시간을 초과하는 현상 방지</td></tr><tr><td style="text-align:left"><code>wal_compression</code> / <code>checkpoint_timeout</code> / <code>max_wal_size</code></td><td style="text-align:left"><code>on</code> / <code>15min</code> / <code>4GB</code></td><td style="text-align:left">대량 반입·마이그레이션 시 체크포인트 쓰기 스파이크 완화</td></tr><tr><td style="text-align:left"><code>shared_preload_libraries</code> / <code>pg_stat_statements.track</code></td><td style="text-align:left"><code>&#x27;pg_stat_statements&#x27;</code> / <code>all</code></td><td style="text-align:left">주간 슬로우 쿼리 Top 20 관측</td></tr><tr><td style="text-align:left"><code>track_io_timing</code> / <code>log_min_duration_statement</code></td><td style="text-align:left"><code>on</code> / <code>200ms</code></td><td style="text-align:left">200ms 초과 쿼리 자동 로깅 및 I/O 병목 분석</td></tr><tr><td style="text-align:left"><code>autovacuum_vacuum_scale_factor</code> / <code>analyze_scale_factor</code></td><td style="text-align:left"><code>0.05</code> / <code>0.02</code></td><td style="text-align:left"><code>sessions</code>, <code>jobs</code>, <code>documents</code> 빈번 갱신 테이블 통계 최신화</td></tr></tbody></table></div>
+<hr />
+<h2>5. 환경변수 및 시크릿 구성 명세</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">변수명</th><th style="text-align:left">적용 대상</th><th style="text-align:center">필수</th><th style="text-align:left">기본값 / 운영값</th><th style="text-align:left">설명</th></tr></thead><tbody><tr><td style="text-align:left"><code>PGHOST</code> / <code>PGPORT</code> / <code>PGDATABASE</code> / <code>PGUSER</code> / <code>PGPASSWORD</code></td><td style="text-align:left">API, Worker</td><td style="text-align:center">필수</td><td style="text-align:left"><code>host.docker.internal</code> / <code>31015</code> / <code>ghub_tdms</code></td><td style="text-align:left">PostgreSQL 16 접속 정보 (systemd는 <code>LoadCredential=db-password</code> 지원)</td></tr><tr><td style="text-align:left"><code>PGSCHEMA</code></td><td style="text-align:left">API, Worker</td><td style="text-align:center">선택</td><td style="text-align:left"><code>ghub_tdms</code> (기본 <code>public</code>)</td><td style="text-align:left">연결 시 <code>SET search_path</code> 고정 스키마</td></tr><tr><td style="text-align:left"><code>PG_POOL_MAX</code></td><td style="text-align:left">API</td><td style="text-align:center">선택</td><td style="text-align:left"><code>16</code></td><td style="text-align:left"><code>pg.Pool</code> 최대 커넥션 수</td></tr><tr><td style="text-align:left"><code>SESSION_SECRET</code></td><td style="text-align:left">API</td><td style="text-align:center"><strong>필수</strong></td><td style="text-align:left">32자 이상 랜덤값</td><td style="text-align:left">쿠키 서명 및 <code>TOTP_ENC_KEY</code> 미지정 시 키 유도 원천 (미달 시 기동 거부)</td></tr><tr><td style="text-align:left"><code>SESSION_TTL_HOURS</code></td><td style="text-align:left">API</td><td style="text-align:center">선택</td><td style="text-align:left"><code>12</code></td><td style="text-align:left">DB 세션 유효 시간(시간) 및 쿠키 <code>maxAge</code></td></tr><tr><td style="text-align:left"><code>AUTH_TOTP</code> / <code>AUTH_TOTP_SKIP</code></td><td style="text-align:left">API</td><td style="text-align:center">선택</td><td style="text-align:left"><code>required</code> / (운영 <code>off</code> 권고)</td><td style="text-align:left">2차 인증 활성화 및 로그인 화면 생략 체크박스 허용 여부</td></tr><tr><td style="text-align:left"><code>TOTP_ENC_KEY</code> / <code>TOTP_ISSUER</code></td><td style="text-align:left">API</td><td style="text-align:center">선택</td><td style="text-align:left">미지정 시 <code>SESSION_SECRET</code> 유도 / <code>GHub TDMS</code></td><td style="text-align:left">TOTP 비밀키 AES-256-GCM 암호화 원천 키(운영 분리 권장) 및 앱 표시명</td></tr><tr><td style="text-align:left"><code>API_LISTEN</code></td><td style="text-align:left">API</td><td style="text-align:center">선택</td><td style="text-align:left"><code>0.0.0.0:8080</code> (또는 <code>/run/tdms/api.sock</code>)</td><td style="text-align:left">바인딩 주소(<code>/</code>로 시작하면 Unix 소켓 모드)</td></tr><tr><td style="text-align:left"><code>TRUST_PROXY</code></td><td style="text-align:left">API</td><td style="text-align:center">선택</td><td style="text-align:left">운영 <code>2</code> (기본 사설망)</td><td style="text-align:left">신뢰 프록시 홉 수 (호스트 Nginx → 웹 컨테이너 Nginx = 2홉)</td></tr><tr><td style="text-align:left"><code>USE_X_ACCEL</code></td><td style="text-align:left">API</td><td style="text-align:center">선택</td><td style="text-align:left">운영 <code>true</code> / 개발 <code>false</code></td><td style="text-align:left"><code>X-Accel-Redirect</code> 파일 직송 위임 활성화</td></tr><tr><td style="text-align:left"><code>STORAGE_ROOT</code> / <code>BACKUP_ROOT</code></td><td style="text-align:left">API, Worker</td><td style="text-align:center">선택</td><td style="text-align:left"><code>/srv/tdms</code> / <code>/srv/tdms/backup</code></td><td style="text-align:left">Blob·임시·백업 저장 루트 디렉터리</td></tr><tr><td style="text-align:left"><code>PREVIEW_ODA_PATH</code> / <code>PREVIEW_DWG2DXF_PATH</code> / <code>PREVIEW_TIMEOUT_SECONDS</code></td><td style="text-align:left">Worker</td><td style="text-align:center">선택</td><td style="text-align:left">미지정 / <code>dwg2dxf</code> / <code>180</code></td><td style="text-align:left">DWG 변환 도구 경로 및 변환 타임아웃(초)</td></tr><tr><td style="text-align:left"><code>TAG</code></td><td style="text-align:left">Compose</td><td style="text-align:center">운영</td><td style="text-align:left">배포 Git SHA</td><td style="text-align:left"><code>web</code>·<code>api</code>·<code>worker</code> 컨테이너 이미지 버전 태그</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub TDMS · SD-01-02</span>
+      <span>기준일: 2026-12-01 · v1.0</span>
+    </div>
+  </div>
+</body>
+</html>

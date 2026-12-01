@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SD-04-01 데이터베이스 설계서 (ERD 및 인덱스 전략) — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 16mm 14mm 16mm 14mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.8pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1080px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id { font-family: "Noto Sans Mono CJK KR", monospace; font-size: 11pt; font-weight: 700; background: rgba(255,255,255,0.16); padding: 3px 10px; border-radius: 4px; }
+h1 { font-size: 18pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 13pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 22px 0 10px 0; }
+h3 { font-size: 10.5pt; color: #2c4a75; margin: 15px 0 6px 0; }
+h4 { font-size: 9.8pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 6px 0 9px 0; }
+ul, ol { margin: 5px 0 10px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 16px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.4pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 9px 14px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 8px 0 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 8px;
+  border: 1px solid #1B365D;
+  white-space: nowrap;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.7pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 4px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 180px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 10px 0 14px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 8pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.8pt;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 24px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 8pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">04. 시스템설계 표준 산출물</div>
+      </div>
+      <div class="doc-id">SD-04-01 · v1.0</div>
+    </div>
+    <h1>데이터베이스 설계서 (ERD 및 인덱스 전략)</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>SD-04-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전</strong></td><td style="text-align:left"><code>v1.0</code></td></tr><tr><td style="text-align:left"><strong>작성 기준일</strong></td><td style="text-align:left">2026-12-01</td></tr><tr><td style="text-align:left"><strong>기준 DBMS / 스키마</strong></td><td style="text-align:left">PostgreSQL 16.15 (<code>ghub_tdms</code> 스키마, 마이그레이션 31건 <code>0001</code>~<code>0032</code> 적용 완료)</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>04. 시스템설계 &gt; 04. 데이터베이스설계</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 데이터베이스 아키텍처 개요</h2>
+<p>TDMS는 단일 PostgreSQL 16.15 인스턴스(<code>ghub_tdms</code> 스키마)에서 <strong>업무 데이터(TDB/MDB), 인증·세션·권한, 비동기 작업 큐(<code>jobs</code>), 월별 파티션 감사 로그(<code>audit_log</code>)</strong>를 통합 관리한다.</p>
+<h3>1.1 핵심 통계 (라이브 DB 실측 기준)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:right">수량 / 구성</th><th style="text-align:left">비고</th></tr></thead><tbody><tr><td style="text-align:left"><strong>논리 테이블</strong></td><td style="text-align:right"><strong>36개</strong> (물리 릴레이션 38개)</td><td style="text-align:left">일반 테이블 35개 + 범위 파티션 모테이블 1개(<code>audit_log</code>) + 월 파티션 2개(<code>202610</code>, <code>202611</code>)</td></tr><tr><td style="text-align:left"><strong>전체 컬럼</strong></td><td style="text-align:right"><strong>377개</strong></td><td style="text-align:left">36개 논리 테이블 기준</td></tr><tr><td style="text-align:left"><strong>제약조건</strong></td><td style="text-align:right"><strong>137개</strong></td><td style="text-align:left">PK 36, FK 65, UNIQUE 11, CHECK 25</td></tr><tr><td style="text-align:left"><strong>인덱스</strong></td><td style="text-align:right"><strong>121개</strong></td><td style="text-align:left">B-Tree(복합·부분 포함), GiST(<code>ltree</code>), GIN(<code>pg_trgm</code>), BRIN(<code>audit_log</code>)</td></tr><tr><td style="text-align:left"><strong>확장 모듈(Extensions)</strong></td><td style="text-align:right"><strong>4종</strong></td><td style="text-align:left"><code>ltree 1.2</code>, <code>pg_trgm 1.6</code>, <code>pgcrypto 1.3</code>, <code>plpgsql 1.0</code></td></tr><tr><td style="text-align:left"><strong>사용자 정의 함수 / 트리거</strong></td><td style="text-align:right"><strong>10개 / 6개</strong></td><td style="text-align:left">폴더 계층·건수 자동 집계, 그룹-메뉴 권한 자동 동기화, 작업 큐 NOTIFY, 감사 불변성 강제</td></tr><tr><td style="text-align:left"><strong>적용 마이그레이션</strong></td><td style="text-align:right"><strong>31건</strong></td><td style="text-align:left"><code>0001_extensions</code> ~ <code>0032_export_downloads_menu</code> (<code>schema_migrations</code> 체크섬 관리, 앞으로만 진행)</td></tr></tbody></table></div>
+<hr />
+<h2>2. 도메인별 테이블 분류 및 논리/물리 ERD</h2>
+<h3>2.1 6개 도메인별 테이블 구성 (36개 논리 테이블)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">도메인</th><th style="text-align:right">테이블 수</th><th style="text-align:left">포함 테이블</th></tr></thead><tbody><tr><td style="text-align:left"><strong>1. 인증·권한·메뉴</strong></td><td style="text-align:right">10</td><td style="text-align:left"><code>users</code>, <code>partner_companies</code>, <code>groups</code>, <code>group_permissions</code>, <code>user_permissions</code>, <code>menus</code>, <code>group_menu_permissions</code>, <code>sessions</code>, <code>login_attempts</code>, <code>login_challenges</code></td></tr><tr><td style="text-align:left"><strong>2. 분류·기준정보</strong></td><td style="text-align:right">6</td><td style="text-align:left"><code>folders</code>, <code>projects</code>, <code>vendors</code>, <code>equipment_types</code>, <code>mdb_doc_types</code>, <code>mdb_tag_change_reasons</code></td></tr><tr><td style="text-align:left"><strong>3. TDB 도면·리비전·반출·반입</strong></td><td style="text-align:right">7</td><td style="text-align:left"><code>blobs</code>, <code>documents</code>, <code>revision_sets</code>, <code>files</code>, <code>distributions</code>, <code>import_issues</code>, <code>archive_batches</code></td></tr><tr><td style="text-align:left"><strong>4. MDB 데이터북·Tag 이력</strong></td><td style="text-align:right">4</td><td style="text-align:left"><code>mdb_files</code>, <code>mdb_file_tags</code>, <code>mdb_tag_histories</code>, <code>mdb_tag_history_items</code></td></tr><tr><td style="text-align:left"><strong>5. 사용자 편의·미리보기·스탬프</strong></td><td style="text-align:right">5</td><td style="text-align:left"><code>user_cart_folders</code>, <code>user_cart_items</code>, <code>user_favorites</code>, <code>stamps</code>, <code>preview_renditions</code></td></tr><tr><td style="text-align:left"><strong>6. 운영·작업큐·백업·감사</strong></td><td style="text-align:right">4</td><td style="text-align:left"><code>jobs</code>, <code>backup_runs</code>, <code>audit_log</code> (+ 월 파티션), <code>schema_migrations</code></td></tr></tbody></table></div>
+<h3>2.2 인증·권한·메뉴 ERD</h3>
+<div class="diagram-box"><div class="diagram-label">다이어그램 명세 (Mermaid)</div><pre class="diagram-pre"><code>erDiagram
+    groups ||--o{ users : &quot;소속(group_id)&quot;
+    partner_companies ||--o{ users : &quot;협력사(partner_company_id)&quot;
+    groups ||--o{ group_permissions : &quot;36리프 권한&quot;
+    users ||--o{ user_permissions : &quot;개인 추가권한&quot;
+    groups ||--o{ group_menu_permissions : &quot;메뉴별 CRUD&quot;
+    menus ||--o{ group_menu_permissions : &quot;메뉴 매핑&quot;
+    users ||--o{ sessions : &quot;DB 세션&quot;
+    users ||--o{ login_challenges : &quot;TOTP 2FA 대기&quot;</code></pre></div>
+<h3>2.3 TDB 도면·Blob·리비전·반출·반입 ERD</h3>
+<div class="diagram-box"><div class="diagram-label">다이어그램 명세 (Mermaid)</div><pre class="diagram-pre"><code>erDiagram
+    folders ||--o{ folders : &quot;계층(parent_id, ltree path)&quot;
+    folders ||--o{ documents : &quot;소속 폴더&quot;
+    projects ||--o{ documents : &quot;공사&quot;
+    archive_batches ||--o{ documents : &quot;보관함 묶음&quot;
+    archive_batches ||--o{ folders : &quot;폴더 보관&quot;
+    documents ||--o{ revision_sets : &quot;리비전 묶음(rev, branch)&quot;
+    documents ||--o{ files : &quot;버전별 파일&quot;
+    revision_sets ||--o{ files : &quot;세트 소속&quot;
+    blobs ||--o{ files : &quot;SHA-256 내용&quot;
+    blobs ||--o{ preview_renditions : &quot;원본→PDF 변환캐시&quot;
+    documents ||--o{ distributions : &quot;반출 이력&quot;
+    vendors ||--o{ distributions : &quot;반출 업체&quot;
+    blobs ||--o{ distributions : &quot;반출 Zip 스냅샷&quot;
+    files ||--o{ distributions : &quot;반납 파일&quot;
+    documents ||--o{ import_issues : &quot;확인 필요&quot;</code></pre></div>
+<h3>2.4 MDB 데이터북·Tag 이력·사용자 편의 ERD</h3>
+<div class="diagram-box"><div class="diagram-label">다이어그램 명세 (Mermaid)</div><pre class="diagram-pre"><code>erDiagram
+    folders ||--o{ mdb_files : &quot;MDB 폴더&quot;
+    blobs ||--o{ mdb_files : &quot;SHA-256 내용&quot;
+    projects ||--o{ mdb_files : &quot;공사&quot;
+    mdb_files ||--o{ mdb_file_tags : &quot;다중 Tag No&quot;
+    mdb_tag_histories ||--o{ mdb_tag_history_items : &quot;일괄 변경 대상&quot;
+    mdb_files ||--o{ mdb_tag_history_items : &quot;변경 적용 파일&quot;
+    users ||--o{ user_cart_folders : &quot;반출함 개인폴더&quot;
+    user_cart_folders ||--o{ user_cart_items : &quot;폴더별 담김&quot;
+    documents ||--o{ user_cart_items : &quot;반출대기 도면&quot;
+    users ||--o{ user_favorites : &quot;PDF 마크업 보관&quot;
+    users ||--o{ jobs : &quot;비동기 작업 요청&quot;
+    jobs ||--o{ backup_runs : &quot;백업 실행&quot;</code></pre></div>
+<hr />
+<h2>3. 핵심 설계 전략 및 핫 쿼리 최적화</h2>
+<h3>3.1 <code>ltree</code> 폴더 계층 및 ID 기반 라벨 전략 (<code>folders</code>)</h3>
+<ul><li><code>folders.path</code>는 폴더 이름이 아닌 <strong>폴더 PK(<code>id</code>)를 라벨로 사용</strong>한다(예: <code>1.2.15</code>).</li><li>폴더 이름 변경 시 <code>folders.name</code> 단일 행만 <code>UPDATE</code>하면 되며, 하위 수천 건의 경로 문자열 갱신이나 디스크 파일 이동이 전혀 발생하지 않는다.</li><li>폴더 이동(<code>folder_reparent(id, new_parent_id)</code>) 시 순환 참조를 <code>ltree</code> 연산자(<code>&lt;@</code>)로 차단한 뒤 <code>subpath()</code> 치환으로 서브트리 전체를 단일 SQL로 원자적 재배치한다.</li><li>GiST 인덱스 <code>ix_folders_path ON folders USING gist (path)</code>로 하위 폴더 전수 탐색(<code>d.path &lt;@ r.path</code>)과 조상 경로 조립(<code>a.path @&gt; f.path</code>)을 밀리초 단위로 처리한다.</li></ul>
+<h3>3.2 부분 인덱스(Partial Index) 기반 TDB/MDB 목록 최적화</h3>
+<p>TDB 도면의 상당 비중을 차지하는 Isometric 도면은 기본 목록에서 제외되며, 보관(<code>is_archived=true</code>)·폐기(<code>RETIRED</code>) 자료를 제외한 활성 최신순 정렬(<code>ORDER BY updated_at DESC, id DESC</code>)이 최다 빈도 핫 쿼리이다.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">인덱스명</th><th style="text-align:left">대상 테이블</th><th style="text-align:left">유형 / 키 / 부분 조건</th><th style="text-align:left">최적화 대상 쿼리</th></tr></thead><tbody><tr><td style="text-align:left"><code>ix_documents_browse</code></td><td style="text-align:left"><code>documents</code></td><td style="text-align:left">B-Tree <code>(folder_id, updated_at DESC, id DESC)</code> <code>WHERE status=&#x27;ACTIVE&#x27; AND NOT is_archived AND NOT is_isometric</code></td><td style="text-align:left">폴더 선택 TDB 기본 목록 (Keyset)</td></tr><tr><td style="text-align:left"><code>ix_documents_browse_iso</code></td><td style="text-align:left"><code>documents</code></td><td style="text-align:left">B-Tree <code>(folder_id, updated_at DESC, id DESC)</code> <code>WHERE status=&#x27;ACTIVE&#x27; AND NOT is_archived AND is_isometric</code></td><td style="text-align:left">Isometric 포함 폴더 목록</td></tr><tr><td style="text-align:left"><code>ix_documents_recent</code> / <code>ix_documents_recent_iso</code></td><td style="text-align:left"><code>documents</code></td><td style="text-align:left">B-Tree <code>(updated_at DESC, id DESC)</code> <code>WHERE status=&#x27;ACTIVE&#x27; AND NOT is_archived ...</code></td><td style="text-align:left">전체 폴더 최신순 Keyset 목록</td></tr><tr><td style="text-align:left"><code>ix_documents_search</code> / <code>ix_mdb_files_search</code></td><td style="text-align:left"><code>documents</code> / <code>mdb_files</code></td><td style="text-align:left"><strong>GIN</strong> <code>(search_text gin_trgm_ops)</code></td><td style="text-align:left">한글·도면번호 부분 문자열 <code>ILIKE &#x27;%...%&#x27;</code> 검색</td></tr><tr><td style="text-align:left"><code>ix_mdb_file_tags_trgm</code></td><td style="text-align:left"><code>mdb_file_tags</code></td><td style="text-align:left"><strong>GIN</strong> <code>(tag_no gin_trgm_ops)</code></td><td style="text-align:left">설비 Tag No 부분 검색 및 자동완성</td></tr><tr><td style="text-align:left"><code>ix_files_current</code></td><td style="text-align:left"><code>files</code></td><td style="text-align:left"><strong>UNIQUE</strong> <code>(document_id, file_ext)</code> <code>WHERE is_current</code></td><td style="text-align:left">문서별·확장자별 현재본 1건 DB 수준 유일성 강제</td></tr><tr><td style="text-align:left"><code>ix_dist_outstanding</code></td><td style="text-align:left"><code>distributions</code></td><td style="text-align:left">B-Tree <code>(distributed_at)</code> <code>WHERE returned_at IS NULL</code></td><td style="text-align:left">미입고(대여중) 도면 목록 및 <code>LATERAL</code> 조인</td></tr><tr><td style="text-align:left"><code>ix_jobs_pick</code></td><td style="text-align:left"><code>jobs</code></td><td style="text-align:left">B-Tree <code>(priority, id)</code> <code>WHERE state = &#x27;queued&#x27;</code></td><td style="text-align:left">워커 <code>FOR UPDATE SKIP LOCKED</code> 즉시 선점</td></tr><tr><td style="text-align:left"><code>ix_jobs_zombie</code></td><td style="text-align:left"><code>jobs</code></td><td style="text-align:left">B-Tree <code>(heartbeat_at)</code> <code>WHERE state = &#x27;running&#x27;</code></td><td style="text-align:left">2분 경과 좀비 작업 회수</td></tr><tr><td style="text-align:left"><code>ix_audit_occurred</code></td><td style="text-align:left"><code>audit_log</code></td><td style="text-align:left"><strong>BRIN</strong> <code>(occurred_at)</code></td><td style="text-align:left">시계열 대용량 감사 로그 초저용량 범위 스캔</td></tr><tr><td style="text-align:left"><code>ix_blobs_orphan</code></td><td style="text-align:left"><code>blobs</code></td><td style="text-align:left">B-Tree <code>(stored_at)</code> <code>WHERE refcount = 0</code></td><td style="text-align:left">야간 고아 Blob GC 대상 스캔</td></tr></tbody></table></div>
+<h3>3.3 <code>audit_log</code> 월별 파티셔닝 및 불변성</h3>
+<ul><li><code>audit_log</code>는 <code>PARTITION BY RANGE (occurred_at)</code> 선언형 파티션 테이블이며, <code>ensure_audit_partition(target date)</code> 함수가 월 단위 자식 파티션(<code>audit_log_YYYYMM</code>)을 자동 생성한다.</li><li><code>trg_audit_no_update</code> 트리거(<code>BEFORE DELETE OR UPDATE</code>)가 어떤 SQL 경로로도 수정·삭제를 차단하여 감사 무결성을 DB 계층에서 보장한다.</li></ul>
+<hr />
+<h2>4. 사용자 정의 함수(10개) 및 트리거(6개) 명세</h2>
+<h3>4.1 사용자 정의 함수</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">함수명</th><th style="text-align:left">인자</th><th style="text-align:left">반환</th><th style="text-align:left">역할</th></tr></thead><tbody><tr><td style="text-align:left"><code>folder_create</code></td><td style="text-align:left"><code>p_doc_class, p_parent_id, p_name, p_created_by, p_sort_key</code></td><td style="text-align:left"><code>bigint</code></td><td style="text-align:left">새 폴더 생성 및 <code>ltree path</code>·<code>depth</code> 자동 산출</td></tr><tr><td style="text-align:left"><code>folder_reparent</code></td><td style="text-align:left"><code>p_id, p_new_parent_id</code></td><td style="text-align:left"><code>integer</code></td><td style="text-align:left">순환 이동 검증 후 대상 및 하위 폴더 <code>path</code>·<code>depth</code> 일괄 갱신</td></tr><tr><td style="text-align:left"><code>bump_folder_count</code></td><td style="text-align:left"><code>p_folder_id, p_delta</code></td><td style="text-align:left"><code>void</code></td><td style="text-align:left">지정 폴더와 모든 조상 폴더(<code>path @&gt;</code>)의 <code>doc_count</code> 원자적 증감</td></tr><tr><td style="text-align:left"><code>trg_document_count</code></td><td style="text-align:left">(트리거)</td><td style="text-align:left"><code>trigger</code></td><td style="text-align:left"><code>documents</code> INSERT/UPDATE/DELETE 시 활성 건수 변동분 <code>bump_folder_count</code> 반영</td></tr><tr><td style="text-align:left"><code>trg_mdb_file_count</code></td><td style="text-align:left">(트리거)</td><td style="text-align:left"><code>trigger</code></td><td style="text-align:left"><code>mdb_files</code> INSERT/UPDATE/DELETE 시 활성 건수 변동분 <code>bump_folder_count</code> 반영</td></tr><tr><td style="text-align:left"><code>notify_job_enqueued</code></td><td style="text-align:left">(트리거)</td><td style="text-align:left"><code>trigger</code></td><td style="text-align:left"><code>jobs</code> INSERT 시 <code>pg_notify(&#x27;job_enqueued&#x27;, NEW.id::text)</code> 방송</td></tr><tr><td style="text-align:left"><code>ensure_audit_partition</code></td><td style="text-align:left"><code>target date</code></td><td style="text-align:left"><code>void</code></td><td style="text-align:left">지정 월의 <code>audit_log_YYYYMM</code> 파티션 미존재 시 자동 생성</td></tr><tr><td style="text-align:left"><code>trg_audit_immutable</code></td><td style="text-align:left">(트리거)</td><td style="text-align:left"><code>trigger</code></td><td style="text-align:left"><code>audit_log</code> UPDATE/DELETE 시도 시 예외 발생으로 차단</td></tr><tr><td style="text-align:left"><code>trg_fn_init_group_menu_permissions</code></td><td style="text-align:left">(트리거)</td><td style="text-align:left"><code>trigger</code></td><td style="text-align:left">신규 그룹 생성 시 전체 17개 메뉴에 대한 기본 <code>group_menu_permissions</code> 행 자동 생성</td></tr><tr><td style="text-align:left"><code>trg_fn_sync_new_menu_permissions</code></td><td style="text-align:left">(트리거)</td><td style="text-align:left"><code>trigger</code></td><td style="text-align:left">신규 메뉴 등록 시 기존 모든 그룹에 대한 <code>group_menu_permissions</code> 행 자동 동기화</td></tr></tbody></table></div>
+<h3>4.2 활성 트리거 목록</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">테이블</th><th style="text-align:left">트리거명</th><th style="text-align:left">시점 / 이벤트</th><th style="text-align:left">실행 함수</th></tr></thead><tbody><tr><td style="text-align:left"><code>audit_log</code></td><td style="text-align:left"><code>trg_audit_no_update</code></td><td style="text-align:left"><code>BEFORE DELETE OR UPDATE</code> (STATEMENT)</td><td style="text-align:left"><code>trg_audit_immutable()</code></td></tr><tr><td style="text-align:left"><code>documents</code></td><td style="text-align:left"><code>trg_documents_count</code></td><td style="text-align:left"><code>AFTER INSERT OR UPDATE OR DELETE</code> (ROW)</td><td style="text-align:left"><code>trg_document_count()</code></td></tr><tr><td style="text-align:left"><code>mdb_files</code></td><td style="text-align:left"><code>trg_mdb_files_count</code></td><td style="text-align:left"><code>AFTER INSERT OR UPDATE OR DELETE</code> (ROW)</td><td style="text-align:left"><code>trg_mdb_file_count()</code></td></tr><tr><td style="text-align:left"><code>jobs</code></td><td style="text-align:left"><code>trg_jobs_notify</code></td><td style="text-align:left"><code>AFTER INSERT</code> (ROW)</td><td style="text-align:left"><code>notify_job_enqueued()</code></td></tr><tr><td style="text-align:left"><code>groups</code></td><td style="text-align:left"><code>trg_init_group_menu_permissions</code></td><td style="text-align:left"><code>AFTER INSERT</code> (ROW)</td><td style="text-align:left"><code>trg_fn_init_group_menu_permissions()</code></td></tr><tr><td style="text-align:left"><code>menus</code></td><td style="text-align:left"><code>trg_sync_new_menu_permissions</code></td><td style="text-align:left"><code>AFTER INSERT</code> (ROW)</td><td style="text-align:left"><code>trg_fn_sync_new_menu_permissions()</code></td></tr></tbody></table></div>
+<hr />
+<h2>5. 스키마 마이그레이션 이력 (<code>schema_migrations</code>, 31건)</h2>
+<p><code>db/migrate.mjs</code>는 전진 전용(Forward-Only) 정책으로 적용 완료 파일의 SHA-256 체크섬을 검증하며, 과거 마이그레이션 파일이 변조되면 배포를 즉시 중단한다.</p>
+<ul><li><strong>기반 구축 (<code>0001</code>~<code>0008</code>)</strong>: 확장(<code>ltree</code>/<code>pg_trgm</code>/<code>pgcrypto</code>), 인증·권한, 폴더·기준정보, Blob·TDB, MDB, 작업큐·백업·감사, 폴더 함수/트리거, 조회 인덱스 보정.</li><li><strong>업무 기능 고도화 (<code>0009</code>~<code>0024</code>)</strong>: 세션 비밀번호 미루기, 반입 검수·확인필요(<code>files</code> jsonb), 업체명 스냅샷, 삭제/폐기 보관함(<code>archive_batches</code>), 반출 스냅샷(<code>document_label</code>), 포털 사용자 프로필(<code>partner_companies</code>), 동적 메뉴(<code>menus</code>), 개인 추가권한(<code>user_permissions</code>), 스탬프(<code>stamps</code>), DWG 미리보기 캐시(<code>preview_renditions</code>), 현재본 세트, 공사·업체 메뉴.</li><li><strong>보안·UX·권한 확장 (<code>0025</code>~<code>0032</code>)</strong>: TOTP 2차 인증(<code>login_challenges</code>, <code>users.totp_*</code>), 마이페이지 메뉴, 사용자 레이아웃 설정(<code>layout_mode</code>, <code>sidebar_pinned</code>), 그룹별 메뉴 CRUD 권한(<code>group_menu_permissions</code>) 및 자동 동기화 트리거·매트릭스 동기화, 반출대기함 개인 폴더(<code>user_cart_folders</code>), 반출자료 다운로드 메뉴(<code>export_downloads</code>).</li></ul>
+    <div class="footer-note">
+      <span>SK가스 G.Hub TDMS · SD-04-01</span>
+      <span>기준일: 2026-12-01 · v1.0</span>
+    </div>
+  </div>
+</body>
+</html>

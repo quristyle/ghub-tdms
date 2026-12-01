@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SD-06-02 보안 취약점 점검 및 조치 기준표 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 16mm 14mm 16mm 14mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.8pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1080px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id { font-family: "Noto Sans Mono CJK KR", monospace; font-size: 11pt; font-weight: 700; background: rgba(255,255,255,0.16); padding: 3px 10px; border-radius: 4px; }
+h1 { font-size: 18pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 13pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 22px 0 10px 0; }
+h3 { font-size: 10.5pt; color: #2c4a75; margin: 15px 0 6px 0; }
+h4 { font-size: 9.8pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 6px 0 9px 0; }
+ul, ol { margin: 5px 0 10px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 16px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.4pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 9px 14px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 8px 0 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 8px;
+  border: 1px solid #1B365D;
+  white-space: nowrap;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.7pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 4px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 180px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 10px 0 14px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 8pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.8pt;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 24px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 8pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">04. 시스템설계 표준 산출물</div>
+      </div>
+      <div class="doc-id">SD-06-02 · v1.0</div>
+    </div>
+    <h1>보안 취약점 점검 및 조치 기준표</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>SD-06-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전</strong></td><td style="text-align:left"><code>v1.0</code></td></tr><tr><td style="text-align:left"><strong>작성 기준일</strong></td><td style="text-align:left">2026-12-01</td></tr><tr><td style="text-align:left"><strong>최종 산출물 형식</strong></td><td style="text-align:left">Excel (<code>.xlsx</code>)</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>04. 시스템설계 &gt; 06. 보안설계</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 기존 보안 진단 지적사항 및 신규 아키텍처 대응 매트릭스</h2>
+<p>기존 시스템 보안 분석(<code>docs/고객요청사항/보안검사_결과_20261012.txt</code>, <code>TDMS_시스템분석_보안_AWS이관_요건서</code>, <code>docs/01-아키텍처.md</code>, <code>docs/03-백엔드설계.md</code>)의 핵심 지적 항목에 대한 재구축 설계 반영 결과이다.</p>
+<div class="table-wrap"><table class="data-table dense"><thead><tr><th style="text-align:left">진단 ID</th><th style="text-align:left">구분</th><th style="text-align:left">기존 취약점 / 지적 내용</th><th style="text-align:center">위험도</th><th style="text-align:left">신규 아키텍처 구조적 대응 내용</th><th style="text-align:left">구현 근거 (소스/설정)</th><th style="text-align:center">적용 상태</th></tr></thead><tbody><tr><td style="text-align:left"><strong>S-01</strong></td><td style="text-align:left">인증·비밀번호</td><td style="text-align:left">초기 비밀번호(<code>ghub</code>+아이디) 예측 가능성</td><td style="text-align:center">높음</td><td style="text-align:left">신규 생성·초기화 시 12자 난수(<code>temporaryPassword</code>) 발급, 이행 계정의 구 초기 비밀번호 감지 시 강제 변경(<code>PASSWORD_CHANGE_REQUIRED</code>)</td><td style="text-align:left"><code>core/password.ts</code>, <code>auth/service.ts</code>, <code>core/route.ts</code></td><td style="text-align:center">반영완료</td></tr><tr><td style="text-align:left"><strong>S-02</strong></td><td style="text-align:left">인증·무차별대입</td><td style="text-align:left">계정 열거 및 패스워드 스프레이 공격 노출</td><td style="text-align:center">높음</td><td style="text-align:left">미존재 계정 동일 연산(<code>burnTime()</code>), <code>timingSafeEqual</code>, 계정 5회/15분 잠금(<code>login_attempts</code>), IP 20회/15분 차단(<code>ipFailures</code>)</td><td style="text-align:left"><code>core/password.ts</code>, <code>auth/service.ts</code></td><td style="text-align:center">반영완료</td></tr><tr><td style="text-align:left"><strong>S-03</strong></td><td style="text-align:left">세션 관리</td><td style="text-align:left">서명 쿠키 기반으로 서버 측 즉시 세션 무효화 불가</td><td style="text-align:center">높음</td><td style="text-align:left">PostgreSQL <code>sessions</code> 테이블(256-bit 랜덤 ID) 기반 서버 세션, 비밀번호 변경 시 <code>destroyAllSessions</code>, <code>HttpOnly</code>/<code>SameSite=Strict</code>/<code>Secure</code></td><td style="text-align:left"><code>core/session.ts</code>, <code>db/migrations/0002_core_auth.sql</code></td><td style="text-align:center">반영완료</td></tr><tr><td style="text-align:left"><strong>S-04</strong></td><td style="text-align:left">2차 인증(MFA)</td><td style="text-align:left">비밀번호 단일 인증 의존</td><td style="text-align:center">높음</td><td style="text-align:left">RFC 6238 TOTP(Microsoft/Google Authenticator) 도입, AES-256-GCM 비밀키 암호화, <code>totp_last_step</code> 재사용 차단</td><td style="text-align:left"><code>core/totp.ts</code>, <code>db/migrations/0025_totp_mfa.sql</code></td><td style="text-align:center">반영완료 (운영 강제 필요)</td></tr><tr><td style="text-align:left"><strong>S-05</strong></td><td style="text-align:left">CSRF</td><td style="text-align:left">상태 변경 요청에 대한 위조 방어 미흡</td><td style="text-align:center">중간</td><td style="text-align:left">쿠키 <code>SameSite=Strict</code> + Fastify <code>onRequest</code> 훅의 <code>Origin</code> vs <code>Host</code>/<code>X-Forwarded-Host</code> 2중 검증 (<code>403 CROSS_ORIGIN_WRITE</code>)</td><td style="text-align:left"><code>packages/api/src/app.ts</code></td><td style="text-align:center">반영완료</td></tr><tr><td style="text-align:left"><strong>S-06</strong></td><td style="text-align:left">인가·접근통제</td><td style="text-align:left">권한 트리에 없는 기능/파일 경로가 로그인만으로 개방(IDOR 위험)</td><td style="text-align:center">높음</td><td style="text-align:left">모든 라우트 <code>defineRoute</code> <code>access</code> 선언 강제 + 기동 시 <code>assertRouteDeclarations</code> 전수 검증 + <code>TDB_READ</code>/<code>MDB_READ</code> 적용</td><td style="text-align:left"><code>core/route.ts</code>, <code>contracts/permissions.ts</code></td><td style="text-align:center">반영완료</td></tr><tr><td style="text-align:left"><strong>S-07</strong></td><td style="text-align:left">감사 로그</td><td style="text-align:left">PDF 인라인 열람 등 파일 접근이 감사 로그에 미기록</td><td style="text-align:center">높음</td><td style="text-align:left">파일 경로(<code>/view</code>, <code>/preview</code>, <code>/download</code>, <code>/export</code>, <code>/stream</code>) <code>audit</code> 선언 기동 검증 + <code>audit_log</code> 불변 트리거(<code>trg_audit_no_update</code>)</td><td style="text-align:left"><code>core/route.ts</code>, <code>modules/files/routes.ts</code>, <code>0006_ops_jobs_audit.sql</code></td><td style="text-align:center">반영완료</td></tr><tr><td style="text-align:left"><strong>S-08</strong></td><td style="text-align:left">네트워크·IP 신뢰</td><td style="text-align:left">리버스 프록시 뒤에서 클라이언트 <code>X-Forwarded-For</code> 위조 가능</td><td style="text-align:center">높음</td><td style="text-align:left">호스트 Nginx에서 <code>X-Forwarded-For $remote_addr</code> 덮어쓰기 + Fastify <code>TRUST_PROXY=2</code> 홉 수 제한</td><td style="text-align:left"><code>deploy/nginx/tdms.jsini.co.kr.conf</code>, <code>deploy/docker-compose.yml</code>, <code>core/config.ts</code></td><td style="text-align:center">반영완료</td></tr><tr><td style="text-align:left"><strong>S-09</strong></td><td style="text-align:left">파일 업로드</td><td style="text-align:left">업로드 크기 무제한 및 확장자 위장 허용</td><td style="text-align:center">높음</td><td style="text-align:left">Nginx 양단 <code>client_max_body_size 2g</code> + Fastify multipart 파트·크기 제한 + 0바이트 거부 + 매직바이트 검증(<code>%PDF-</code>, <code>PK</code>, <code>AC</code>)</td><td style="text-align:left"><code>web-nginx.conf</code>, <code>app.ts</code>, <code>editor/upload.ts</code>, <code>imports/upload.ts</code></td><td style="text-align:center">반영완료</td></tr><tr><td style="text-align:left"><strong>S-10</strong></td><td style="text-align:left">파일 저장·경로조작</td><td style="text-align:left">사용자 파일명/폴더명이 디스크 경로를 결정하여 Path Traversal 위험</td><td style="text-align:center">높음</td><td style="text-align:left">Content-Addressed Blob 저장(<code>/srv/tdms/blobs/{ab}/{cd}/{sha256}</code>) + Nginx <code>/_blob/</code> <code>internal</code> <code>X-Accel-Redirect</code> 직송</td><td style="text-align:left"><code>core/blob.ts</code>, <code>core/files.ts</code>, <code>web-nginx.conf</code></td><td style="text-align:center">반영완료</td></tr><tr><td style="text-align:left"><strong>S-11</strong></td><td style="text-align:left">엑셀 수식 주입</td><td style="text-align:left">사용자 입력값(<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>)의 Excel 수식 실행 (CSV Injection)</td><td style="text-align:center">중간</td><td style="text-align:left"><code>tdms_worker/handlers/excel.py</code> <code>neutralize()</code> 및 반출 <code>반출목록.xlsx</code> 전 셀 수식 무력화 적용</td><td style="text-align:left"><code>tdms_worker/handlers/excel.py</code>, <code>zipbuild.py</code></td><td style="text-align:center">반영완료</td></tr><tr><td style="text-align:left"><strong>S-12</strong></td><td style="text-align:left">시크릿·로그 노출</td><td style="text-align:left">평문 비밀값 관리 및 로그 내 비밀번호·쿠키 출력 위험</td><td style="text-align:center">중간</td><td style="text-align:left"><code>.env</code> Git 제외 + <code>chmod 600</code> + systemd <code>LoadCredential</code> 지원 + <code>pino</code> <code>redact</code> 마스킹 + 백업 덤프 시 비밀번호 해시 치환</td><td style="text-align:left"><code>.gitignore</code>, <code>core/config.ts</code>, <code>app.ts</code>, <code>handlers/backup.py</code></td><td style="text-align:center">반영완료</td></tr><tr><td style="text-align:left"><strong>S-13</strong></td><td style="text-align:left">Zip·변환 파서 보안</td><td style="text-align:left">Zip Slip, Zip Bomb, 외부 변환기 커맨드 인젝션</td><td style="text-align:center">높음</td><td style="text-align:left"><code>imports/zip.ts</code> 경로·크기·항목수(2만)·압축률(200배)·실제해제크기·CRC32 전수 검증 + <code>subprocess.run(list)</code>(<code>shell=False</code>) + 180초 타임아웃</td><td style="text-align:left"><code>modules/imports/zip.ts</code>, <code>editor/zipPlan.ts</code>, <code>handlers/preview.py</code></td><td style="text-align:center">반영완료</td></tr></tbody></table></div>
+<hr />
+<h2>2. OWASP Top 10 (2021) 기반 보안 점검 기준표</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">OWASP 분류</th><th style="text-align:left">점검 항목</th><th style="text-align:left">설계·구현 통제 내용</th><th style="text-align:left">점검 근거</th><th style="text-align:center">판정</th></tr></thead><tbody><tr><td style="text-align:left"><strong>A01: Broken Access Control</strong></td><td style="text-align:left">선언형 RBAC 및 수평 권한(IDOR) 통제</td><td style="text-align:left"><code>defineRoute</code> 권한 강제, <code>assertRouteDeclarations</code>, <code>jobs</code>/<code>cart</code>/<code>favorites</code> 소유자 검사, <code>other_user</code> 권한 강제</td><td style="text-align:left"><code>core/route.ts</code>, <code>jobs/routes.ts</code>, <code>cart/routes.ts</code></td><td style="text-align:center">양호</td></tr><tr><td style="text-align:left"><strong>A01: Broken Access Control</strong></td><td style="text-align:left">디렉터리 경로 탈출 및 내부 파일 직접 접근 차단</td><td style="text-align:left">Blob SHA-256 주소화, Nginx <code>/_blob/</code> <code>internal</code>, <code>backup.py</code> <code>_target_dir()</code> 경계 검증</td><td style="text-align:left"><code>core/files.ts</code>, <code>web-nginx.conf</code>, <code>handlers/backup.py</code></td><td style="text-align:center">양호</td></tr><tr><td style="text-align:left"><strong>A02: Cryptographic Failures</strong></td><td style="text-align:left">전송·저장 암호화 및 키 관리</td><td style="text-align:left">HTTPS TLS + HSTS 1년, PBKDF2-SHA256 600,000회, TOTP 비밀키 AES-256-GCM + HKDF-SHA256</td><td style="text-align:left"><code>tdms.jsini.co.kr.conf</code>, <code>core/password.ts</code>, <code>core/totp.ts</code></td><td style="text-align:center">조건부 양호 (<code>TOTP_ENC_KEY</code> 분리 권고)</td></tr><tr><td style="text-align:left"><strong>A03: Injection</strong></td><td style="text-align:left">SQL Injection 방어</td><td style="text-align:left">전 모듈 <code>pg</code> 파라미터 바인딩(<code>$1..$N</code>), 정렬/필터 화이트리스트 맵(<code>MDB_SORT_SQL</code>, <code>AUDIT_SORT_SQL</code> 등)</td><td style="text-align:left"><code>packages/api/src/modules/*/queries.ts</code>, <code>handlers/excel.py</code></td><td style="text-align:center">양호</td></tr><tr><td style="text-align:left"><strong>A03: Injection</strong></td><td style="text-align:left">OS Command / Formula Injection 방어</td><td style="text-align:left"><code>subprocess.run(args_list)</code> (<code>shell=False</code>), <code>neutralize()</code> 수식 접두 <code>&#x27;</code> 치환</td><td style="text-align:left"><code>handlers/preview.py</code>, <code>handlers/backup.py</code>, <code>handlers/excel.py</code></td><td style="text-align:center">양호</td></tr><tr><td style="text-align:left"><strong>A04: Insecure Design</strong></td><td style="text-align:left">비동기 작업·리비전 상태 머신 무결성</td><td style="text-align:left">순수 함수 상태 머신(<code>revision.ts</code>), <code>SKIP LOCKED</code> 큐, 2단계 Zip 확인 티켓(30분 TTL, 사용자 바인딩)</td><td style="text-align:left"><code>contracts/revision.ts</code>, <code>editor/upload.ts</code>, <code>tdms_worker/__main__.py</code></td><td style="text-align:center">양호</td></tr><tr><td style="text-align:left"><strong>A05: Security Misconfiguration</strong></td><td style="text-align:left">HTTP 보안 헤더·오류 메시지 정보 노출 방지</td><td style="text-align:left"><code>nosniff</code>, <code>X-Frame-Options</code>, <code>Referrer-Policy</code>, <code>CSP</code>, 5xx 내부 스택 미노출(<code>INTERNAL_ERROR</code>), Nginx location별 헤더 include</td><td style="text-align:left"><code>security-headers.conf</code>, <code>app.ts</code></td><td style="text-align:center">조건부 양호 (<code>CSP script-src</code> 고도화 권고)</td></tr><tr><td style="text-align:left"><strong>A06: Vulnerable Components</strong></td><td style="text-align:left">의존성 버전 고정 및 무결성 검증</td><td style="text-align:left"><code>pnpm-lock.yaml</code> <code>--frozen-lockfile</code>, LibreDWG 0.13.4 SHA-256 체크섬 검증 빌드</td><td style="text-align:left"><code>Dockerfile.api</code>, <code>Dockerfile.web</code>, <code>Dockerfile.worker</code></td><td style="text-align:center">양호</td></tr><tr><td style="text-align:left"><strong>A07: Identification &amp; Auth Failures</strong></td><td style="text-align:left">인증 우회 경로 제거 및 MFA 강제</td><td style="text-align:left">PBKDF2·잠금·TOTP·세션 무효화 구현 완료. 단, 개발용 <code>quick-login</code> 라우트 및 <code>AUTH_TOTP_SKIP</code> 운영 차단 필요</td><td style="text-align:left"><code>modules/auth/routes.ts</code>, <code>core/config.ts</code></td><td style="text-align:center"><strong>조치 필요 (운영 전환 전)</strong></td></tr><tr><td style="text-align:left"><strong>A08: Software &amp; Data Integrity</strong></td><td style="text-align:left">CI/CD 무결성·마이그레이션 변조 차단</td><td style="text-align:left"><code>db/migrate.mjs</code> 적용 완료 SQL 체크섬 검증(수정 시 배포 중단), Git SHA 불변 태그 배포·자동 롤백</td><td style="text-align:left"><code>db/migrate.mjs</code>, <code>.github/workflows/deploy.yml</code></td><td style="text-align:center">양호</td></tr><tr><td style="text-align:left"><strong>A09: Security Logging &amp; Monitoring</strong></td><td style="text-align:left">감사 로그 불변성 및 민감정보 마스킹</td><td style="text-align:left">월 파티션 <code>audit_log</code> + <code>trg_audit_no_update</code> 불변 트리거 + <code>pino</code> redact + <code>X-Request-Id</code> 추적</td><td style="text-align:left"><code>core/audit.ts</code>, <code>0006_ops_jobs_audit.sql</code>, <code>app.ts</code></td><td style="text-align:center">양호</td></tr><tr><td style="text-align:left"><strong>A10: SSRF</strong></td><td style="text-align:left">서버 측 외부 URL 요청 차단</td><td style="text-align:left">서버에서 사용자 입력 URL로 아웃바운드 HTTP 요청을 수행하는 기능 없음 (폐쇄 사내망 전제)</td><td style="text-align:left">전 API 모듈 / Worker</td><td style="text-align:center">해당없음(안전)</td></tr></tbody></table></div>
+<hr />
+<h2>3. 운영 전환 전 보안 최종 점검 체크리스트</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">점검 ID</th><th style="text-align:left">점검 항목</th><th style="text-align:left">확인 기준 / 명령</th><th style="text-align:left">목표 상태</th><th style="text-align:left">담당</th></tr></thead><tbody><tr><td style="text-align:left"><strong>SEC-CHK-01</strong></td><td style="text-align:left">개발용 <code>quick-login</code> 비활성화</td><td style="text-align:left"><code>NODE_ENV=production</code>에서 <code>/auth/quick-login*</code> 404 반환 확인</td><td style="text-align:left">운영 전환 전 필수</td><td style="text-align:left">개발/보안</td></tr><tr><td style="text-align:left"><strong>SEC-CHK-02</strong></td><td style="text-align:left">TOTP 2차 인증 강제 적용</td><td style="text-align:left">운영 <code>/srv/tdms/.env</code> 내 <code>AUTH_TOTP=required</code>, <code>AUTH_TOTP_SKIP=off</code> 설정 확인</td><td style="text-align:left">운영 전환 전 필수</td><td style="text-align:left">운영/보안</td></tr><tr><td style="text-align:left"><strong>SEC-CHK-03</strong></td><td style="text-align:left">시크릿 분리 및 권한 제한</td><td style="text-align:left"><code>SESSION_SECRET</code>·<code>TOTP_ENC_KEY</code> 각각 32자 이상 독립 랜덤 생성, <code>.env</code> <code>chmod 600</code></td><td style="text-align:left">운영 전환 전 필수</td><td style="text-align:left">운영</td></tr><tr><td style="text-align:left"><strong>SEC-CHK-04</strong></td><td style="text-align:left">PostgreSQL 외부 접근 차단</td><td style="text-align:left"><code>31015</code> 포트 방화벽/<code>pg_hba.conf</code>에서 사내 관리망·Docker 게이트웨이 외 차단, 개발/운영 DB 분리</td><td style="text-align:left">운영 전환 전 필수</td><td style="text-align:left">인프라/DBA</td></tr><tr><td style="text-align:left"><strong>SEC-CHK-05</strong></td><td style="text-align:left"><code>audit_log</code> DB 역할 권한 회수</td><td style="text-align:left">운영 DB 앱 역할 대상 <code>REVOKE DELETE, UPDATE ON ghub_tdms.audit_log</code> 및 파티션 상속 확인</td><td style="text-align:left">운영 전환 전 필수</td><td style="text-align:left">DBA</td></tr><tr><td style="text-align:left"><strong>SEC-CHK-06</strong></td><td style="text-align:left">호스트 Nginx 설정 및 점검 화면 검증</td><td style="text-align:left"><code>nginx -t</code>, <code>HSTS</code>, <code>X-Forwarded-For $remote_addr</code>, <code>/var/www/tdms-down/</code> 503 응답 검증</td><td style="text-align:left">배포 시 검증</td><td style="text-align:left">인프라</td></tr><tr><td style="text-align:left"><strong>SEC-CHK-07</strong></td><td style="text-align:left">CSP <code>script-src</code> 강화 검토</td><td style="text-align:left">인라인 스크립트 해시화 및 PDF.js 워커 호환성 브라우저 E2E 검증 후 헤더 추가</td><td style="text-align:left">2차 고도화</td><td style="text-align:left">프론트/보안</td></tr><tr><td style="text-align:left"><strong>SEC-CHK-08</strong></td><td style="text-align:left">정기 취약점 스캔 (<code>pnpm audit</code> / <code>bandit</code> / <code>trivy</code>)</td><td style="text-align:left">월 1회 의존성 및 컨테이너 이미지 취약점 점검</td><td style="text-align:left">정기 운영</td><td style="text-align:left">운영/보안</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub TDMS · SD-06-02</span>
+      <span>기준일: 2026-12-01 · v1.0</span>
+    </div>
+  </div>
+</body>
+</html>

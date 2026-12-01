@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SD-05-01 REST API 및 인터페이스 상세 설계서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 16mm 14mm 16mm 14mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.8pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1080px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id { font-family: "Noto Sans Mono CJK KR", monospace; font-size: 11pt; font-weight: 700; background: rgba(255,255,255,0.16); padding: 3px 10px; border-radius: 4px; }
+h1 { font-size: 18pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 13pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 22px 0 10px 0; }
+h3 { font-size: 10.5pt; color: #2c4a75; margin: 15px 0 6px 0; }
+h4 { font-size: 9.8pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 6px 0 9px 0; }
+ul, ol { margin: 5px 0 10px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 16px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.4pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 9px 14px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 8px 0 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 8px;
+  border: 1px solid #1B365D;
+  white-space: nowrap;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.7pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 4px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 180px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 10px 0 14px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 8pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.8pt;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 24px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 8pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">04. 시스템설계 표준 산출물</div>
+      </div>
+      <div class="doc-id">SD-05-01 · v1.0</div>
+    </div>
+    <h1>REST API 및 인터페이스 상세 설계서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>SD-05-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전</strong></td><td style="text-align:left"><code>v1.0</code></td></tr><tr><td style="text-align:left"><strong>작성 기준일</strong></td><td style="text-align:left">2026-12-01</td></tr><tr><td style="text-align:left"><strong>기준 소스</strong></td><td style="text-align:left"><code>packages/contracts/src/<em></code>, <code>packages/api/src/app.ts</code>, <code>modules/</em></code> (211개 런타임 엔드포인트)</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>04. 시스템설계 &gt; 05. API및인터페이스설계</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. REST API 공통 규약</h2>
+<h3>1.1 엔드포인트 주소 및 프록시 규칙</h3>
+<ul><li><strong>외부 클라이언트 호출 경로</strong>: <code>https://&lt;host&gt;/api/&lt;resource&gt;</code></li><li><strong>내부 라우트 경로</strong>: 웹 컨테이너 Nginx(<code>web-nginx.conf</code>)가 <code>/api/</code> 접두사를 제거하여 <code>http://tdms_api/</code>(<code>api:8080</code>)로 전달한다. (예: 외부 <code>GET /api/auth/me</code> → Fastify <code>GET /auth/me</code>)</li><li><strong>프로토콜 및 인코딩</strong>: JSON (<code>Content-Type: application/json; charset=utf-8</code>), 파일 업로드는 <code>multipart/form-data</code>(최대 2GB, 최대 50파일), 실시간 진행률은 SSE (<code>text/event-stream</code>).</li></ul>
+<h3>1.2 인증·세션·보안 헤더 규약</h3>
+<ul><li><strong>세션 쿠키</strong>: <code>tdms_sid</code> (<code>HttpOnly</code>, <code>SameSite=Strict</code>, 운영 <code>Secure</code>, 유효 12시간). 브라우저는 <code>credentials: &#x27;same-origin&#x27;</code>으로 자동 전송한다.</li><li><strong>CSRF 보호</strong>: 상태 변경 메서드(<code>POST</code>/<code>PUT</code>/<code>PATCH</code>/<code>DELETE</code>)에 <code>Origin</code> 헤더가 존재할 경우 <code>X-Forwarded-Host</code> 또는 <code>Host</code>와 일치해야 하며, 불일치 시 <code>403 CROSS_ORIGIN_WRITE</code>를 반환한다.</li><li><strong>추적 헤더</strong>: 웹 Nginx가 <code>X-Request-Id</code>를 생성·전달하며, Fastify 로그(<code>pino</code>)와 <code>audit_log.request_id</code>에 동일 기록된다.</li></ul>
+<h3>1.3 Keyset 커서 페이징 및 쿼리스트링 규약 (<code>@tdms/contracts/common.ts</code>)</h3>
+<ul><li><strong>요청 (<code>PageQuery</code>)</strong>: <code>?cursor=&lt;base64url&gt;&amp;limit=100</code> (<code>limit</code>: 1~2,000, 기본 100). <code>OFFSET</code>을 사용하지 않고 <code>(sortValue, id)</code> base64url 커서로 전 페이지 일정 응답속도를 보장한다.</li><li><strong>응답 (<code>pageResult</code>)</strong>: <code>{ &quot;items&quot;: [...], &quot;nextCursor&quot;: &quot;string|null&quot;, &quot;total&quot;: &quot;number|null&quot; }</code> (<code>total</code>은 첫 페이지에서만 계산하고 후속 페이지는 <code>null</code> 반환).</li><li><strong>불리언 파라미터 (<code>BoolParam</code>)</strong>: <code>&#x27;true&#x27;|&#x27;1&#x27;|&#x27;yes&#x27;</code> → <code>true</code>, <code>&#x27;false&#x27;|&#x27;0&#x27;|&#x27;no&#x27;</code> → <code>false</code> 명시 변환 (JS <code>Boolean(&quot;false&quot;) === true</code> 함정 차단).</li><li><strong>복수 선택 필터</strong>: 배열 파라미터는 동일 키 반복(<code>?screen=TDB조회&amp;screen=MDB조회</code>) 형식을 사용한다.</li></ul>
+<h3>1.4 공통 오류 응답 규격 (<code>ErrorResponse</code>)</h3>
+<div class="code-box"><div class="code-lang">json</div><pre><code>{
+  &quot;code&quot;: &quot;FORBIDDEN&quot;,
+  &quot;message&quot;: &quot;권한이 없습니다.&quot;,
+  &quot;requiredPermission&quot;: &quot;screen.tdb_editor.document&quot;,
+  &quot;detail&quot;: {}
+}</code></pre></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:center">HTTP 상태</th><th style="text-align:left">대표 <code>code</code></th><th style="text-align:left">의미 및 클라이언트 처리</th></tr></thead><tbody><tr><td style="text-align:center"><code>400</code></td><td style="text-align:left"><code>VALIDATION_FAILED</code></td><td style="text-align:left">Zod 또는 Fastify 스키마 검증 실패 (<code>detail.issues</code> 포함)</td></tr><tr><td style="text-align:center"><code>401</code></td><td style="text-align:left"><code>UNAUTHORIZED</code>, <code>MFA_EXPIRED</code></td><td style="text-align:left">미로그인 또는 세션 만료 (<code>api.ts</code>가 단일 <code>ReauthenticationModal</code> 호출 후 자동 재시도)</td></tr><tr><td style="text-align:center"><code>403</code></td><td style="text-align:left"><code>FORBIDDEN</code>, <code>PASSWORD_CHANGE_REQUIRED</code>, <code>CROSS_ORIGIN_WRITE</code></td><td style="text-align:left">권한 미보유(<code>requiredPermission</code> 포함), 초기 비밀번호 변경 강제, CSRF 출처 위반</td></tr><tr><td style="text-align:center"><code>404</code></td><td style="text-align:left"><code>NOT_FOUND</code></td><td style="text-align:left">대상 리소스 미존재</td></tr><tr><td style="text-align:center"><code>409</code></td><td style="text-align:left"><code>DUPLICATE</code>, <code>FOLDER_NOT_EMPTY</code>, <code>ALREADY_REVIEWED</code>, <code>MFA_SECRET_UNREADABLE</code></td><td style="text-align:left">도메인 상태 충돌·중복</td></tr><tr><td style="text-align:center"><code>413</code> / <code>415</code></td><td style="text-align:left"><code>PAYLOAD_TOO_LARGE</code> / <code>UNSUPPORTED_MEDIA_TYPE</code></td><td style="text-align:left">2GB 업로드 상한 초과 / 미지원 미디어 타입</td></tr><tr><td style="text-align:center"><code>422</code></td><td style="text-align:left"><code>CONTENT_MISMATCH</code>, <code>EMPTY_FILE</code>, <code>REV_TAIL</code>, <code>MFA_INVALID</code>, <code>ZIP_LIMIT</code></td><td style="text-align:left">형식은 맞으나 업무 규칙 위반 (매직바이트 불일치, 리비전 표기 오류 등)</td></tr><tr><td style="text-align:center"><code>429</code></td><td style="text-align:left"><code>ACCOUNT_LOCKED</code></td><td style="text-align:left">계정 5회 또는 IP 20회 실패로 15분 잠금</td></tr><tr><td style="text-align:center"><code>500</code> / <code>503</code></td><td style="text-align:left"><code>INTERNAL_ERROR</code> / <code>SERVICE_UNAVAILABLE</code></td><td style="text-align:left">미처리 내부 오류(스택 미노출) / 배포·점검 중 Nginx <code>@api_down</code> 응답</td></tr></tbody></table></div>
+<hr />
+<h2>2. 도메인별 API 구성 요약 (총 211개 엔드포인트)</h2>
+<div class="table-wrap"><table class="data-table dense"><thead><tr><th style="text-align:left">모듈</th><th style="text-align:right">건수</th><th style="text-align:right">GET</th><th style="text-align:right">POST</th><th style="text-align:right">PATCH</th><th style="text-align:right">PUT</th><th style="text-align:right">DELETE</th><th style="text-align:left">주요 기능 영역</th></tr></thead><tbody><tr><td style="text-align:left"><code>app</code></td><td style="text-align:right">1</td><td style="text-align:right">1</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:left">헬스체크 (<code>/health</code>)</td></tr><tr><td style="text-align:left"><code>auth</code></td><td style="text-align:right">10</td><td style="text-align:right">2</td><td style="text-align:right">6</td><td style="text-align:right">0</td><td style="text-align:right">2</td><td style="text-align:right">0</td><td style="text-align:left">로그인, TOTP MFA, 로그아웃, 내 정보/권한/메뉴, 프로필·레이아웃, 비밀번호 변경/미루기</td></tr><tr><td style="text-align:left"><code>folders</code></td><td style="text-align:right">1</td><td style="text-align:right">1</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:left">TDB/MDB 지연 로딩 폴더 트리 (<code>/folders</code>)</td></tr><tr><td style="text-align:left"><code>documents</code></td><td style="text-align:right">12</td><td style="text-align:right">9</td><td style="text-align:right">3</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:left">TDB 목록/상세/이력/네비게이션/원본·사본 조회/리비전 비고</td></tr><tr><td style="text-align:left"><code>files</code></td><td style="text-align:right">5</td><td style="text-align:right">5</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:left">TDB·MDB 파일 다운로드, 인라인 열람, DWG/DXF 렌디션 상태 및 변환 PDF 열람</td></tr><tr><td style="text-align:left"><code>imports</code></td><td style="text-align:right">17</td><td style="text-align:right">6</td><td style="text-align:right">11</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:left">반입 Zip/선택 반입 실행, 검수 대기 승인/반려, 확인 필요 재첨부/경로재선택/재검수/반려</td></tr><tr><td style="text-align:left"><code>editor</code></td><td style="text-align:right">22</td><td style="text-align:right">5</td><td style="text-align:right">15</td><td style="text-align:right">2</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:left">TDB 폴더·자료 CRUD, 단건/일괄 교체, 신규/Zip 등록, 삭제·폐기 보관함, 짝 폴더 병합</td></tr><tr><td style="text-align:left"><code>distributions</code></td><td style="text-align:right">10</td><td style="text-align:right">6</td><td style="text-align:right">4</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:left">반출 실행(Zip 작업), 반출이력·Zip별·미입고 조회, 수동 반납, 반출 Zip 다운로드, 비고</td></tr><tr><td style="text-align:left"><code>mdb</code> + <code>mdb_browse</code></td><td style="text-align:right">60</td><td style="text-align:right">26</td><td style="text-align:right">24</td><td style="text-align:right">7</td><td style="text-align:right">0</td><td style="text-align:right">3</td><td style="text-align:left">MDB 조회/상세/미리보기/다운로드Zip, 편집/등록/교체/보관함, Tag이력, 타입목록 3종(18건)</td></tr><tr><td style="text-align:left"><code>cart</code></td><td style="text-align:right">10</td><td style="text-align:right">2</td><td style="text-align:right">4</td><td style="text-align:right">2</td><td style="text-align:right">0</td><td style="text-align:right">2</td><td style="text-align:left">반출대기함 계층 폴더 CRUD, 도면 담기/이동/제거</td></tr><tr><td style="text-align:left"><code>favorites</code></td><td style="text-align:right">9</td><td style="text-align:right">4</td><td style="text-align:right">2</td><td style="text-align:right">1</td><td style="text-align:right">0</td><td style="text-align:right">2</td><td style="text-align:left">PDF 마크업 보관 저장·목록·상세·수정·삭제·대상 매칭</td></tr><tr><td style="text-align:left"><code>stamps</code></td><td style="text-align:right">5</td><td style="text-align:right">2</td><td style="text-align:right">1</td><td style="text-align:right">0</td><td style="text-align:right">1</td><td style="text-align:right">1</td><td style="text-align:left">도면 마크업 스탬프 조회 및 관리자 등록/수정/삭제</td></tr><tr><td style="text-align:left"><code>catalog</code></td><td style="text-align:right">10</td><td style="text-align:right">2</td><td style="text-align:right">6</td><td style="text-align:right">2</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:left">공사(<code>/projects</code>)·업체(<code>/vendors</code>) 추가·이름변경·숨김/숨김해제</td></tr><tr><td style="text-align:left"><code>jobs</code></td><td style="text-align:right">6</td><td style="text-align:right">4</td><td style="text-align:right">2</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:left">전량 엑셀 내보내기 요청, 내 작업 목록/상세/취소, SSE 진행률, 결과 다운로드</td></tr><tr><td style="text-align:left"><code>admin</code></td><td style="text-align:right">33</td><td style="text-align:right">13</td><td style="text-align:right">12</td><td style="text-align:right">2</td><td style="text-align:right">4</td><td style="text-align:right">2</td><td style="text-align:left">감사로그, 사용자·협력사·그룹 CRUD, 36리프/개인/메뉴CRUD 권한, 동적 메뉴, 백업 관리</td></tr><tr><td style="text-align:left"><strong>합계</strong></td><td style="text-align:right"><strong>211</strong></td><td style="text-align:right"><strong>88</strong></td><td style="text-align:right"><strong>94</strong></td><td style="text-align:right"><strong>14</strong></td><td style="text-align:right"><strong>7</strong></td><td style="text-align:right"><strong>8</strong></td><td style="text-align:left"><strong>PUBLIC 6 · AUTH 49 · anyPerm 14 · perm 142</strong></td></tr></tbody></table></div>
+<hr />
+<h2>3. 주요 핵심 API 상세 계약</h2>
+<h3>3.1 인증 및 2차 인증 (<code>auth</code>)</h3>
+<ul><li><strong><code>POST /auth/login</code></strong> (<code>PUBLIC</code>, 감사: 로그인/로그인)</li><li>요청: <code>{ loginId: string, password: string, skipMfa?: boolean }</code></li><li>응답 (<code>200 LoginResult</code> 분기 Union):</li><li>세션 즉시 발급: <code>{ ok: true, mfa: &quot;none&quot;, mustChangePassword: boolean }</code> + <code>Set-Cookie: tdms_sid</code></li><li>2차 인증 확인 대기: <code>{ ok: true, mfa: &quot;verify&quot;, challenge: string, expiresInSec: 300 }</code></li><li>2차 인증 최초 등록: <code>{ ok: true, mfa: &quot;enroll&quot;, challenge: string, expiresInSec: 900, enrollment: { secret, otpauthUrl, qrSvg, issuer, account } }</code></li><li><strong><code>POST /auth/mfa</code></strong> (<code>PUBLIC</code>, 감사: 로그인/2차 인증)</li><li>요청: <code>{ challenge: string, code: string(6자리) }</code></li><li>응답 (<code>200</code>): <code>{ ok: true, mustChangePassword: boolean, enrolled: boolean }</code> + <code>Set-Cookie: tdms_sid</code></li><li><strong><code>GET /auth/me</code></strong> (<code>AUTHENTICATED</code>)</li><li>응답 (<code>200 MeResponse</code>): 사용자 프로필, <code>role</code>, <code>permissions: string[]</code>(36리프 중 보유분), <code>menu</code>(접근 허용·활성 메뉴 정렬 목록), <code>menuPermissions: Record&lt;code, {canView, canCreate, canRead, canUpdate, canDelete}&gt;</code>, <code>layoutMode</code>, <code>sidebarPinned</code>.</li></ul>
+<h3>3.2 파일 전송 및 DWG 미리보기 렌디션 (<code>files</code>)</h3>
+<ul><li><strong><code>GET /files/:id/view</code></strong> (<code>TDB_READ</code>, 감사: 자료 상세/열람) / <strong><code>GET /files/:id/download</code></strong> (<code>TDB_READ</code>, 감사: 자료 상세/다운로드)</li><li>응답: 운영 환경 <code>X-Accel-Redirect: /_blob/{hex[0:2]}/{hex[2:4]}/{hex}</code> + <code>Content-Disposition</code>(inline/attachment, RFC 5987) + <code>X-Content-Type-Options: nosniff</code>.</li><li><strong><code>GET /files/:id/rendition</code></strong> (<code>TDB_READ</code>)</li><li>동작: DWG/DXF 원본의 <code>preview_renditions</code> 캐시 확인. 미존재 시 <code>convert_preview</code> 비동기 작업을 <code>jobs</code>에 등록하고 <code>{ state: &quot;pending&quot;, error: null }</code> 반환. 완료 시 <code>{ state: &quot;done&quot;, error: null }</code> 반환 → 클라이언트가 <code>GET /files/:id/preview</code>를 PDF 뷰어로 로드.</li></ul>
+<h3>3.3 편집기 Zip 2단계 업로드 계약 (<code>editor</code>)</h3>
+<ul><li><strong><code>POST /editor/zip-register</code></strong> (<code>permission(&#x27;screen.tdb_editor.zip_register&#x27;)</code>, <code>multipart/form-data</code>)</li><li>1차 호출(파일 포함): 중앙 디렉터리 사전 검증 후 확인 필요 항목(위험 경로·중복·편측) 발견 시 <code>200 { needsConfirmation: true, token, unsafePaths, duplicates, partial, pairFolders }</code>.</li><li>2차 호출(<code>token</code> + <code>confirm*</code> 플래그, 파일 재전송 불필요): 티켓 검증(30분 TTL, 요청 사용자 일치) 후 <code>202 { jobId }</code> 반환 → 백그라운드 해제·등록 및 SSE 진행률 제공.</li></ul>
+<hr />
+<h2>4. 비동기 작업 및 SSE 진행률 인터페이스 (<code>jobs</code>)</h2>
+<h3>4.1 비동기 요청 → SSE 스트림 → 결과 다운로드 시퀀스</h3>
+<ol><li><strong>작업 발행 (<code>202 Accepted</code>)</strong>: <code>POST /jobs/excel-export</code>, <code>POST /distributions/execute</code>, <code>POST /mdb/download-zip</code>, <code>POST /backup/run</code>, <code>POST /imports/zip</code> 등 → <code>{ &quot;jobId&quot;: 123 }</code> 즉시 반환.</li><li><strong>SSE 진행률 구독</strong>: <code>GET /jobs/:id/stream</code></li></ol>
+<ul><li>응답 헤더: <code>Content-Type: text/event-stream</code>, <code>Cache-Control: no-cache, no-transform</code>, <code>Connection: keep-alive</code>, <code>X-Accel-Buffering: no</code>.</li><li>이벤트 페이로드 (1초 주기, 종결 상태 <code>done</code>|<code>failed</code>|<code>canceled</code> 도달 시 서버가 스트림 종료):</li></ul>
+<div class="code-box"><div class="code-lang">text</div><pre><code>     data: {&quot;id&quot;:123,&quot;kind&quot;:&quot;excel_export&quot;,&quot;state&quot;:&quot;running&quot;,&quot;progress&quot;:45,&quot;progressNote&quot;:&quot;4,000행 기록&quot;,&quot;error&quot;:null,&quot;result&quot;:null,&quot;createdAt&quot;:&quot;...&quot;,&quot;finishedAt&quot;:null}</code></pre></div>
+<ol><li><strong>결과 다운로드</strong>: <code>GET /jobs/:id/download</code> → <code>jobs.result.{sha256, filename, byteSize}</code> 기반으로 <code>X-Accel-Redirect</code> 직송. (백업 결과물은 <code>GET /backup/runs/:id/download</code>로 <code>BACKUP_ROOT</code>에서 별도 제공)</li></ol>
+<hr />
+<h2>5. 내부 프로세스 간 인터페이스 계약 (API ↔ PostgreSQL ↔ Python Worker)</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">인터페이스 채널</th><th style="text-align:left">방향</th><th style="text-align:left">메커니즘</th><th style="text-align:left">페이로드 / 계약</th></tr></thead><tbody><tr><td style="text-align:left"><strong>작업 발행 알림</strong></td><td style="text-align:left">API → PG → Worker</td><td style="text-align:left"><code>jobs</code> INSERT 트리거 <code>trg_jobs_notify</code> → <code>NOTIFY job_enqueued</code></td><td style="text-align:left"><code>job.id</code> 텍스트. 워커는 <code>FOR UPDATE SKIP LOCKED</code>로 <code>priority, id</code> 순 원자적 획득</td></tr><tr><td style="text-align:left"><strong>작업 페이로드</strong></td><td style="text-align:left">API → Worker</td><td style="text-align:left"><code>jobs.payload</code> (<code>jsonb</code>)</td><td style="text-align:left"><code>excel_export</code>: <code>{target, filters, filename}</code> · <code>convert_preview</code>: <code>{sourceSha, ext}</code> · <code>zip_build</code>: <code>{kind, documentIds|fileIds|batchId, zipName, keepPaths, vendorName}</code> · <code>backup</code>: <code>{runId, kind, scope, storagePath, compressed}</code></td></tr><tr><td style="text-align:left"><strong>작업 결과·진행률</strong></td><td style="text-align:left">Worker → PG → API</td><td style="text-align:left"><code>jobs.progress</code>, <code>progress_note</code>, <code>heartbeat_at</code>, <code>result</code> (<code>jsonb</code>)</td><td style="text-align:left"><code>result</code>: <code>{filename, sha256, byteSize, ...}</code> 또는 <code>{backupFile, byteSize, fileCount, missingCount}</code></td></tr><tr><td style="text-align:left"><strong>캐시 무효화 방송</strong></td><td style="text-align:left">API → PG → API(다중)</td><td style="text-align:left"><code>SELECT pg_notify($1, &#x27;&#x27;)</code> / <code>LISTEN</code></td><td style="text-align:left">4채널: <code>cache_perm</code>, <code>cache_tree</code>, <code>cache_types</code>, <code>cache_menu</code></td></tr><tr><td style="text-align:left"><strong>공유 Blob 저장소</strong></td><td style="text-align:left">API ↔ Worker → Web</td><td style="text-align:left">호스트 볼륨 <code>/srv/tdms/blobs/{ab}/{cd}/{sha256}</code> (UID 1000 공유)</td><td style="text-align:left"><code>api</code>·<code>worker</code>가 <code>.part</code> 복사+원자적 <code>rename</code> 쓰기, <code>web</code>은 <code>:ro</code> 마운트로 <code>sendfile</code> 읽기 전용</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub TDMS · SD-05-01</span>
+      <span>기준일: 2026-12-01 · v1.0</span>
+    </div>
+  </div>
+</body>
+</html>

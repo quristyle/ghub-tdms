@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SD-03-01 화면 설계서 (UI 정의서 / 스토리보드) — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 16mm 14mm 16mm 14mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.8pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1080px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id { font-family: "Noto Sans Mono CJK KR", monospace; font-size: 11pt; font-weight: 700; background: rgba(255,255,255,0.16); padding: 3px 10px; border-radius: 4px; }
+h1 { font-size: 18pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 13pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 22px 0 10px 0; }
+h3 { font-size: 10.5pt; color: #2c4a75; margin: 15px 0 6px 0; }
+h4 { font-size: 9.8pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 6px 0 9px 0; }
+ul, ol { margin: 5px 0 10px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 16px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.4pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 9px 14px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 8px 0 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 8px;
+  border: 1px solid #1B365D;
+  white-space: nowrap;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.7pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 4px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 180px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 10px 0 14px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 8pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.8pt;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 24px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 8pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">04. 시스템설계 표준 산출물</div>
+      </div>
+      <div class="doc-id">SD-03-01 · v1.0</div>
+    </div>
+    <h1>화면 설계서 (UI 정의서 / 스토리보드)</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>SD-03-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전</strong></td><td style="text-align:left"><code>v1.0</code></td></tr><tr><td style="text-align:left"><strong>작성 기준일</strong></td><td style="text-align:left">2026-12-01</td></tr><tr><td style="text-align:left"><strong>기준 소스 / DB</strong></td><td style="text-align:left"><code>packages/web/src/pages/*</code> (23개 화면 + 5개 MDB 모달), <code>AppShell.vue</code>, <code>menus</code> 테이블(17개 메뉴)</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>04. 시스템설계 &gt; 03. 화면설계</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 공통 레이아웃 및 앱 셸 설계 (<code>AppShell.vue</code>)</h2>
+<p>TDMS의 모든 업무 화면(단독 <code>bare</code> 화면 3종 제외)은 <code>AppShell.vue</code> 틀 안에서 렌더링되며, 사용자 개인 설정(<code>users.layout_mode</code>: <code>both</code> | <code>top</code> | <code>sidebar</code>, <code>sidebar_pinned</code>)에 따라 3가지 내비게이션 형태를 지원한다.</p>
+<div class="code-box"><div class="code-lang">text</div><pre><code>┌──────────────────────────────────────────────────────────────────────────────┐
+│ [로고·TDMS]  [가로 메뉴 (layout=both|top)]   [TDB수정 N][TDB반출 N][보관 N]   │
+│                                              [반출함 N][테마][도움말][사용자▼] │
+├──────────────┬───────────────────────────────────────────────────────────────┤
+│ 좌측 내비    │ 메인 콘텐츠 영역 (&lt;RouterView&gt; + keep-alive 캐싱)              │
+│ (both|sidebar│  ┌─────────────┬───────────────────────────────────────────┐  │
+│  접기 56px   │  │ 폴더 트리   │ 조회 조건 바 (FloatField + 초기화/조회)    │  │
+│  핀 고정)    │  │ (폭 조절)   ├───────────────────────────────────────────┤  │
+│ ·도면 (TDB)  │  │ LazyTree    │ 액션 툴바 (권한별 버튼 v-permission)      │  │
+│ ·데이터북    │  │             ├───────────────────────────────────────────┤  │
+│ ·운영        │  │             │ 가상 스크롤 그리드 (DataTable, 36px/행)   │  │
+│ ·일반        │  │             │ + 페이징 / 요약 배지                      │  │
+│              │  └─────────────┴───────────────────────────────────────────┘  │
+└──────────────┴───────────────────────────────────────────────────────────────┘</code></pre></div>
+<h3>1.1 공통 화면 전환 흐름도</h3>
+<div class="diagram-box"><div class="diagram-label">다이어그램 명세 (Mermaid)</div><pre class="diagram-pre"><code>flowchart TD
+    Login[&quot;SCR-01 로그인&lt;br/&gt;/login (비밀번호 + TOTP 2FA)&quot;]
+    PwdChg[&quot;SCR-02 비밀번호 변경&lt;br/&gt;/password-change&quot;]
+    NoAcc[&quot;SCR-03 권한 없음&lt;br/&gt;/no-access&quot;]
+    Shell[&quot;AppShell (접근 가능한 첫 메뉴)&quot;]
+
+    Login --&gt;|최초/초기 비밀번호| PwdChg
+    Login --&gt;|정상 인증| Shell
+    PwdChg --&gt;|변경/미루기| Shell
+    Shell --&gt;|접근 가능 메뉴 0개| NoAcc
+
+    Shell --&gt; TDB[&quot;도면(TDB) 5개 메뉴&lt;br/&gt;조회 · 반입검수 · 관리 · 반출이력 · 다운로드&quot;]
+    Shell --&gt; MDB[&quot;데이터북(MDB) 2개 메뉴&lt;br/&gt;조회 · 관리&quot;]
+    Shell --&gt; OPS[&quot;운영 9개 메뉴&lt;br/&gt;로그·사용자·백업·메뉴·접속권한·그룹메뉴권한·공사·업체·스탬프&quot;]
+    Shell --&gt; GEN[&quot;일반·공용&lt;br/&gt;마이페이지 · 도움말 · TDB/MDB 상세&quot;]</code></pre></div>
+<hr />
+<h2>2. 인증 및 공통 보조 화면 설계 (6개 화면)</h2>
+<h3>SCR-01. 로그인 (<code>LoginPage.vue</code> · <code>/login</code> · 공개)</h3>
+<ul><li><strong>레이아웃</strong>: 중앙 카드형(<code>bare</code>, 그라데이션 배경 <code>--auth-bg-1~3</code>), TDMS 심벌 로고, 아이디/비밀번호 입력, 2차 인증 단계 전환.</li><li><strong>2단계 인증 흐름</strong>:</li></ul>
+<ol><li>아이디·비밀번호 제출(<code>POST /auth/login</code>) → TOTP 미등록 계정은 QR SVG + 수동 32자 비밀키 입력 화면(<code>mfa=&#x27;enroll&#x27;</code>) 표시, 등록 계정은 6자리 코드 입력 화면(<code>mfa=&#x27;verify&#x27;</code>) 전환.</li><li>Microsoft/Google Authenticator 6자리 코드 제출(<code>POST /auth/mfa</code>) → 성공 시 세션 수립 후 첫 허용 메뉴 이동.</li></ol>
+<ul><li><strong>예외 처리</strong>: 5회 실패 시 <code>429 ACCOUNT_LOCKED</code> 15분 잠금 안내, 코드 5회 오입력/만료 시 1단계 복귀. <em>(개발 편의를 위한 빠른 로그인 영역은 운영 전환 시 비활성화 대상)</em></li></ul>
+<h3>SCR-02. 비밀번호 변경 (<code>PasswordChangePage.vue</code> · <code>/password-change</code> · 인증)</h3>
+<ul><li><strong>용도</strong>: 초기 비밀번호(<code>must_change_password=true</code>) 로그인 시 강제 진입 화면.</li><li><strong>구성</strong>: 현재 비밀번호, 새 비밀번호(영문+숫자 8자 이상, 아이디 포함 불가), 새 비밀번호 확인, <code>[비밀번호 변경]</code>(<code>POST /auth/password</code>, 변경 후 전 세션 종료 및 재로그인), <code>[다음에 변경하기]</code>(<code>POST /auth/password/defer</code>, 현 세션만 유예).</li></ul>
+<h3>SCR-03. 권한 없음 안내 (<code>NoAccessPage.vue</code> · <code>/no-access</code> · 인증)</h3>
+<ul><li><strong>용도</strong>: 로그인은 성공했으나 할당된 메뉴 접근 권한이 0건인 사용자에게 관리자 문의 안내 및 <code>[로그아웃]</code> 제공.</li></ul>
+<h3>SCR-04. 마이페이지 (<code>MyPage.vue</code> · <code>/mypage</code> + <code>MyPageModal.vue</code> · 공용)</h3>
+<ul><li><strong>용도</strong>: 본인 계정 정보(사번·부서·직위·소속사·권한 그룹·최근 로그인 시각·OTP 등록 여부) 열람, 연락처(이메일·휴대전화·내선번호) 수정(<code>PUT /auth/profile</code>), 내비게이션 레이아웃(<code>both</code>/<code>top</code>/<code>sidebar</code>) 및 사이드바 핀 고정 설정(<code>PUT /auth/layout</code>), 비밀번호 변경 연동.</li></ul>
+<h3>SCR-05. 도움말 (<code>HelpPage.vue</code> · <code>/help</code> · 공용)</h3>
+<ul><li><strong>용도</strong>: 업무별 사용 가이드 문서 열람 및 본문 키워드 실시간 검색 하이라이트(<code>--mark-bg</code>).</li></ul>
+<h3>SCR-06. 준비중 플레이스홀더 (<code>PlaceholderPage.vue</code>)</h3>
+<ul><li><strong>용도</strong>: 미할당/확장 메뉴용 표준 빈 상태 안내 컴포넌트.</li></ul>
+<hr />
+<h2>3. 도면(TDB) 도메인 화면 설계 (6개 화면)</h2>
+<h3>SCR-07. TDB 조회 (<code>TdbListPage.vue</code> · <code>/</code> · <code>screen.tdb_list.access</code>)</h3>
+<ul><li><strong>화면 구성</strong>: 좌측 <code>FolderTreePanel</code>(<code>LazyTree</code>, <code>docClass=&#x27;TDB&#x27;</code>) + 우측 상단 검색 바(<code>FloatField</code> 검색어, 검색대상[전체/자료명/폴더], 상태[전체/정상/검수/대여중], 보유형식[전체/DWG+PDF/DWG만/PDF만], Isometric 포함 토글) + 액션 바 + 가상화 <code>DataTable</code>.</li><li><strong>주요 컬럼</strong>: 체크박스, No, 자료명(도면번호), 내용(Title), 폴더, 분류, Rev, 상태 배지(<code>정상</code>/<code>검수</code>/<code>병합필요</code>), 보유형식(<code>DWG</code>/<code>PDF</code>), 대여중(반출 업체명), 최종수정일, 빠른 미리보기 아이콘.</li><li><strong>주요 인터랙션 및 권한</strong>:</li><li>행 hover 120ms 시 <code>TdbDetailPage</code> 상세 데이터 선행 prefetch, 클릭/Enter 시 <code>/documents/:id</code> 이동.</li><li><code>[반출대기함 담기]</code> → 사용자 개인 <code>CartModal</code> 폴더에 적재(<code>POST /cart/items</code>).</li><li><code>[반출 실행]</code> → 목적 선택(<code>MODIFY</code> 수정용은 <code>screen.tdb_list.distribute.modify</code> 필요, <code>REFERENCE</code>/<code>ETC</code>는 조회 권한자 가능), 업체·공사·Zip명·경로유지 선택 후 <code>POST /distributions/execute</code> → <code>JobProgress</code> SSE 진행률 표시 후 다운로드.</li><li><code>[엑셀 내보내기]</code> → 현재 검색 조건 전량을 <code>POST /jobs/excel-export</code> 비동기 생성.</li></ul>
+<h3>SCR-08. TDB 자료 상세 (<code>TdbDetailPage.vue</code> · <code>/documents/:id</code> · <code>TDB_READ</code>)</h3>
+<ul><li><strong>화면 구성</strong>: 상단 브레드크럼(폴더 경로) + 이전/다음 도면 이동 버튼(<code>GET /documents/nav</code>) + 메타데이터 카드 + 탭 구성(<code>Tabs</code>: <strong>미리보기</strong>, <strong>리비전 이력</strong>, <strong>반출 이력</strong>).</li><li><strong>미리보기 탭</strong>: <code>DrawingPreview.vue</code> + <code>PdfViewer.vue</code> — PDF 사본은 <code>/files/:id/view</code> 즉시 로드, DWG/DXF 원본은 <code>/files/:id/rendition</code> 폴링 후 변환 완료 시 <code>/files/:id/preview</code> 로드. 뷰어 내 마크업·스탬프·사용자 보관 연동.</li><li><strong>리비전 이력 탭</strong>: <code>revision_sets</code> 및 <code>files</code> 전체 이력(승인/반려/분기/병합), 다운로드(<code>/files/:id/download</code>), 비고 작성(<code>common.note_edit.revision</code>).</li><li><strong>반출 이력 탭</strong>: 해당 도면의 반출·반납 이력 및 비고 작성(<code>common.note_edit.distribution</code>).</li></ul>
+<h3>SCR-09. TDB 반입·검수 (<code>TdbImportPage.vue</code> · <code>/import</code> · <code>screen.tdb_import.access</code>)</h3>
+<ul><li><strong>탭 구성 (3개 탭)</strong>:</li></ul>
+<ol><li><strong>반입 등록</strong> (<code>screen.tdb_import.register</code>): [Zip 반입] (업체 반출 Zip 업로드 → <code>반출목록.xlsx</code> 자동 매칭) 또는 [선택 반입] (미반납 반출 건 선택 후 개별 파일 첨부) → 비동기 진단 실행 + <code>JobProgress</code>.</li><li><strong>검수 대기</strong>: 진단 통과한 <code>PENDING</code> 파일 목록, 원본/사본 비교 미리보기, <code>[승인]</code>(<code>screen.tdb_import.review.approve</code>) / <code>[반려]</code>(<code>screen.tdb_import.review.reject</code>, 사유 입력).</li><li><strong>확인 필요</strong>: 11종 진단 사유로 분류된 <code>import_issues</code>(<code>OPEN</code>) 목록, 사유 상세 팝업, <code>[자료 재첨부]</code>(<code>issue.reattach</code>), <code>[경로 재선택]</code>(<code>issue.repath</code>), <code>[재검수]</code>(<code>issue.recheck</code>), <code>[반려]</code>(<code>issue.reject</code>).</li></ol>
+<h3>SCR-10. TDB 관리 (<code>TdbEditorPage.vue</code> · <code>/editor</code> · <code>screen.tdb_editor.access</code>)</h3>
+<ul><li><strong>화면 구성</strong>: 좌측 편집 가능 폴더 트리 + 우측 탭(<code>자료 편집</code> / <code>삭제 보관함</code> / <code>폐기 보관함</code>).</li><li><strong>권한별 기능</strong>:</li><li>폴더 편집(<code>screen.tdb_editor.folder</code>): 하위 폴더 추가, 이름 변경, 상위 폴더 이동(<code>ltree</code> 재배치), 원본·사본 짝 폴더 병합.</li><li>자료 편집(<code>screen.tdb_editor.document</code>): 신규 자료 등록(기존 Rev 자동 조회), 단건/일괄 자료 교체(Rev 유지 vs Rev+1 선택), 메타데이터 수정, 타 폴더 이동.</li><li>Zip 폴더 업로드(<code>screen.tdb_editor.zip_register</code>): 1차 계획 확인 모달(위험경로·중복·편측 확인) → 티켓 기반 백그라운드 등록.</li><li>삭제 보관함(<code>screen.tdb_editor.restore</code>) / 폐기 보관함(<code>screen.tdb_editor.retire</code>): 이동, 복구, 삭제 보관함 Zip 다운로드 및 완전 삭제(폐기 보관함은 완전 삭제 불가 정책), 비고 작성(<code>common.note_edit.tdb_trash</code>).</li></ul>
+<h3>SCR-11. TDB 반출이력 (<code>TdbDistributionsPage.vue</code> · <code>/distributions</code> · <code>screen.tdb_distributions.access</code>)</h3>
+<ul><li><strong>보기 모드</strong>: 개별 반출 건별 / Zip 묶음별(<code>ZipStatusModal</code> 상세 현황) / 미입고(미반납) 필터.</li><li><strong>권한 제어</strong>: <code>screen.tdb_distributions.viewer.other_user</code> 미보유 시 본인 반출 이력만 조회, <code>[수정없이 반납처리]</code>는 <code>screen.tdb_distributions.confirm.manual_return</code> 필요, <code>[Zip 다운]</code> 재다운로드 및 비고 수정.</li></ul>
+<h3>SCR-12. 반출자료 다운로드 (<code>ExportDownloadsPage.vue</code> · <code>/export-downloads</code> · <code>screen.tdb_list.access</code>)</h3>
+<ul><li><strong>용도</strong>: 본인이 요청한 비동기 반출 Zip 및 엑셀 내보내기 작업(<code>GET /jobs</code>)의 상태(<code>queued</code>/<code>running</code>/<code>done</code>/<code>failed</code>), 진행률, 완료 시각, 파일 크기 확인 및 원클릭 재다운로드(<code>/jobs/:id/download</code>)·취소(<code>/jobs/:id/cancel</code>).</li></ul>
+<hr />
+<h2>4. 설비 데이터북(MDB) 도메인 화면 설계 (3개 화면 + 5개 전용 모달)</h2>
+<h3>SCR-13. MDB 조회 (<code>MdbListPage.vue</code> · <code>/mdb</code> · <code>screen.mdb_list.access</code>)</h3>
+<ul><li><strong>화면 구성</strong>: 좌측 <code>FolderTreePanel</code>(<code>docClass=&#x27;MDB&#x27;</code>) + 검색 바(검색어, 대상[제목/폴더/Tag No], 하위폴더 포함, 설비유형, 자료유형, 공사, 연도, 공용/전용, 확인필요) + Tag 자동완성(<code>/mdb/tags/suggest</code>) + 가상화 <code>DataTable</code>.</li><li><strong>주요 기능</strong>: 선택 자료 일괄 다운대기함 Zip 요청(<code>POST /mdb/download-zip</code>), 현재 조건 전량 엑셀 내보내기(<code>mdb_files</code>), 행 클릭 시 <code>/mdb/:id</code> 상세 이동.</li></ul>
+<h3>SCR-14. MDB 자료 상세 (<code>MdbDetailPage.vue</code> · <code>/mdb/:id</code> · <code>MDB_READ</code>)</h3>
+<ul><li><strong>화면 구성</strong>: 폴더 경로·이전/다음 이동(<code>/mdb/nav</code>), 속성 카드(설비유형·자료유형·공사·연도·공용여부·다중 Tag No 목록), <code>PdfViewer</code> 인라인 미리보기(<code>/mdb/files/:id/view</code> 또는 DWG 렌디션), 원본 다운로드(<code>/mdb/files/:id/download</code>).</li></ul>
+<h3>SCR-15. MDB 관리 (<code>MdbEditorPage.vue</code> · <code>/mdb-editor</code> · <code>screen.mdb_editor.access</code>)</h3>
+<ul><li><strong>화면 구성</strong>: 좌측 MDB 폴더 트리 + 우측 탭(<code>자료 편집</code> / <code>Tag 변경 이력</code> / <code>삭제 보관함</code> / <code>폐기 보관함</code>).</li><li><strong>권한별 기능 및 전용 모달 5종 (<code>pages/mdb/</code>)</strong>:</li><li><code>MdbInfoModal.vue</code>: 자료 메타(제목·설비유형·자료유형·공사·연도·공용·Tag No·비고) 단건 편집 및 파일 교체(<code>screen.mdb_editor.document</code>).</li><li><code>TypeListModal.vue</code>: 설비유형·MDB 자료유형·Tag 변경사유 3종 기준정보 추가/이름변경(자료 값 일괄 갱신)/숨김/삭제.</li><li><code>UnclassifiedModal.vue</code>: 설비유형·자료유형·Tag 등 미분류 항목 일괄 점검 및 보완.</li><li><code>PairMergeModal.vue</code>: 원본·사본 짝 폴더 후보 탐색 및 병합(<code>screen.mdb_editor.tag</code>).</li><li><code>TagHistoryModal.vue</code>: 설비 Tag No 일괄 변경 이력 등록(<code>DRAFT</code>) → 대상 자료 미리보기 → 적용(<code>APPLIED</code>) → 필요 시 원복(<code>REVERTED</code>).</li></ul>
+<hr />
+<h2>5. 운영·관리 도메인 화면 설계 (8개 화면)</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">화면 ID</th><th style="text-align:left">화면명 (컴포넌트)</th><th style="text-align:left">기본 경로</th><th style="text-align:left">접속 권한</th><th style="text-align:left">핵심 화면 구성 및 기능</th></tr></thead><tbody><tr><td style="text-align:left"><strong>SCR-16</strong></td><td style="text-align:left">시스템 로그 (<code>AuditPage.vue</code>)</td><td style="text-align:left"><code>/audit</code></td><td style="text-align:left"><code>screen.audit.access</code></td><td style="text-align:left">기간·화면(다중)·동작(다중)·사용자(<code>other_user</code> 제어)·자료명 필터, <code>DataTable</code> 목록, 반출 Zip 확인 팝업(<code>ZipStatusModal</code>), 전량 엑셀 내보내기(<code>audit_log</code>)</td></tr><tr><td style="text-align:left"><strong>SCR-17</strong></td><td style="text-align:left">사용자 관리 (<code>UsersPage.vue</code>)</td><td style="text-align:left"><code>/users</code></td><td style="text-align:left"><code>screen.users.access</code></td><td style="text-align:left">사용자 탭(조회·등록·수정·임시 비밀번호 초기화·OTP 초기화·로그인 잠금 해제·그룹 배정), 협력사(<code>partner_companies</code>) 탭 CRUD, 권한 그룹 관리 연동</td></tr><tr><td style="text-align:left"><strong>SCR-18</strong></td><td style="text-align:left">접속권한 관리 (<code>PermissionsPage.vue</code>)</td><td style="text-align:left"><code>/permissions</code></td><td style="text-align:left"><code>screen.users.access</code></td><td style="text-align:left">좌측 그룹/사용자 목록 + 우측 <code>PermissionTree</code>(36리프 Y/N, 상위 cascade). 그룹 기본 권한(<code>group_permissions</code>)과 사용자별 추가 권한(<code>user_permissions</code> 합집합) 분리 설정</td></tr><tr><td style="text-align:left"><strong>SCR-19</strong></td><td style="text-align:left">그룹 메뉴권한 관리 (<code>GroupMenuPermissionsPage.vue</code>)</td><td style="text-align:left"><code>/group-permissions</code></td><td style="text-align:left"><code>screen.users.access</code></td><td style="text-align:left">사용자 그룹별 17개 메뉴의 열람(<code>V</code>) 및 버튼 <code>C</code>·<code>R</code>·<code>U</code>·<code>D</code> 매트릭스 토글(<code>Switch.vue</code>) 일괄 저장 (<code>PUT /groups/:id/menu-permissions</code>)</td></tr><tr><td style="text-align:left"><strong>SCR-20</strong></td><td style="text-align:left">메뉴 관리 (<code>MenusPage.vue</code>)</td><td style="text-align:left"><code>/menus</code></td><td style="text-align:left"><code>screen.users.access</code></td><td style="text-align:left">17개 메뉴의 표시명(<code>label</code>), 카테고리, SPA 경로(<code>path</code>), 정렬순서(<code>sort_order</code>), 사용여부(<code>is_enabled</code>, <code>is_fixed</code> 잠금 보호) 편집 → 저장 시 전 세션 동적 라우팅 즉시 반영</td></tr><tr><td style="text-align:left"><strong>SCR-21</strong></td><td style="text-align:left">백업 관리 (<code>BackupPage.vue</code>)</td><td style="text-align:left"><code>/backup</code></td><td style="text-align:left"><code>screen.backup.access</code></td><td style="text-align:left">백업 실행 폼(전체/증분, 범위 DB·FILES·CODE·WEB, 압축, 저장 하위경로 — <code>screen.backup.run</code>), 실시간 <code>JobProgress</code>, 백업 이력 표(행 영구 보존), 다운로드 및 파일 삭제(<code>screen.backup.delete_file</code>, 상태→<code>FILE_DELETED</code>)</td></tr><tr><td style="text-align:left"><strong>SCR-22</strong></td><td style="text-align:left">공사 / 업체 관리 (<code>CatalogPage.vue</code>)</td><td style="text-align:left"><code>/projects</code>, <code>/vendors</code></td><td style="text-align:left"><code>screen.users.access</code></td><td style="text-align:left"><code>route.meta.catalogKind</code> 공용 화면. <code>useCatalog</code> 기반 검색, 추가, 이름 변경, 숨김/숨김 해제(물리 삭제 금지 D-6 정책). 반출 팝업의 <code>ProjectManager.vue</code>와 동일 규칙 공유</td></tr><tr><td style="text-align:left"><strong>SCR-23</strong></td><td style="text-align:left">스탬프 관리 (<code>StampsPage.vue</code>)</td><td style="text-align:left"><code>/stamps</code></td><td style="text-align:left"><code>screen.users.access</code></td><td style="text-align:left">도면 PDF 마크업용 스탬프(분류: 도장/표/서명/기타, 이미지 데이터 URL, 가로/세로 px, 정렬순서, 활성여부) 미리보기 그리드 및 등록·수정·삭제</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub TDMS · SD-03-01</span>
+      <span>기준일: 2026-12-01 · v1.0</span>
+    </div>
+  </div>
+</body>
+</html>

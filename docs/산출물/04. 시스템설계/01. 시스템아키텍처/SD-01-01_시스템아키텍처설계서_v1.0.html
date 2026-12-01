@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SD-01-01 시스템 아키텍처 설계서 (System Architecture Design) — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 16mm 14mm 16mm 14mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.8pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1080px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id { font-family: "Noto Sans Mono CJK KR", monospace; font-size: 11pt; font-weight: 700; background: rgba(255,255,255,0.16); padding: 3px 10px; border-radius: 4px; }
+h1 { font-size: 18pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 13pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 22px 0 10px 0; }
+h3 { font-size: 10.5pt; color: #2c4a75; margin: 15px 0 6px 0; }
+h4 { font-size: 9.8pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 6px 0 9px 0; }
+ul, ol { margin: 5px 0 10px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 16px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.4pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 9px 14px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 8px 0 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 8px;
+  border: 1px solid #1B365D;
+  white-space: nowrap;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.7pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 4px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 180px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 10px 0 14px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 8pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.8pt;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 24px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 8pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">04. 시스템설계 표준 산출물</div>
+      </div>
+      <div class="doc-id">SD-01-01 · v1.0</div>
+    </div>
+    <h1>시스템 아키텍처 설계서 (System Architecture Design)</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>SD-01-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전</strong></td><td style="text-align:left"><code>v1.0</code></td></tr><tr><td style="text-align:left"><strong>작성 기준일</strong></td><td style="text-align:left">2026-12-01</td></tr><tr><td style="text-align:left"><strong>기준 소스 / DB</strong></td><td style="text-align:left"><code>ghub-tdms</code> <code>main</code> 브랜치 / PostgreSQL 16.15 (<code>ghub_tdms</code> 스키마, 마이그레이션 <code>0001</code>~<code>0032</code>)</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>04. 시스템설계 &gt; 01. 시스템아키텍처</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 문서 개요 및 설계 목표</h2>
+<h3>1.1 목적</h3>
+<p>본 문서는 SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS: Technical Document Management System)의 전체 시스템 아키텍처, 논리·물리 계층 구성, 콘텐츠 주소 기반(Content-Addressed) 저장소 구조, 요청 처리 흐름, 캐시·비동기 작업 큐 및 CI/CD 배포 구조를 실제 구현 소스와 운영 배포 구성(<code>deploy/</code>), 데이터베이스(<code>ghub_tdms</code>)를 기준으로 정의한다.</p>
+<h3>1.2 도메인 특성 및 아키텍처 핵심 원칙</h3>
+<p>TDMS는 도면(TDB: Technical Data Base)과 설비 데이터북(MDB: Mechanical Data Book)을 관리하는 사내 웹 시스템으로, 전체 API 211개 중 조회성 기능보다 폴더 편집, 리비전 상태 전이, 협력사 반출·반입 검수, 보관함 복구 등 <strong>파일 상태 머신 및 워크플로 처리 비중이 압도적으로 높다.</strong></p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">아키텍처 원칙</th><th style="text-align:left">구현 전략</th><th style="text-align:left">기대 효과</th></tr></thead><tbody><tr><td style="text-align:left"><strong>단순·고성능 3-프로세스 구조</strong></td><td style="text-align:left">Web(Nginx) + API(Node 22/Fastify 5) + Worker(Python 3.12) + PostgreSQL 16 (Redis·별도 MQ 미사용)</td><td style="text-align:left">장애 지점 최소화, 네트워크 홉 단축, 캐시 일관성 단순화</td></tr><tr><td style="text-align:left"><strong>Content-Addressed Blob 저장소</strong></td><td style="text-align:left">SHA-256 해시 경로(<code>/srv/tdms/blobs/{ab}/{cd}/{sha256}</code>) 불변 저장 + DB <code>blobs.refcount</code> 관리</td><td style="text-align:left">폴더명 변경·이동·리비전 승인 시 디스크 I/O 제거, 중복 파일 자동 제거, DB·디스크 정합성 보장</td></tr><tr><td style="text-align:left"><strong>제로-카피 파일 직송</strong></td><td style="text-align:left">Fastify 권한·감사 처리 후 <code>X-Accel-Redirect: /_blob/...</code> 반환 → Nginx <code>sendfile</code> 직송</td><td style="text-align:left">대용량(최대 2GB 업로드 / 수 GB 반출 Zip) 전송 시 Node.js 이벤트 루프 점유 제로</td></tr><tr><td style="text-align:left"><strong>비동기 작업 큐 분리</strong></td><td style="text-align:left">PostgreSQL <code>jobs</code> 테이블(<code>FOR UPDATE SKIP LOCKED</code>) + <code>LISTEN/NOTIFY</code> + Python 워커 + SSE 진행률</td><td style="text-align:left">엑셀 전량 내보내기, Zip 묶기, DWG→PDF 변환, 백업 시 웹 요청 스레드 블로킹 해소</td></tr><tr><td style="text-align:left"><strong>계약 기반 타입 단일화(SSOT)</strong></td><td style="text-align:left"><code>@tdms/contracts</code>(Zod v4 스키마)를 API 런타임 검증·직렬화 컴파일 및 프론트엔드 타입으로 공유</td><td style="text-align:left">스키마 불일치 컴파일 타임 차단, <code>fast-json-stringify</code> 기반 응답 직렬화 가속</td></tr><tr><td style="text-align:left"><strong>구조적 보안·감사 강제</strong></td><td style="text-align:left">선언형 라우트(<code>defineRoute</code>) + 기동 시 전수 검증(<code>assertRouteDeclarations</code>) + DB 감사 불변 트리거</td><td style="text-align:left">권한 누락(S-06)·파일 열람 감사 누락(S-07) 구조적 원천 차단</td></tr></tbody></table></div>
+<hr />
+<h2>2. 전체 시스템 구성도</h2>
+<h3>2.1 논리 아키텍처 (운영 컨테이너 구성 기준)</h3>
+<div class="diagram-box"><div class="diagram-label">다이어그램 명세 (Mermaid)</div><pre class="diagram-pre"><code>flowchart TB
+    Browser[&quot;사내 사용자 브라우저&lt;br/&gt;(Chrome / Edge / 모바일 외부 브라우저)&quot;]
+
+    subgraph HostNginx[&quot;호스트 리버스 프록시 (Ubuntu 24 / Nginx 1.24)&quot;]
+        TLS[&quot;443 TLS 종단 (Let&#x27;s Encrypt / HSTS)&lt;br/&gt;80 → 443 영구 리다이렉트&lt;br/&gt;502/503/504 → /var/www/tdms-down 503 점검화면&quot;]
+    end
+
+    subgraph DockerCompose[&quot;Docker Compose 운영 스택 (/srv/tdms/docker-compose.yml)&quot;]
+        subgraph WebC[&quot;web 컨테이너 (nginx:1.28-alpine · 127.0.0.1:5570→8080)&quot;]
+            SPA[&quot;/ 정적 SPA (Vue 3.5 빌드 + /pdfjs/)&lt;br/&gt;보안 헤더 &amp; 장기 캐시&quot;]
+            ApiProxy[&quot;/api/ → http://api:8080/ (동적 DNS resolve)&lt;br/&gt;proxy_buffering off (SSE), client_max_body_size 2g&quot;]
+            BlobSend[&quot;/_blob/ (internal)&lt;br/&gt;커널 sendfile + aio threads 직송&quot;]
+        end
+
+        subgraph ApiC[&quot;api 컨테이너 (node:22-bookworm-slim · 내부 8080)&quot;]
+            Fastify[&quot;Fastify 5.6.1 + Zod 4.1.12&lt;br/&gt;15개 도메인 라우트 모듈 (211개 엔드포인트)&lt;br/&gt;인프로세스 LRU 캐시 4채널&quot;]
+        end
+
+        subgraph WorkerC[&quot;worker 컨테이너 (python:3.12-slim-bookworm · 포트 없음)&quot;]
+            PyWorker[&quot;tdms_worker (psycopg 3.2)&lt;br/&gt;LISTEN job_enqueued + SKIP LOCKED&lt;br/&gt;excel / zip_build / convert_preview / backup&quot;]
+            Tools[&quot;LibreDWG 0.13.4 (dwg2dxf, dwglayers)&lt;br/&gt;ezdxf + PyMuPDF + openpyxl + pg_dump 16&quot;]
+        end
+    end
+
+    subgraph HostData[&quot;호스트 데이터 계층&quot;]
+        PG[&quot;PostgreSQL 16.15 (host.docker.internal:31015)&lt;br/&gt;스키마: ghub_tdms (36 논리 테이블)&lt;br/&gt;확장: ltree, pg_trgm, pgcrypto · jit=off&quot;]
+        Storage[&quot;호스트 볼륨 (/srv/tdms/)&lt;br/&gt;blobs/ (SHA-256 불변 저장소)&lt;br/&gt;tmp/ (업로드·변환 작업공간)&lt;br/&gt;backup/ (백업 아카이브)&quot;]
+    end
+
+    Browser --&gt;|HTTPS 443| TLS
+    TLS --&gt;|HTTP 127.0.0.1:5570| WebC
+    ApiProxy --&gt;|Docker 내부망 :8080| Fastify
+    Fastify -.-&gt;|X-Accel-Redirect| BlobSend
+    BlobSend --&gt;|읽기 전용 ro| Storage
+    Fastify --&gt;|pg Pool max=16 + LISTEN| PG
+    Fastify --&gt;|스트림 업로드/해싱| Storage
+    PyWorker --&gt;|LISTEN/NOTIFY + SKIP LOCKED| PG
+    PyWorker --&gt;|변환/Zip/백업 I/O| Storage</code></pre></div>
+<h3>2.2 배포 형태 비교 (운영 컨테이너 vs 단독 systemd 참고본)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">구분</th><th style="text-align:left">운영 표준 경로 (Docker Compose)</th><th style="text-align:left">단독 설치 참고 경로 (systemd)</th></tr></thead><tbody><tr><td style="text-align:left"><strong>구성 파일</strong></td><td style="text-align:left"><code>deploy/docker-compose.yml</code>, <code>deploy/docker/Dockerfile.*</code></td><td style="text-align:left"><code>deploy/systemd/tdms-api.service</code>, <code>tdms-worker@.service</code></td></tr><tr><td style="text-align:left"><strong>외부 노출 포트</strong></td><td style="text-align:left">호스트 Nginx <code>443</code>/<code>80</code> → 루프백 <code>127.0.0.1:5570</code> 단일 바인딩</td><td style="text-align:left">호스트 Nginx <code>443</code> → Unix 소켓 <code>/run/tdms/api.sock</code></td></tr><tr><td style="text-align:left"><strong>API ↔ Web 통신</strong></td><td style="text-align:left">Docker 내부 DNS(<code>127.0.0.11</code>, <code>resolve</code>) 경유 <code>api:8080</code></td><td style="text-align:left">Unix 도메인 소켓 <code>/run/tdms/api.sock</code></td></tr><tr><td style="text-align:left"><strong>파일 직송(<code>_blob</code>)</strong></td><td style="text-align:left"><code>web</code> 컨테이너 내 Nginx가 <code>/srv/tdms/blobs:ro</code> 직접 <code>sendfile</code></td><td style="text-align:left">호스트 Nginx가 <code>/srv/tdms/blobs/</code> 직접 <code>sendfile</code></td></tr><tr><td style="text-align:left"><strong>시크릿 주입</strong></td><td style="text-align:left"><code>/srv/tdms/.env</code> (<code>chmod 600</code>, 컨테이너 <code>env_file</code>)</td><td style="text-align:left"><code>systemd LoadCredential=</code> (<code>CREDENTIALS_DIRECTORY</code>)</td></tr><tr><td style="text-align:left"><strong>워커 격리</strong></td><td style="text-align:left">전용 non-root UID 1000(<code>tdms</code>), 포트 미개방</td><td style="text-align:left"><code>ProtectSystem=strict</code>, <code>PrivateNetwork=yes</code>, <code>MemoryMax=2G</code>, <code>CPUWeight=50</code></td></tr><tr><td style="text-align:left"><strong>배포/롤백 단위</strong></td><td style="text-align:left"><code>web</code>·<code>api</code>·<code>worker</code> 동일 Git SHA 이미지 태그 일괄 전환</td><td style="text-align:left">바이너리·빌드 디렉터리 교체 후 <code>systemctl restart</code></td></tr></tbody></table></div>
+<hr />
+<h2>3. 계층별 아키텍처 상세</h2>
+<h3>3.1 프레젠테이션 계층 (<code>@tdms/web</code> + <code>web</code> Nginx)</h3>
+<ul><li><strong>프레임워크</strong>: Vue 3.5.22 (<code>&lt;script setup&gt;</code>), TypeScript 5.9 (<code>strict</code>, <code>noUncheckedIndexedAccess</code>), Vite 7.1.9.</li><li><strong>무외부 UI 키트 전략</strong>: PrimeVue·Element Plus 등 대형 컴포넌트 라이브러리 대신 자체 디자인 토큰(<code>tokens.css</code>)과 22종 경량 내부 UI 컴포넌트(<code>packages/web/src/ui/</code>)로 전 화면을 구성하여 번들 크기와 CSS 오버라이드 부채를 최소화한다.</li><li><strong>동적 라우팅 및 배포 회복성</strong>: 서버 <code>/auth/me</code>가 내려주는 <code>menus</code> 테이블 기반 경로를 <code>syncDynamicRoutes()</code>로 실시간 반영하며, 배포 직후 구 청크 해시 404/502 발생 시 <code>chunkReload.ts</code>가 <code>vite:preloadError</code> 및 <code>router.onError</code>를 가로채 10초 쿨다운 가드 하에 자동 새로고침을 수행한다.</li><li><strong>도면 마크업 뷰어 이식</strong>: <code>packages/web/public/pdfjs/</code>에 PDF.js 배포본과 기존 커스텀 마크업 모듈 <code>dms-*.js</code> 17종을 배치하고, <code>PdfViewer.vue</code>가 동일 출처 <code>iframe</code>으로 로드한 뒤 <code>window.openFavoriteSaveDialog</code>·<code>dmsMarkup</code> 브리지를 통해 Vue 상태(<code>favorites.ts</code>) 및 DB(<code>user_favorites</code>, <code>stamps</code>)와 연동한다.</li><li><strong>정적 캐시 전략 (<code>deploy/docker/web-nginx.conf</code>)</strong>:</li><li><code>/assets/*</code>: 해시 포함 빌드 산출물 → <code>expires 1y; Cache-Control: public, immutable</code></li><li><code>/pdfjs/*</code>: 버전 고정 뷰어 정적 자산 → <code>expires 7d; Cache-Control: public</code></li><li><code>/</code> (<code>index.html</code>): SPA 진입점 → <code>Cache-Control: no-cache</code></li><li>전 <code>location</code>에 <code>security-headers.conf</code> 개별 <code>include</code> 적용 (Nginx <code>add_header</code> 상속 단절 방지).</li></ul>
+<h3>3.2 애플리케이션 계층 (<code>@tdms/api</code> + <code>@tdms/contracts</code>)</h3>
+<ul><li><strong>런타임</strong>: Node.js 22 LTS, Fastify 5.6.1, <code>fastify-type-provider-zod</code> 5.0.3, <code>zod</code> 4.1.12.</li><li><strong>모듈 캡슐화 규약</strong>: <code>packages/api/src/modules/</code> 하위에 14개 디렉터리(15개 라우트 등록 함수 + <code>app.ts</code> <code>/health</code>)로 구성되며, 각 모듈은 <code>routes.ts</code>(선언) → <code>service.ts</code>(업무 로직·트랜잭션 경계) → <code>queries.ts</code>(SQL 전담)로 책임을 엄격히 분리한다.</li><li><strong>선언형 라우트 및 기동 시 검증 (<code>core/route.ts</code>)</strong>:</li><li>모든 API는 <code>defineRoute()</code>로 <code>method</code>, <code>url</code>, <code>access</code>(<code>PUBLIC</code> / <code>AUTHENTICATED</code> / <code>permission(key)</code> / <code>anyPermission(...)</code>), <code>audit</code>, <code>schema</code>를 명시한다.</li><li>서버 기동 시 <code>assertRouteDeclarations()</code>가 ① 권한 키 36리프 존재 여부, ② 변경 메서드(<code>POST</code>/<code>PUT</code>/<code>PATCH</code>/<code>DELETE</code>) 감사 선언 여부, ③ 파일 경로(<code>/download</code>, <code>/view</code>, <code>/preview</code>, <code>/export</code>, <code>/zip-file</code>, <code>/stream</code>) 감사 선언 여부, ④ 비-파일 경로 응답 스키마 존재 여부를 검증하며, 1건이라도 위반 시 기동을 즉시 중단한다.</li><li><strong>커넥션 풀 및 쿼리 실행 (<code>core/db.ts</code>)</strong>:</li><li><code>pg.Pool</code> 최대 16 연결(<code>PG_POOL_MAX</code>), <code>idleTimeoutMillis=30s</code>, <code>connectionTimeoutMillis=5s</code>.</li><li>연결 시 <code>SET search_path TO ghub_tdms, public</code> 1회 고정, 핫 쿼리는 named prepared statement(<code>session_load</code>, <code>perm_by_group</code>, <code>perm_by_user</code>, <code>audit_write</code> 등) 사용.</li></ul>
+<h3>3.3 비동기 워커 계층 (<code>tdms-worker</code>)</h3>
+<ul><li><strong>런타임</strong>: Python 3.12, <code>psycopg</code> 3.2, <code>openpyxl</code> 3.1+, <code>ezdxf</code> 1.3+, <code>PyMuPDF(fitz)</code> 1.24+, <code>Pillow</code> 10.0+, LibreDWG 0.13.4(<code>dwg2dxf</code>, <code>dwglayers</code>), <code>postgresql-client-16</code>(<code>pg_dump</code>).</li><li><strong>이벤트 구동 소비 루프 (<code>tdms_worker/__main__.py</code>)</strong>:</li></ul>
+<ol><li>기동 시 2분 이상 heartbeat가 끊긴 <code>running</code> 작업을 <code>revive_zombies()</code>로 회수(<code>attempts &lt; max_attempts</code>이면 <code>queued</code>로 복구, 초과 시 <code>failed</code>).</li><li><code>LISTEN job_enqueued</code> 채널 구독(안전망 폴링 주기 30초).</li><li><code>UPDATE jobs ... WHERE id = (SELECT id FROM jobs WHERE state=&#x27;queued&#x27; ORDER BY priority, id FOR UPDATE SKIP LOCKED LIMIT 1)</code> 원자적 획득 → 다중 워커(<code>replicas &gt; 1</code>) 수평 확장 시에도 중복 실행 원천 차단.</li><li>핸들러 실행 중 <code>Progress(percent, note)</code> 호출 시 <code>jobs.progress</code>, <code>jobs.progress_note</code>, <code>jobs.heartbeat_at</code> 갱신.</li></ol>
+<ul><li><strong>구현된 작업 핸들러 4종 (<code>HANDLERS</code>)</strong>:</li><li><code>excel_export</code>: 서버 사이드 커서(<code>itersize=2000</code>, 별도 읽기 연결 분리)로 대량 행을 <code>openpyxl</code> <code>write_only</code> 스트리밍 생성 + 수식 무력화(<code>neutralize</code>) → Blob 저장.</li><li><code>convert_preview</code>: DWG→DXF(<code>PREVIEW_ODA_PATH</code> 우선, 기본 LibreDWG <code>dwg2dxf</code> + <code>SORTENTSTABLE</code> 정제 + <code>dwglayers</code> 레이어 상태 복원) → DXF→PDF(<code>ezdxf</code> + <code>NanumGothic.ttf</code> 한글 치환 + <code>PyMuPDF</code> A1 기준 흑색 배경 컬러 렌더링) → <code>preview_renditions</code> 캐시 등록.</li><li><code>zip_build</code>: TDB 반출(<code>반출목록.xlsx</code> 매니페스트 자동 생성 포함), MDB 다운대기함, 삭제 보관함 묶음을 DEFLATE 레벨 1로 압축 → Blob 저장 및 <code>distributions.blob_sha256</code> 갱신.</li><li><code>backup</code>: <code>pg_dump</code> 3단계(<code>pre-data</code> → <code>data</code>[세션·로그인시도·users 제외] → <code>users</code> 비밀번호 해시 <code>reset$backup$-$-</code> 치환 및 강제변경 플래그 주입 → <code>post-data</code>) + 전체/증분 Blob 파일 패키징 → <code>BACKUP_ROOT</code> 저장.</li></ul>
+<h3>3.4 데이터 및 저장소 계층</h3>
+<ul><li><strong>데이터베이스</strong>: PostgreSQL 16.15 (<code>ghub_tdms</code> 스키마, 36개 논리 테이블 / 38개 물리 릴레이션, 121개 인덱스, 10개 사용자 함수, 6개 트리거).</li><li><strong>Content-Addressed Blob 저장소 (<code>/srv/tdms/blobs/</code>)</strong>:</li><li>저장 경로 규칙: <code>/srv/tdms/blobs/{sha256[0:2]}/{sha256[2:4]}/{sha256_hex}</code> (2단계 256×256 샤딩 디렉터리).</li><li>쓰기 순서(Crash-Safe): ① 스트림 <code>Transform</code> 파이프라인으로 <code>tmp/</code>에 기록하며 SHA-256·크기·앞머리 16바이트(매직바이트 검사용) 동시 계산 → ② <code>rename()</code> (Docker 별도 마운트 <code>EXDEV</code> 발생 시 최종 디렉터리 내 <code>.part-*</code> 복사 후 원자적 <code>rename</code>) → ③ DB <code>blobs</code> 테이블 <code>ON CONFLICT DO NOTHING</code> 등록.</li><li>③ 실패 시 디스크 고아 파일만 남으며 DB 참조 무결성은 깨지지 않는다(<code>refcount = 0</code>은 GC 대상).</li></ul>
+<hr />
+<h2>4. 핵심 요청 처리 흐름</h2>
+<h3>4.1 일반 REST API 요청 흐름</h3>
+<div class="diagram-box"><div class="diagram-label">다이어그램 명세 (Mermaid)</div><pre class="diagram-pre"><code>sequenceDiagram
+    participant B as 브라우저
+    participant N1 as 호스트 Nginx (443)
+    participant N2 as 웹 Nginx (5570→8080)
+    participant A as Fastify API (8080)
+    participant C as LRU 캐시
+    participant DB as PostgreSQL 16
+
+    B-&gt;&gt;N1: HTTPS /api/documents?...
+    N1-&gt;&gt;N2: HTTP (X-Forwarded-For 덮어쓰기)
+    N2-&gt;&gt;A: HTTP /documents?... (X-Request-Id 부여)
+    A-&gt;&gt;DB: onRequest: session_load (prepared)
+    A-&gt;&gt;C: loadPermissions (g:{groupId}, u:{userId})
+    alt 캐시 미스
+        C-&gt;&gt;DB: perm_by_group / perm_by_user
+    end
+    A-&gt;&gt;A: CSRF Origin 검사 + defineRoute preHandler (권한/비밀번호강제)
+    A-&gt;&gt;DB: 모듈 queries.ts 실행 (keyset/ltree/trgm)
+    A--&gt;&gt;N2: Zod 컴파일 직렬화 JSON + 보안 헤더
+    N2--&gt;&gt;N1: 응답 전달
+    N1--&gt;&gt;B: HTTPS 응답
+    Note over A,DB: 2xx 완료 시 audit 선언 라우트는 비동기 audit_log INSERT</code></pre></div>
+<h3>4.2 대용량 파일 다운로드 및 인라인 열람 흐름 (<code>X-Accel-Redirect</code>)</h3>
+<div class="diagram-box"><div class="diagram-label">다이어그램 명세 (Mermaid)</div><pre class="diagram-pre"><code>sequenceDiagram
+    participant B as 브라우저 / PDF.js
+    participant N2 as 웹 Nginx
+    participant A as Fastify API
+    participant DB as PostgreSQL 16
+    participant FS as /srv/tdms/blobs (ro)
+
+    B-&gt;&gt;N2: GET /api/files/:id/view (또는 /download)
+    N2-&gt;&gt;A: GET /files/:id/view
+    A-&gt;&gt;A: TDB_READ 권한 검증
+    A-&gt;&gt;DB: findFileForDownload(id) → blob_sha256 조회
+    A-&gt;&gt;DB: audit_log INSERT (&#x27;자료 상세&#x27;, &#x27;열람&#x27;/&#x27;다운로드&#x27;)
+    A--&gt;&gt;N2: 200 OK + X-Accel-Redirect: /_blob/ab/cd/&lt;sha&gt;&lt;br/&gt;+ Content-Disposition (RFC 5987 UTF-8) + X-Content-Type-Options: nosniff
+    N2-&gt;&gt;FS: internal location /_blob/ → 커널 sendfile + aio threads
+    FS--&gt;&gt;B: 파일 바이트 직접 스트리밍 (Node.js 이벤트 루프 미점유)</code></pre></div>
+<h3>4.3 비동기 장시간 작업 및 SSE 진행률 흐름</h3>
+<div class="diagram-box"><div class="diagram-label">다이어그램 명세 (Mermaid)</div><pre class="diagram-pre"><code>sequenceDiagram
+    participant B as 브라우저 (JobProgress.vue)
+    participant A as Fastify API
+    participant DB as PostgreSQL 16 (jobs)
+    participant W as Python Worker
+
+    B-&gt;&gt;A: POST /api/jobs/excel-export (또는 /distributions/execute, /backup/run)
+    A-&gt;&gt;DB: INSERT INTO jobs (state=&#x27;queued&#x27;, payload)
+    Note over DB: trg_jobs_notify 트리거 → NOTIFY job_enqueued
+    A--&gt;&gt;B: 202 Accepted { jobId }
+    DB--&gt;&gt;W: LISTEN job_enqueued 수신
+    W-&gt;&gt;DB: UPDATE jobs ... FOR UPDATE SKIP LOCKED (state=&#x27;running&#x27;)
+    B-&gt;&gt;A: GET /api/jobs/:id/stream (EventSource / SSE)
+    loop 완료 시까지 (1초 주기)
+        W-&gt;&gt;DB: UPDATE jobs SET progress=N, progress_note=..., heartbeat_at=now()
+        A-&gt;&gt;DB: SELECT jobs WHERE id=:id
+        A--&gt;&gt;B: data: {&quot;state&quot;:&quot;running&quot;,&quot;progress&quot;:N,...}
+    end
+    W-&gt;&gt;DB: Blob 등록 + UPDATE jobs SET state=&#x27;done&#x27;, progress=100, result={sha256, filename}
+    A--&gt;&gt;B: data: {&quot;state&quot;:&quot;done&quot;,&quot;progress&quot;:100,...} (SSE 종료)
+    B-&gt;&gt;A: GET /api/jobs/:id/download → X-Accel-Redirect 직송</code></pre></div>
+<hr />
+<h2>5. 캐시 및 무효화 아키텍처</h2>
+<p>Fastify 프로세스 내부 <code>lru-cache</code> 4개 채널과 PostgreSQL <code>LISTEN/NOTIFY</code>를 조합하여 수평 확장 시에도 캐시 정합성을 유지한다(<code>packages/api/src/core/cache.ts</code>).</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">캐시 채널</th><th style="text-align:right">최대 항목 수</th><th style="text-align:left">TTL</th><th style="text-align:left">저장 대상</th><th style="text-align:left">무효화 트리거</th></tr></thead><tbody><tr><td style="text-align:left"><code>cache_perm</code></td><td style="text-align:right">2,000</td><td style="text-align:left">60초</td><td style="text-align:left">그룹 권한(<code>g:{id}</code>), 개인 권한(<code>u:{id}</code>), 그룹 메뉴권한(<code>menu_g:{id}</code>)</td><td style="text-align:left">그룹/개인 권한·메뉴권한 저장 시 <code>invalidate(&#x27;cache_perm&#x27;)</code></td></tr><tr><td style="text-align:left"><code>cache_tree</code></td><td style="text-align:right">500</td><td style="text-align:left">영구(수동 무효화)</td><td style="text-align:left">TDB/MDB 폴더 트리 구조</td><td style="text-align:left">폴더 생성·이름변경·이동·보관·복구·자료등록 시 <code>invalidate(&#x27;cache_tree&#x27;)</code></td></tr><tr><td style="text-align:left"><code>cache_types</code></td><td style="text-align:right">100</td><td style="text-align:left">영구(수동 무효화)</td><td style="text-align:left">공사·업체·설비유형·자료유형·사유 목록</td><td style="text-align:left">카탈로그·타입 목록 변경 시 <code>invalidate(&#x27;cache_types&#x27;)</code></td></tr><tr><td style="text-align:left"><code>cache_menu</code></td><td style="text-align:right">4</td><td style="text-align:left">영구(수동 무효화)</td><td style="text-align:left">활성 상단/사이드바 메뉴 목록(<code>enabled</code>)</td><td style="text-align:left">메뉴 관리 저장(<code>PUT /menus</code>) 시 <code>invalidate(&#x27;cache_menu&#x27;)</code></td></tr></tbody></table></div>
+<ul><li><strong>리스너 회복성 설계</strong>: 별도 전용 <code>pg.Client</code>(<code>tdms-api-listener</code>)로 <code>LISTEN</code>을 유지하며, NAT/방화벽 유휴 단절을 방지하기 위해 TCP <code>keepAlive</code>(30초) + 30초 주기 <code>SELECT 1</code> 하트비트를 수행하고 <code>error</code> 및 <code>end</code> 이벤트 모두 감지해 5초 후 자동 재연결한다.</li></ul>
+<hr />
+<h2>6. CI/CD 및 무중단 지향 배포 아키텍처</h2>
+<p><code>.github/workflows/deploy.yml</code> 기반으로 <code>main</code> 브랜치 푸시 시 3단계 파이프라인이 자동 실행된다.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">단계</th><th style="text-align:left">실행 환경</th><th style="text-align:left">수행 내용</th><th style="text-align:left">실패 시 동작</th></tr></thead><tbody><tr><td style="text-align:left"><strong>1. 검증 (<code>verify</code>)</strong></td><td style="text-align:left">GitHub Hosted (<code>ubuntu-latest</code>)</td><td style="text-align:left"><code>pnpm install --frozen-lockfile</code> → <code>typecheck</code> → <code>test</code> → <code>build</code></td><td style="text-align:left">즉시 중단 (이미지 빌드 미진행)</td></tr><tr><td style="text-align:left"><strong>2. 빌드 (<code>build</code>)</strong></td><td style="text-align:left">GitHub Hosted (3-매트릭스 병렬)</td><td style="text-align:left"><code>Dockerfile.api</code>, <code>Dockerfile.web</code>, <code>Dockerfile.worker</code> 빌드 후 GHCR(<code>ghcr.io/...:{sha}</code>, <code>:latest</code>) 푸시</td><td style="text-align:left">배포 단계 미진행</td></tr><tr><td style="text-align:left"><strong>3. 릴리스 (<code>release</code>)</strong></td><td style="text-align:left">자체 호스팅 러너 (<code>[self-hosted, tdms]</code>, 호스트 <code>han</code>)</td><td style="text-align:left">직전 <code>TAG</code> 기록 → <code>docker-compose.yml</code> 반영 → <code>docker compose pull</code> → <code>db/migrate.mjs up</code> 실행 → <code>.env</code> <code>TAG</code> 갱신 → <code>docker compose up -d --remove-orphans</code> → <code>/api/health</code> 최대 90초(3초×30회) 헬스체크</td><td style="text-align:left">헬스체크 실패 시 직전 <code>TAG</code>로 자동 롤백 + 720시간 초과 미사용 이미지 정리</td></tr></tbody></table></div>
+<ul><li><strong>배포 중 다운타임 UX 보호</strong>:</li><li><code>web</code> 컨테이너는 <code>api</code>에 <code>depends_on</code>을 걸지 않고 Nginx 1.28 <code>resolver 127.0.0.11</code> + <code>upstream resolve</code>로 런타임 재탐색한다. <code>api</code> 재시작 중 <code>/api/*</code> 요청은 <code>@api_down</code>이 <code>503</code> JSON(<code>ErrorResponse</code> 규격)을 반환한다.</li><li><code>web</code> 컨테이너 재시작 중에는 호스트 Nginx가 <code>/var/www/tdms-down/</code> 정적 점검 화면(<code>index.html</code> / <code>api.json</code>, <code>503 + Retry-After: 10</code>)을 반환하고 자동 재접속한다.</li></ul>
+    <div class="footer-note">
+      <span>SK가스 G.Hub TDMS · SD-01-01</span>
+      <span>기준일: 2026-12-01 · v1.0</span>
+    </div>
+  </div>
+</body>
+</html>
