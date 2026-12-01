@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RQ-03-01 기능 요구사항 정의서 (FRD: Functional Requirements Document) — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 16mm 14mm 16mm 14mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.8pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1080px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id { font-family: "Noto Sans Mono CJK KR", monospace; font-size: 11pt; font-weight: 700; background: rgba(255,255,255,0.16); padding: 3px 10px; border-radius: 4px; }
+h1 { font-size: 18pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 13pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 22px 0 10px 0; }
+h3 { font-size: 10.5pt; color: #2c4a75; margin: 15px 0 6px 0; }
+h4 { font-size: 9.8pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 6px 0 9px 0; }
+ul, ol { margin: 5px 0 10px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 16px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.4pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 9px 14px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 8px 0 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 8px;
+  border: 1px solid #1B365D;
+  white-space: nowrap;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.5pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 4px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 180px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 10px 0 14px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 8pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.8pt;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 24px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 8pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">02. 요구사항정의 표준 산출물</div>
+      </div>
+      <div class="doc-id">RQ-03-01 · v1.0</div>
+    </div>
+    <h1>기능 요구사항 정의서 (FRD: Functional Requirements Document)</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>RQ-03-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전</strong></td><td style="text-align:left"><code>v1.0</code></td></tr><tr><td style="text-align:left"><strong>작성 기준일</strong></td><td style="text-align:left">2026-12-01</td></tr><tr><td style="text-align:left"><strong>도출 기준</strong></td><td style="text-align:left">고객 원천 요구사항(<code>05-기능인벤토리.md</code>, <code>06_요구사항_정의서.md</code>, <code>08_결정사항_이력.md</code>, <code>접속권한_화면별_버튼_및_기능_권한_분석서.md</code>) + 실제 구현 소스(23화면 · 11모달 · 17메뉴 · 36권한리프 · 211 API · 15백엔드모듈 · 4워커핸들러)</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>02. 요구사항정의 &gt; 03. 기능요구사항</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 기능 아키텍처 및 도출 원칙</h2>
+<h3>1.1 도출 원칙</h3>
+<p>본 기능 요구사항 정의서는 고객사의 기존 레거시 기능(메뉴 9 / 화면 14 / 권한 리프 36 / API 201)을 100% 보존함과 동시에, 실제 재구축 소스(<code>ghub-tdms</code> <code>main</code> 브랜치)에 구현된 <strong>보안 강화·아키텍처 전환·현업 편의 확장 기능</strong>을 결합하여 <strong>12개 기능 영역 · 총 85개 상세 기능 요구사항(<code>FR-001</code>~<code>FR-085</code>)</strong>으로 체계화하였다.</p>
+<h3>1.2 기능 영역별 구성 요약</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">영역 코드</th><th style="text-align:left">기능 영역명</th><th style="text-align:left">요구사항 범위</th><th style="text-align:right">건수</th><th style="text-align:left">주요 화면 / 모달</th><th style="text-align:left">주요 백엔드 모듈</th></tr></thead><tbody><tr><td style="text-align:left"><strong>F-01</strong></td><td style="text-align:left">인증·세션·TOTP MFA</td><td style="text-align:left"><code>FR-001</code> ~ <code>FR-007</code></td><td style="text-align:right">7</td><td style="text-align:left"><code>SCR-01</code>, <code>SCR-02</code>, <code>SCR-03</code>, <code>MOD-02</code></td><td style="text-align:left"><code>auth</code></td></tr><tr><td style="text-align:left"><strong>F-02</strong></td><td style="text-align:left">마이페이지·개인화·도움말</td><td style="text-align:left"><code>FR-008</code> ~ <code>FR-012</code></td><td style="text-align:right">5</td><td style="text-align:left"><code>SCR-04</code>, <code>SCR-05</code>, <code>SCR-06</code>, <code>MOD-05</code></td><td style="text-align:left"><code>auth</code>, <code>web</code></td></tr><tr><td style="text-align:left"><strong>F-03</strong></td><td style="text-align:left">TDB 조회·탐색·최근수정본</td><td style="text-align:left"><code>FR-013</code> ~ <code>FR-019</code></td><td style="text-align:right">7</td><td style="text-align:left"><code>SCR-07</code></td><td style="text-align:left"><code>folders</code>, <code>documents</code>, <code>jobs</code></td></tr><tr><td style="text-align:left"><strong>F-04</strong></td><td style="text-align:left">TDB 자료 상세·미리보기·이력</td><td style="text-align:left"><code>FR-020</code> ~ <code>FR-024</code></td><td style="text-align:right">5</td><td style="text-align:left"><code>SCR-08</code></td><td style="text-align:left"><code>documents</code>, <code>files</code></td></tr><tr><td style="text-align:left"><strong>F-05</strong></td><td style="text-align:left">반출대기함·비동기 Zip 반출·다운로드</td><td style="text-align:left"><code>FR-025</code> ~ <code>FR-031</code></td><td style="text-align:right">7</td><td style="text-align:left"><code>SCR-07</code>, <code>SCR-12</code>, <code>MOD-03</code></td><td style="text-align:left"><code>cart</code>, <code>distributions</code>, <code>jobs</code>, <code>worker/zipbuild</code></td></tr><tr><td style="text-align:left"><strong>F-06</strong></td><td style="text-align:left">TDB 반출이력·미입고·수동반납</td><td style="text-align:left"><code>FR-032</code> ~ <code>FR-036</code></td><td style="text-align:right">5</td><td style="text-align:left"><code>SCR-11</code>, <code>MOD-06</code></td><td style="text-align:left"><code>distributions</code>, <code>jobs</code></td></tr><tr><td style="text-align:left"><strong>F-07</strong></td><td style="text-align:left">TDB 반입·자동진단·검수·분기병합</td><td style="text-align:left"><code>FR-037</code> ~ <code>FR-046</code></td><td style="text-align:right">10</td><td style="text-align:left"><code>SCR-09</code></td><td style="text-align:left"><code>imports</code>, <code>jobs</code></td></tr><tr><td style="text-align:left"><strong>F-08</strong></td><td style="text-align:left">TDB 관리·짝폴더병합·보관함</td><td style="text-align:left"><code>FR-047</code> ~ <code>FR-054</code></td><td style="text-align:right">8</td><td style="text-align:left"><code>SCR-10</code></td><td style="text-align:left"><code>editor</code>, <code>archive</code>, <code>jobs</code></td></tr><tr><td style="text-align:left"><strong>F-09</strong></td><td style="text-align:left">MDB 조회·상세·다운로드</td><td style="text-align:left"><code>FR-055</code> ~ <code>FR-059</code></td><td style="text-align:right">5</td><td style="text-align:left"><code>SCR-13</code>, <code>SCR-14</code></td><td style="text-align:left"><code>mdb</code>, <code>mdb_browse</code>, <code>files</code>, <code>jobs</code></td></tr><tr><td style="text-align:left"><strong>F-10</strong></td><td style="text-align:left">MDB 관리·기준목록·Tag 이력</td><td style="text-align:left"><code>FR-060</code> ~ <code>FR-066</code></td><td style="text-align:right">7</td><td style="text-align:left"><code>SCR-15</code>, <code>MOD-07</code>~<code>MOD-11</code></td><td style="text-align:left"><code>mdb</code>, <code>archive</code></td></tr><tr><td style="text-align:left"><strong>F-11</strong></td><td style="text-align:left">PDF 마크업 뷰어·보관함·스탬프·원본변환</td><td style="text-align:left"><code>FR-067</code> ~ <code>FR-071</code></td><td style="text-align:right">5</td><td style="text-align:left"><code>SCR-08</code>, <code>SCR-14</code>, <code>SCR-23</code>, <code>MOD-04</code></td><td style="text-align:left"><code>favorites</code>, <code>stamps</code>, <code>files</code>, <code>worker/preview</code></td></tr><tr><td style="text-align:left"><strong>F-12</strong></td><td style="text-align:left">운영·권한·메뉴·카탈로그·감사·백업·큐</td><td style="text-align:left"><code>FR-072</code> ~ <code>FR-085</code></td><td style="text-align:right">14</td><td style="text-align:left"><code>SCR-16</code>~<code>SCR-22</code></td><td style="text-align:left"><code>admin</code>, <code>catalog</code>, <code>jobs</code>, <code>worker/excel</code>, <code>worker/backup</code></td></tr><tr><td style="text-align:left"><strong>합계</strong></td><td style="text-align:left"><strong>12개 영역</strong></td><td style="text-align:left"><strong><code>FR-001</code> ~ <code>FR-085</code></strong></td><td style="text-align:right"><strong>85</strong></td><td style="text-align:left"><strong>23화면 · 11모달</strong></td><td style="text-align:left"><strong>15 API 모듈 · 4 워커 핸들러</strong></td></tr></tbody></table></div>
+<hr />
+<h2>2. 영역별 상세 기능 요구사항</h2>
+<h3>2.1 [F-01] 인증·세션·TOTP MFA (<code>FR-001</code> ~ <code>FR-007</code>)</h3>
+<ul><li><strong><code>FR-001</code> 사내 계정 로그인 및 실패 잠금</strong>: 아이디·비밀번호 검증(PBKDF2-HMAC-SHA256 600,000회, 미존재 계정 동일 시간 소모)을 수행하고, 계정 5회 연속 실패 시 15분 잠금(<code>login_attempts</code>), 출발지 IP 20회/15분 실패 시 차단한다(<code>POST /auth/login</code>).</li><li><strong><code>FR-002</code> TOTP 2차 인증(MFA) 등록 및 검증 (신규)</strong>: <code>AUTH_TOTP</code> 활성화 시 1차 비밀번호 통과 후 <code>login_challenges</code>(TTL 등록 15분/검증 5분, 최대 5회 실패 폐기)를 발급한다. 미등록 사용자는 QR 코드(<code>qrcode</code>) 스캔으로 Authenticator 등록을 완료하고, 등록 사용자는 6자리 TOTP 코드를 검증(<code>totp_last_step</code> 재사용 차단)하여 정식 세션을 획득한다(<code>POST /auth/mfa</code>).</li><li><strong><code>FR-003</code> 서버 측 세션 유지 및 로그아웃</strong>: PostgreSQL <code>sessions</code> 테이블에 256-bit 랜덤 세션 ID를 저장하고 <code>HttpOnly</code>·<code>SameSite=Strict</code>·<code>Secure</code> 쿠키(<code>tdms_sid</code>, 기본 12시간)로 유지한다. 로그아웃 시 서버 세션을 즉시 삭제하고 클라이언트 캐시를 초기화한다(<code>POST /auth/logout</code>, <code>GET /auth/me</code>).</li><li><strong><code>FR-004</code> 최초/임시 비밀번호 변경 및 유예</strong>: 임시 난수 비밀번호 또는 구 초기 비밀번호 감지 시 <code>/password-change</code> 화면으로 유도한다. 구 초기 비밀번호는 즉시 변경을 강제(<code>PASSWORD_CHANGE_REQUIRED</code>)하며, 일반 변경 시 영문+숫자 8자 이상·아이디 미포함·기존 비밀번호 불일치를 검증하고 성공 시 기존 모든 세션을 즉시 무효화한다(<code>POST /auth/password</code>, <code>POST /auth/password/defer</code>).</li><li><strong><code>FR-005</code> 세션 만료 시 인라인 재인증 모달 (신규)</strong>: 작업 중 API가 <code>401 UNAUTHORIZED</code>를 반환하면 화면 이동 없이 <code>ReauthenticationModal(MOD-02)</code>을 띄워 비밀번호+TOTP 재인증 후 중단된 API 요청을 1회 자동 재시도한다.</li><li><strong><code>FR-006</code> 권한 기반 첫 화면 자동 분기 및 무권한 안내</strong>: 로그인 성공 또는 루트 접근 시 <code>/auth/me</code>가 반환하는 활성 메뉴 목록 순서대로 접근 가능한 첫 화면으로 자동 이동하며, 접근 가능 화면이 0건이면 <code>/no-access</code>(<code>SCR-03</code>) 안내 화면을 표시한다.</li><li><strong><code>FR-007</code> 개발·검증용 그룹별 빠른 로그인 (개발 한정)</strong>: 개발/테스트 환경에서 그룹별(미소속 포함) 시험 계정 빠른 전환을 지원하되(<code>GET /auth/quick-login-users</code>, <code>POST /auth/quick-login</code>), 운영 전환 시 <code>NODE_ENV=production</code>에서 비활성화한다.</li></ul>
+<h3>2.2 [F-02] 마이페이지·개인화·도움말 (<code>FR-008</code> ~ <code>FR-012</code>)</h3>
+<ul><li><strong><code>FR-008</code> 마이페이지 내 정보·비밀번호·권한 조회 (신규)</strong>: 상단 바 사용자명 클릭(<code>MyPageModal</code>, <code>MOD-05</code>) 또는 <code>/mypage</code>(<code>SCR-04</code>)에서 본인 신원(사번·부서·직위·소속사·연락처) 확인·수정(<code>PUT /auth/profile</code>), 비밀번호 변경, 보유 권한 요약, 로그아웃을 수행한다.</li><li><strong><code>FR-009</code> 네비게이션 레이아웃 및 다크/라이트 테마 개인화 (신규)</strong>: 메뉴 배치 모드(<code>both</code> 상단+사이드바 / <code>top</code> 상단만 / <code>sidebar</code> 사이드바만)를 DB(<code>users.layout_mode</code>, <code>PUT /auth/layout</code>)에 저장하고, 테마(<code>system</code>/<code>light</code>/<code>dark</code>) 전환(<code>ThemeToggle</code>) 및 4개 카테고리 아코디언·56px 아이콘 레일·핀 고정을 지원한다.</li><li><strong><code>FR-010</code> 내 보관(즐겨찾기) 목록 바로가기</strong>: 마이페이지 및 상단 바에서 본인 PDF 마크업 보관 목록을 조회·관리하고 대상 도면 뷰어로 즉시 이동한다.</li><li><strong><code>FR-011</code> 통합 사용자 도움말 (15장)</strong>: <code>/help</code>(<code>SCR-05</code>)에서 TDB 조회·반출·반입검수·편집·보관함·MDB·마크업 뷰어·권한·백업 등 15장 분량의 내장 가이드를 제공한다.</li><li><strong><code>FR-012</code> 글로벌 토스트 피드백 및 배포 청크 자동 복구 (신규)</strong>: 전 화면 알림을 중복 제거 토스트(<code>ToastHost</code>, <code>ok</code>/<code>info</code> 3.5초, <code>warn</code>/<code>err</code> 5초)로 통일하고, 배포 직후 구 JS 청크 로드 실패 시 10초 쿨다운 가드 하에 자동 새로고침(<code>chunkReload.ts</code>)한다.</li></ul>
+<h3>2.3 [F-03] TDB 조회·탐색·최근수정본 (<code>FR-013</code> ~ <code>FR-019</code>)</h3>
+<ul><li><strong><code>FR-013</code> 지연 로딩 폴더 트리 탐색 및 하위폴더 전체보기</strong>: <code>ltree</code> 기반 폴더 트리(<code>GET /folders?docClass=TDB</code>)를 지연 로딩으로 탐색하고, 선택 폴더 직계 또는 <code>하위폴더 전체보기</code> 모드로 도면을 조회하며 트리 패널 폭을 드래그로 조절한다.</li><li><strong><code>FR-014</code> Isometric 분리 및 다조건 검색·3단계 정렬</strong>: 기본 목록에서 Isometric을 제외하고 <code>Isometric 보기</code> 토글로 전환한다. 검색대상·분류·상태(정상/검수/반출/폐기)·보유형식(원본+사본/원본만/사본만)·수정일 구간(30일/90일/이전)·경로·공사·Rev·자료명으로 조합 검색하고, 모든 데이터 그리드 컬럼에 오름차순→내림차순→초기화 3단계 정렬을 제공한다(<code>GET /documents</code>).</li><li><strong><code>FR-015</code> 대용량 가상 스크롤 및 키셋 페이징</strong>: TanStack Virtual 가상 스크롤과 keyset(cursor) 페이징(처음/이전/페이지 직접 이동/다음/끝)으로 수만 건 목록에서도 일정한 속도를 유지하며, 행 120ms hover 시 상세 데이터를 prefetch한다.</li><li><strong><code>FR-016</code> 최근 수정본 색상 강조 및 상단 바 공통 현황 팝업</strong>: <code>updated_at != created_at</code>인 수정 도면의 최종수정일을 30일 이내(진하게)/31~90일(옅게) 강조하며, 상단 바 <code>[TDB 수정]</code>·<code>[TDB 반출]</code> 배지 클릭 시 최근 수정 목록(<code>GET /documents/recent-changes</code>, <code>/summary</code>) 및 반출 현황 팝업을 제공한다.</li><li><strong><code>FR-017</code> TDB 목록 전량 엑셀 내보내기</strong>: 현재 검색·필터 조건 그대로 비동기 작업 큐(<code>POST /jobs/excel-export</code>)를 통해 수식 무력화된 <code>.xlsx</code> 파일을 생성·다운로드한다.</li><li><strong><code>FR-018</code> 폐기 보관함 열람</strong>: <code>screen.tdb_editor.retire</code> 권한 보유자는 TDB 조회 화면에서 폐기 보관함 목록(<code>GET /documents/retired</code>)을 팝업으로 열람한다(조회전용 그룹은 버튼 비활성화).</li><li><strong><code>FR-019</code> TDB 도면 빠른 미리보기 및 단건 다운로드</strong>: 목록 행에서 돋보기 아이콘으로 PDF.js 미리보기를 실행하거나 DWG·PDF·XLSX·ETC 보유 파일을 즉시 다운로드하며, 모든 열람·다운로드 행위를 감사 로그에 기록한다.</li></ul>
+<h3>2.4 [F-04] TDB 자료 상세·미리보기·이력 (<code>FR-020</code> ~ <code>FR-024</code>)</h3>
+<ul><li><strong><code>FR-020</code> 도면 속성 조회 및 목록 컨텍스트 순차 이동</strong>: <code>/documents/:id</code>(<code>SCR-08</code>)에서 도면번호·경로·현재 Rev·상태·보유 형식·수정일 등 전체 속성을 조회하고, 이전 화면 검색 조건을 유지한 채 처음/이전/n·전체/다음/끝 네비게이션(<code>GET /documents/nav</code>, <code>/neighbors</code>)을 제공한다.</li><li><strong><code>FR-021</code> 도면 인라인 미리보기 및 이전 Rev 전환 비교</strong>: PDF 보유 시 PDF.js 뷰어로 즉시 열람하고, DWG/DXF 원본 선택 시 워커 변환 미리보기(<code>/files/:id/rendition</code>, <code>/preview</code>)를 제공한다. 미리보기 탭에서 이전 리비전 선택 드롭다운 및 ◀▶ 버튼으로 과거 Rev 도면을 비교 열람한다.</li><li><strong><code>FR-022</code> Revision 이력 타임라인 및 비고 작성</strong>: 승인본만 보기 토글을 포함한 전체 리비전·분기·반려 이력(<code>GET /documents/:id/revisions</code>)을 표시하고, <code>common.note_edit.revision</code> 권한 보유자만 비고(✎)를 작성한다(<code>POST /documents/:id/revisions/:rev/note</code>).</li><li><strong><code>FR-023</code> 도면별 반출 이력 조회 및 비고 작성</strong>: 해당 도면의 전체 반출·반납 이력(<code>GET /documents/:id/distributions</code>)을 표시하고 <code>common.note_edit.distribution</code> 권한 보유자만 비고를 수정한다(<code>POST /distributions/:id/note</code>).</li><li><strong><code>FR-024</code> 상세 이력 엑셀 내보내기</strong>: 도면 상세의 Revision 이력과 반출 이력을 각각 엑셀 파일로 내보낸다.</li></ul>
+<h3>2.5 [F-05] 반출대기함·비동기 Zip 반출·다운로드 (<code>FR-025</code> ~ <code>FR-031</code>)</h3>
+<ul><li><strong><code>FR-025</code> 사용자별 격리 반출대기함 담기/빼기 (고도화)</strong>: TDB 조회에서 체크박스 선택 도면 또는 폴더 전체(<code>GET /documents/by-folder</code>)를 본인 전용 DB 반출대기함(<code>user_cart_items</code>, <code>POST /cart/items</code>, <code>/remove</code>, <code>/clear</code>)에 담고 제거한다. 세션 전환 시 타 사용자 장바구니가 절대 노출되지 않도록 완전 격리한다.</li><li><strong><code>FR-026</code> 반출대기함 계층 폴더 트리 및 드래그앤드롭 이동 (신규)</strong>: <code>CartModal(MOD-03)</code> 내에서 사용자 개인 계층 폴더(<code>user_cart_folders</code>)를 트리 구조로 생성(자동 포커스·상위경로 표시)·이름변경·상위 이동(순환 이동 차단 <code>CIRCULAR_FOLDER_MOVE</code>)·삭제하며, 담긴 도면을 드래그앤드롭 또는 버튼으로 폴더 간 이동한다(<code>GET/POST/PATCH/DELETE /cart/folders*</code>, <code>POST /cart/items/move</code>).</li><li><strong><code>FR-027</code> 반출대기함 목록 엑셀 내보내기</strong>: 대기함에 담긴 전체 또는 선택 폴더 내 도면 목록을 엑셀로 저장한다.</li><li><strong><code>FR-028</code> 반출 실행 (목적·업체·공사·폴더경로유지·중복경고)</strong>: 대기함에서 반출 모달을 열어 목적(<code>MODIFY</code>/<code>REFERENCE</code>/<code>ETC</code>), 업체, 공사, 폴더 경로 유지 여부, 비고를 입력하고 반출을 실행한다(<code>POST /distributions</code>). <code>MODIFY</code>는 <code>screen.tdb_list.distribute.modify</code> 권한 보유자만 선택 가능하며, 5,000건 상한 제한 없이 대량 반출을 허용하고 타 업체 미반납 도면 포함 시 중복 반출 경고를 표시한다.</li><li><strong><code>FR-029</code> 비동기 Zip 압축 반출 작업 생성 (신규)</strong>: 반출 실행 또는 대기함 직접 압축(<code>POST /cart/export-zip</code>) 시 Python 워커 <code>zip_build</code> 작업을 비동기 등록(<code>202 {jobId}</code>)하여, 폴더 경로 구조·<code>pairing_folder</code> 복원·<code>반출목록.xlsx</code> 매니페스트를 포함한 대용량 Zip을 웹 블로킹 없이 생성한다.</li><li><strong><code>FR-030</code> 반출자료 다운로드 전용 화면 (신규)</strong>: <code>/export-downloads</code>(<code>SCR-12</code>)에서 본인이 요청한 비동기 반출 Zip 및 대용량 다운로드 작업 목록(<code>GET /jobs</code>), 상태(대기/진행중/완료/실패/취소), SSE 실시간 진행률(<code>GET /jobs/:id/stream</code>), 작업 취소(<code>POST /jobs/:id/cancel</code>)를 관리한다.</li><li><strong><code>FR-031</code> 반출 Zip 제로-카피 다운로드 및 재다운로드</strong>: 완료된 반출 Zip을 Nginx <code>X-Accel-Redirect</code> 직송(<code>GET /jobs/:id/download</code>)으로 다운로드하며, 감사 로그에 기록한다.</li></ul>
+<h3>2.6 [F-06] TDB 반출이력·미입고·수동반납 (<code>FR-032</code> ~ <code>FR-036</code>)</h3>
+<ul><li><strong><code>FR-032</code> 자료별 / Zip별 반출 이력 검색</strong>: <code>/distributions</code>(<code>SCR-11</code>)에서 자료별(<code>GET /distributions</code>) 및 Zip 묶음별(<code>GET /distributions/zip-exports</code>) 보기 모드를 전환하며, 기간·업체·공사·목적·상태(반입완료/반입미완료/확인필요/검수대기)·반출자 조건으로 검색한다. 타 사용자 반출자 선택은 <code>screen.tdb_distributions.viewer.other_user</code> 권한으로 통제한다.</li><li><strong><code>FR-033</code> 반출 Zip 상세 현황 조회 및 Zip 재다운로드</strong>: 특정 반출 Zip 행 클릭 시 <code>ZipStatusModal(MOD-06)</code>에서 포함된 모든 도면별 반입 진행 상태(<code>GET /distributions/zip-status</code>)를 확인하고 반출 Zip 파일을 다시 내려받는다(<code>GET /distributions/zip-file</code>).</li><li><strong><code>FR-034</code> 미입고 현황 및 반입 대상 목록 조회</strong>: 수정용 반출 중 미반납 건만 집계하는 미입고 현황(<code>GET /distributions/outstanding</code>, 오래된 순)과 반입 검수 연계용 반입 대상 목록(<code>GET /distributions/for-import</code>)을 조회한다.</li><li><strong><code>FR-035</code> 선택 반납처리 및 수정없이 반납처리</strong>: <code>screen.tdb_distributions.confirm.manual_return</code> 권한 보유자가 수정 없이 종결할 반출 건을 개별/일괄(<code>POST /distributions/return</code>) 또는 Zip 단위(<code>POST /distributions/zip-return</code>)로 수동 반납 처리한다.</li><li><strong><code>FR-036</code> 반출 이력 비고 작성 및 각종 엑셀 내보내기</strong>: <code>common.note_edit.distribution</code> 권한으로 비고를 수정하고, 자료별/Zip별/Zip상세/미입고/반입대상 목록을 각각 엑셀로 내보낸다.</li></ul>
+<h3>2.7 [F-07] TDB 반입·자동진단·검수·분기병합 (<code>FR-037</code> ~ <code>FR-046</code>)</h3>
+<ul><li><strong><code>FR-037</code> Zip 일괄 반입 등록</strong>: <code>/import</code>(<code>SCR-09</code>)에서 협력사가 회수한 Zip 파일을 업로드(<code>POST /imports/zip</code>)하면 Zip Slip·Zip Bomb(2만건/200배)·암호화 여부를 검증한 뒤 백그라운드 반입 엔진(<code>jobs</code>)으로 자동 매칭·진단을 실행한다.</li><li><strong><code>FR-038</code> 반입 자료 선택 업로드 및 개별 반입</strong>: 미반납 반출 대상 피커(<code>GET /imports/targets</code>)에서 대상 도면을 선택해 일괄 반입(<code>POST /imports/by-selection</code>)하거나 특정 도면 단건으로 수정본을 업로드(<code>POST /documents/:id/revisions</code>)한다.</li><li><strong><code>FR-039</code> 반입 화면 신규 자료 등록</strong>: 반출 이력이 없는 신규 도면을 폴더·도면번호·원본+PDF 세트(<code>D-19</code>)로 반입 화면에서 직접 등록한다(<code>POST /imports/register-new</code>).</li><li><strong><code>FR-040</code> 반입 11종 자동 진단 엔진</strong>: 파일명·경로·DWG/PDF 짝 폴더·표기 Rev(<code>_RevNN</code>)·중복 파일·기 반입 여부를 분석하여 11종 사유(<code>FILENAME_MISMATCH</code>, <code>PATH_MISMATCH</code>, <code>ORIGINAL_MISSING</code>, <code>PDF_MISSING</code>, <code>ALREADY_IMPORTED</code>, <code>NOT_DISTRIBUTED</code>, <code>DUPLICATE_FILE</code>, <code>REV_MISMATCH</code>, <code>REV_TAG_MISSING</code>, <code>REV_TAG_MALFORMED</code>, <code>REGISTER_FAILED</code>)를 판정한다. 다건 반출 폴더에서 이름 불일치 파일은 오배정 방지를 위해 <code>NOT_DISTRIBUTED</code>로 보낸다(<code>D-43</code>).</li><li><strong><code>FR-041</code> 검수 대기 목록 조회 및 도면 비교 보기</strong>: 진단을 통과한 반입 건 목록(<code>GET /revisions/pending-review</code>)을 조회하고, 이전 승인본 PDF와 이번 반입본 PDF를 나란히 비교 열람한다.</li><li><strong><code>FR-042</code> 검수 단건/일괄 승인 및 반려</strong>: <code>screen.tdb_import.review.approve</code>/<code>reject</code> 권한으로 단건(<code>POST /revisions/:id/review</code>) 또는 일괄(<code>POST /revisions/review-bulk</code>) 승인·반려(반려 사유 필수)를 수행한다. 승인 시 <code>determineRevBranch</code>/<code>approveOutcome</code> 규칙에 따라 정식 Rev 승격 또는 <code>MERGE_REQUIRED</code> 분기 전환을 원자적으로 처리한다.</li><li><strong><code>FR-043</code> 확인 필요 목록 조회·사유상세·미리보기·비교</strong>: 진단 실패 항목(<code>GET /import-issues</code>)의 사유 상세, 첨부 PDF 미리보기(<code>GET /import-issues/:id/preview</code>), 기존 승인본과의 비교 보기를 제공한다(<code>D-42</code>).</li><li><strong><code>FR-044</code> 확인 필요 4대 조치 (재첨부·경로재선택·재검수·반려)</strong>: 권한별로 자료 재첨부(<code>reattach</code>), 대상 도면/경로 재선택(<code>resolve</code>), 재검수(<code>recheck</code>, 업체·공사 일치 시 자동 도면 해결 <code>D-44</code>, <code>REV_MISMATCH</code>는 CM 확인 통과 <code>D-42</code>), 반려(<code>discard</code>)를 수행한다.</li><li><strong><code>FR-045</code> 중복반출 현황 조회 및 분기 병합본 첨부 승인</strong>: 중복반출 현황(<code>GET /documents/:id/duplicate-distributions</code>)을 확인하고, 전량 회수 완료 후 CM이 CAD로 통합한 <code>사내</code> 통합본을 첨부 승인(<code>POST /documents/:id/branch-merge</code>)하여 정식 Rev 승격 및 기존 분기본 <code>MERGED</code> 종결을 수행한다.</li><li><strong><code>FR-046</code> 반입·검수 목록 엑셀 내보내기</strong>: 검수 대기, 확인 필요, 반입 대상, 중복반출 현황 목록을 각각 엑셀로 내보낸다.</li></ul>
+<h3>2.8 [F-08] TDB 관리·짝폴더병합·보관함 (<code>FR-047</code> ~ <code>FR-054</code>)</h3>
+<ul><li><strong><code>FR-047</code> TDB 폴더 생성·이름변경·이동</strong>: <code>/editor</code>(<code>SCR-10</code>)에서 <code>screen.tdb_editor.folder</code> 권한으로 빈 폴더 생성(<code>POST /editor/folders</code>), 이름 변경(<code>PATCH /editor/folders/:id</code>), 위치 이동(<code>POST /editor/folders/:id/move</code>, 순환·도메인 교차 이동 차단)을 <code>ltree</code> 트랜잭션으로 즉시 처리한다.</li><li><strong><code>FR-048</code> TDB 자료 단건/일괄 편집 (이름변경·이동·교체)</strong>: <code>screen.tdb_editor.document</code> 권한으로 자료명/속성 수정(<code>PATCH /editor/documents/:id</code>), 일괄 이동(<code>POST /editor/documents/move</code>), 단건/일괄 파일 교체(<code>replace</code>, <code>replace-bulk</code>)를 검수 없이 즉시 반영한다.</li><li><strong><code>FR-049</code> TDB 신규 자료 등록 및 Rev 자동 매칭</strong>: 기존 동일명 자료의 현재 Rev를 사전 조회(<code>GET /editor/documents/existing-rev</code>)하여 짝 파일 추가 시 기존 Rev로 자동 고정하고, 신규 자료는 지정 Rev(기본 0)로 등록한다(<code>POST /editor/documents/register</code>, <code>D-45</code>).</li><li><strong><code>FR-050</code> TDB Zip 폴더 일괄 업로드 (2단계 확인 티켓)</strong>: <code>screen.tdb_editor.zip_register</code> 권한으로 Zip 폴더를 업로드(<code>POST /editor/zip-register</code>)한다. 상위 경로(<code>..</code>) 포함·반쪽 세트·중복 파일 감지 시 30분 TTL 2단계 확인 티켓을 발급하여 CM 승인 후 안전하게 일괄 등록한다(<code>D-32</code>, <code>D-33</code>).</li><li><strong><code>FR-051</code> DWG·PDF 짝 폴더 후보 탐색·사후 병합 및 숨김 보기</strong>: <code>DWG</code>·<code>PDF</code> 형제 폴더가 모두 존재하는 후보(<code>GET /editor/pair-folders/candidates</code>, 대소문자만 다른 건 별도 안내 <code>D-47</code>)를 탐색하여 선택 병합(<code>POST /editor/pair-folders/merge</code>)한다. <code>숨김 폴더 보기</code> 토글 시 실제 <code>pairing_folder</code>를 트리에 표시하며, 짝 폴더 편집 시 경고 후 병합을 해제한다(<code>D-41</code>).</li><li><strong><code>FR-052</code> 삭제 보관함(TRASH) 이동·조회·복구·비고·Zip 다운로드</strong>: 폴더/자료를 삭제 보관함으로 묶음 이동(<code>POST /editor/trash</code>), 목록·건수 조회(<code>GET /editor/trash</code>), 원래 경로 복구(<code>POST /editor/trash/restore</code>), 비고 작성(<code>common.note_edit.tdb_trash</code>), 묶음 Zip 다운로드(<code>POST /editor/trash/:id/download</code>)를 지원한다.</li><li><strong><code>FR-053</code> 삭제 보관함 ADMIN 2단계 완전 삭제</strong>: <code>ADMIN</code> 역할에 한해 삭제 보관함 묶음에 대해 2단계 확인 후 물리 파일(<code>refcount</code> 타 참조 보호)과 DB 행을 영구 삭제하고 확보 용량을 안내한다(<code>POST /editor/trash/purge</code>, <code>D-38</code>, <code>D-47</code>).</li><li><strong><code>FR-054</code> 폐기 보관함(RETIRE) 이동·조회·복구·비고</strong>: <code>screen.tdb_editor.retire</code> 권한으로 자료를 폐기 보관함으로 이동(<code>POST /editor/retired</code>), 조회, 복구, 비고 작성한다. 폐기 보관함의 완전 삭제는 정책상 원천 차단(<code>PURGE_NOT_ALLOWED</code>)한다.</li></ul>
+<h3>2.9 [F-09] MDB 조회·상세·다운로드 (<code>FR-055</code> ~ <code>FR-059</code>)</h3>
+<ul><li><strong><code>FR-055</code> MDB 폴더 트리 및 다조건·Tag 자동완성 검색</strong>: <code>/mdb</code>(<code>SCR-13</code>)에서 MDB 폴더 트리(<code>GET /folders?docClass=MDB</code>), 설비유형·자료유형·Tag No 자동완성(<code>GET /mdb/tags/suggest</code>)·연도·공사·전용/공용/확인필요·원본/사본 보유 필터·자료명으로 검색한다(<code>GET /mdb</code>, <code>/mdb/meta</code>). 같은 폴더·같은 자료명의 원본과 PDF는 1건 자료로 통합 표시한다(<code>D-40</code>).</li><li><strong><code>FR-056</code> MDB 다운대기함 및 폴더 단위 비동기 Zip 다운로드</strong>: 선택한 MDB 자료 또는 폴더 전체(<code>GET /mdb/ids-by-folder</code>)를 다운대기함에 담아 비동기 Zip으로 내려받는다(<code>POST /mdb/download-zip</code>).</li><li><strong><code>FR-057</code> MDB 자료 상세 조회·미리보기·다운로드</strong>: <code>/mdb/:id</code>(<code>SCR-14</code>)에서 메타데이터·연결 Tag No·원본/사본 소스 목록(<code>GET /mdb/:id</code>, <code>/sources</code>)을 확인하고, 목록 컨텍스트 순차 이동(<code>GET /mdb/nav</code>), PDF/원본 변환 미리보기(<code>/mdb/files/:id/view|rendition|preview</code>), 원본/PDF 다운로드(<code>/mdb/files/:id/download</code>)를 수행한다.</li><li><strong><code>FR-058</code> MDB 폐기 보관함 보기</strong>: MDB 조회 화면에서 폐기 보관함 자료를 열람한다(권한 기반 제어).</li><li><strong><code>FR-059</code> MDB 목록 전량 엑셀 내보내기</strong>: 현재 검색 조건의 MDB 목록을 비동기 작업 큐로 엑셀 내보내기한다.</li></ul>
+<h3>2.10 [F-10] MDB 관리·기준목록·Tag 이력 (<code>FR-060</code> ~ <code>FR-066</code>)</h3>
+<ul><li><strong><code>FR-060</code> MDB 폴더·자료 편집 및 설비유형 일괄 변경</strong>: <code>/mdb-editor</code>(<code>SCR-15</code>)에서 폴더 생성·이름변경·이동, <code>MdbInfoModal(MOD-07)</code>을 통한 자료 속성(설비유형·자료유형·Tag No·연도·공사·구분) 수정·교체, 다건 이동 및 설비유형 일괄 변경(<code>POST /mdb-editor/files/equipment-type</code>)을 수행한다.</li><li><strong><code>FR-061</code> MDB 신규 등록 및 Zip 폴더 일괄 업로드</strong>: 단건/복수 파일 신규 등록(<code>POST /mdb-editor/register</code>) 및 Zip 폴더 일괄 업로드(<code>POST /mdb-editor/zip-register</code>)를 지원한다.</li><li><strong><code>FR-062</code> MDB 미분류 자료 일괄 정리</strong>: <code>UnclassifiedModal(MOD-09)</code>에서 설비유형·자료유형·Tag가 누락된 미분류 자료(<code>GET /mdb-editor/unclassified</code>)를 조회·보완한다.</li><li><strong><code>FR-063</code> MDB 원본·사본 짝 폴더 병합</strong>: <code>PairMergeModal(MOD-10)</code>에서 <code>DWG</code>·<code>PDF</code> 짝 폴더 후보 탐색·병합(<code>GET/POST /mdb-editor/pair-folders/*</code>) 및 숨김 폴더 보기를 지원한다.</li><li><strong><code>FR-064</code> MDB 삭제·폐기 보관함 관리</strong>: TDB와 동일한 삭제 보관함(이동·복구·비고·Zip 다운·ADMIN 완전삭제) 및 폐기 보관함(이동·복구·비고, 완전삭제 불가)을 제공한다.</li><li><strong><code>FR-065</code> MDB 3종 기준목록(설비유형·자료유형·Tag 변경사유) 관리</strong>: <code>TypeListModal(MOD-08)</code>에서 <code>/equipment-types</code>, <code>/mdb-doc-types</code>, <code>/mdb-tag-reasons</code> 3개 마스터의 조회·추가·이름변경·숨김·숨김해제·완전삭제(<code>D-31</code>)를 관리한다.</li><li><strong><code>FR-066</code> MDB 설비 Tag No 일괄 변경 이력</strong>: <code>TagHistoryModal(MOD-11)</code>에서 변경 전/후 Tag·공사 폴더·변경 사유를 지정해 이력을 등록(<code>DRAFT</code>), 대상 파일 미리보기(<code>/targets</code>), 수정, 일괄 적용(<code>APPLIED</code>), 되돌리기(<code>REVERTED</code>)한다(<code>/mdb-tag-history*</code>).</li></ul>
+<h3>2.11 [F-11] PDF 마크업 뷰어·보관함·스탬프·원본변환 (<code>FR-067</code> ~ <code>FR-071</code>)</h3>
+<ul><li><strong><code>FR-067</code> PDF.js 도면 열람 및 17종 마크업 도구</strong>: <code>PdfViewer.vue</code> iframe 브리지로 PDF.js 6.3.289 + <code>dms-*.js</code> 17종(도구창 고정, 텍스트/마크업 선택, 손 도구/스페이스바, 형광펜/펜/텍스트, 사각형/타원/삼각형/밸브/블라인드/직선/화살표/LOTO 글자도형, 15도 스냅 회전, Ctrl+끌기/Shift 복사, 고무줄 다중선택, 지우개/채우기/링크, Ctrl+Z, 원본/사본 전환)을 제공한다.</li><li><strong><code>FR-068</code> 사용자 마크업 보관함 (저장·복원·관리)</strong>: <code>FavoritesHost(MOD-04)</code> 브리지를 통해 편집한 마크업 JSON을 계정별 보관함(<code>user_favorites</code>, 건수·용량 제한 검증)에 저장·다른 이름 저장·설명 수정·삭제·복원·보조 미리보기한다(<code>/favorites*</code>).</li><li><strong><code>FR-069</code> 도면 스탬프 통합 관리 및 뷰어 연동 (신규)</strong>: <code>/stamps</code>(<code>SCR-23</code>)에서 <code>screen.users.access</code> 권한으로 도장·표·서명·기타 분류 스탬프 이미지·크기·활성여부를 등록·수정·삭제하고(<code>GET/POST/PUT/DELETE /stamps</code>), PDF 뷰어 <code>dms-stamp.js</code>에서 즉시 도면에 배치한다.</li><li><strong><code>FR-070</code> DWG/DXF 원본 파일 비동기 PDF 변환 미리보기</strong>: PDF 사본이 없는 도면이나 원본 DWG/DXF 확인 요청 시 <code>preview_renditions</code> 캐시를 조회하고, 미변환 시 워커 <code>convert_preview</code>(ODA/LibreDWG <code>dwg2dxf</code>+<code>dwglayers</code> → <code>ezdxf</code> 한글 글꼴 치환 → <code>PyMuPDF</code> 벡터 PDF)가 비동기 변환 후 브라우저에 스트리밍한다. 실패 건은 24시간 재시도 억제 정책을 적용한다.</li><li><strong><code>FR-071</code> 파일 열람·미리보기·다운로드 감사 강제 및 제로-카피 전송</strong>: 모든 파일 열람(<code>/view</code>, <code>/preview</code>, <code>/download</code>)은 권한 검증과 감사 로그 기록을 통과한 뒤 Nginx <code>X-Accel-Redirect: /_blob/...</code>으로 커널 직송한다.</li></ul>
+<h3>2.12 [F-12] 운영·권한·메뉴·카탈로그·감사·백업·큐 (<code>FR-072</code> ~ <code>FR-085</code>)</h3>
+<ul><li><strong><code>FR-072</code> 시스템 감사 로그 조회 및 전량 엑셀 내보내기</strong>: <code>/audit</code>(<code>SCR-16</code>)에서 기간·화면·동작·사용자(타 사용자 선택은 <code>screen.audit.viewer.other_user</code> 권한)·자료명/파일명으로 월 파티션 <code>audit_log</code>를 조회(<code>GET /audit-log</code>, <code>/meta</code>)하고 비동기 엑셀로 내보낸다.</li><li><strong><code>FR-073</code> 사용자 계정·신원·조직 관리 (고도화)</strong>: <code>/users</code>(<code>SCR-17</code>)에서 사용자 목록(재직/퇴직/삭제 3단계 필터, 부서 필터, 통합 검색), 계정 추가·수정(사번·부서·직위·소속구분·협력사·연락처·그룹·역할·활성여부, 마지막 관리자 보호 <code>LAST_ADMIN</code>), 비밀번호 초기화(12자 난수), TOTP OTP 초기화(<code>reset-totp</code>), 로그인 잠금 해제(<code>unlock</code>)를 수행한다.</li><li><strong><code>FR-074</code> 사용자 소속 협력업체 관리 (신규)</strong>: <code>/users</code> 화면 내 소속 협력업체(<code>partner_companies</code>, 도면 제작업체 <code>vendors</code>와 분리)의 목록 조회(소속 인원수 집계)·추가·수정·삭제를 관리한다.</li><li><strong><code>FR-075</code> 권한 그룹 관리 및 36리프 권한 트리 설정</strong>: <code>/users</code>·<code>/permissions</code>(<code>SCR-18</code>)에서 권한 그룹 CRUD·구성원 조회·36개 고정 리프 권한 트리(<code>PermissionTree</code>, 상위→하위 cascade, 미저장 변경 경고)를 저장한다(<code>/groups*</code>). 변경 시 <code>LISTEN cache_perm</code>으로 즉시 반영된다.</li><li><strong><code>FR-076</code> 개인 추가 권한 관리 (신규)</strong>: <code>/permissions</code>(<code>SCR-18</code>)에서 특정 사용자에게 그룹 권한 외 추가 리프 권한을 합집합으로 부여·해제한다(<code>GET/PUT /users/:id/permissions</code>, 그룹 보유 키 중복 등록 차단 <code>ALREADY_FROM_GROUP</code>).</li><li><strong><code>FR-077</code> 그룹별 메뉴 C/R/U/D 버튼 권한 매트릭스 관리 (신규)</strong>: <code>/group-permissions</code>(<code>SCR-19</code>)에서 사용자 그룹별로 17개 메뉴의 열람(V)·생성(C)·조회(R)·수정(U)·삭제(D) 권한을 일괄 설정(<code>GET/PUT /groups/:id/menu-permissions</code>)하여 전 화면 버튼 활성·비활성과 연동한다.</li><li><strong><code>FR-078</code> DB 기반 동적 메뉴 관리 (신규)</strong>: <code>/menus</code>(<code>SCR-20</code>)에서 17개 메뉴의 표시명·카테고리·정렬순서·경로·활성여부를 편집·저장(<code>GET/PUT /menus</code>)하며, <code>menus</code> 관리 화면 자체 비활성화(<code>MENU_LOCKED</code>) 및 경로 중복(<code>DUPLICATE_PATH</code>)을 차단한다.</li><li><strong><code>FR-079</code> 공사·업체 통합 카탈로그 관리 (신규)</strong>: <code>/projects</code>, <code>/vendors</code>(<code>SCR-22</code>)에서 도면 반출·반입용 공사 및 제작업체 마스터를 조회·추가·이름변경·숨김·숨김해제(물리 삭제 금지)하며, 반출 팝업 내장 위젯(<code>ProjectManager</code>)과 동기화한다.</li><li><strong><code>FR-080</code> 시스템 백업 상태 조회 및 전체/증분 백업 생성</strong>: <code>/backup</code>(<code>SCR-21</code>)에서 대상 파일 수·최근 백업 현황(<code>GET /backup/status</code>)을 확인하고, <code>screen.backup.run</code> 권한으로 전체(<code>FULL</code>)/증분(<code>INCREMENTAL</code>)·범위(DB/FILES)·압축 여부·저장 위치를 지정해 비동기 백업(<code>POST /backup/run</code>)을 실행한다.</li><li><strong><code>FR-081</code> 백업 이력 관리·다운로드·파일 삭제</strong>: 백업 회차 이력(<code>GET /backup/runs</code>), 다운로드 횟수/시각 추적 및 다운로드(<code>GET /backup/runs/:id/download</code>), 비고 작성, <code>screen.backup.delete_file</code> 권한 전용 물리 파일 삭제(이력 행 <code>FILE_DELETED</code> 영구 유지) 및 이력 엑셀 내보내기를 제공한다.</li><li><strong><code>FR-082</code> 비동기 작업 큐 실행·진행률 스트리밍·취소</strong>: <code>jobs</code> 테이블과 Python 워커 4종 핸들러(<code>excel_export</code>, <code>zip_build</code>, <code>convert_preview</code>, <code>backup</code>) 및 API 내 백그라운드 반입 작업을 통합 관리하고, SSE 진행률(<code>GET /jobs/:id/stream</code>)·상태 조회·취소·결과 다운로드를 제공한다.</li><li><strong><code>FR-083</code> 시스템 헬스체크 및 운영 상태 감시</strong>: <code>GET /health</code>에서 DB 연결(<code>SELECT 1</code>)을 검증하여 Docker Healthcheck 및 호스트 Nginx 장애 감지(503 점검 화면 전환)에 연동한다.</li><li><strong><code>FR-084</code> 인프로세스 4채널 캐시 및 LISTEN/NOTIFY 즉시 무효화</strong>: 권한(<code>cache_perm</code>), 폴더 트리(<code>cache_tree</code>), 기준목록(<code>cache_types</code>), 메뉴(<code>cache_menu</code>)를 LRU 캐싱하고, 변경 트랜잭션 커밋 시 PostgreSQL <code>NOTIFY</code>로 전 API 인스턴스 캐시를 즉시 무효화한다.</li><li><strong><code>FR-085</code> 라우트 선언 기동 검증 및 계약 기반 입력·출력 검증</strong>: 서버 기동 시 <code>assertRouteDeclarations</code>가 211개 전체 API의 권한·감사·응답 스키마 선언을 전수 검증하고, <code>@tdms/contracts</code> Zod 스키마로 요청 검증 및 <code>fast-json-stringify</code> 응답 직렬화를 수행한다.</li></ul>
+    <div class="footer-note">
+      <span>SK가스 G.Hub TDMS 재구축 프로젝트 · RQ-03-01 (v1.0)</span>
+      <span>작성 기준일: 2026-12-01 · 소스 및 현업 요건 통합 도출</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RQ-05-01 To-Be 업무 프로세스 정의서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 16mm 14mm 16mm 14mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.8pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1080px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id { font-family: "Noto Sans Mono CJK KR", monospace; font-size: 11pt; font-weight: 700; background: rgba(255,255,255,0.16); padding: 3px 10px; border-radius: 4px; }
+h1 { font-size: 18pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 13pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 22px 0 10px 0; }
+h3 { font-size: 10.5pt; color: #2c4a75; margin: 15px 0 6px 0; }
+h4 { font-size: 9.8pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 6px 0 9px 0; }
+ul, ol { margin: 5px 0 10px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 16px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.4pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 9px 14px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 8px 0 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 8px;
+  border: 1px solid #1B365D;
+  white-space: nowrap;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.5pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 4px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 180px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 10px 0 14px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 8pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.8pt;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 24px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 8pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">02. 요구사항정의 표준 산출물</div>
+      </div>
+      <div class="doc-id">RQ-05-01 · v1.0</div>
+    </div>
+    <h1>To-Be 업무 프로세스 정의서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>RQ-05-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전</strong></td><td style="text-align:left"><code>v1.0</code></td></tr><tr><td style="text-align:left"><strong>작성 기준일</strong></td><td style="text-align:left">2026-12-01</td></tr><tr><td style="text-align:left"><strong>기준 소스</strong></td><td style="text-align:left"><code>packages/contracts/src/revision.ts</code>, <code>packages/api/src/modules/*</code>, <code>packages/worker/tdms_worker/*</code>, <code>packages/web/src/pages/*</code></td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>02. 요구사항정의 &gt; 05. 업무프로세스</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 목적 및 프로세스 체계 개요</h2>
+<p>본 문서는 GHub TDMS 재구축 시스템에서 현업 사용자(CM·설비기술팀·일반 조회자)와 시스템(Fastify API·PostgreSQL·Python 워커·Nginx)이 협업하여 수행하는 <strong>10대 핵심 To-Be 업무 프로세스(<code>BP-01</code>~<code>BP-10</code>)</strong>의 단계별 절차, 권한, 예외 처리 및 감사 기록 기준을 정의한다.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">프로세스 ID</th><th style="text-align:left">프로세스명</th><th style="text-align:left">주 수행자</th><th style="text-align:left">핵심 개선점 (As-Is 대비 To-Be)</th></tr></thead><tbody><tr><td style="text-align:left"><code>BP-01</code></td><td style="text-align:left">로그인·비밀번호 변경·TOTP 2차 인증</td><td style="text-align:left">전체 사용자</td><td style="text-align:left">서명 쿠키 → DB 서버 세션 + TOTP MFA + 계정/IP 이중 잠금 + 인라인 재인증</td></tr><tr><td style="text-align:left"><code>BP-02</code></td><td style="text-align:left">TDB 도면 탐색·반출대기함·비동기 Zip 반출 및 다운로드</td><td style="text-align:left">조회자 / CM</td><td style="text-align:left">사용자별 개인 계층 폴더 반출대기함 + 5,000건 제한 해제 + 비동기 Zip + 전용 다운로드 화면</td></tr><tr><td style="text-align:left"><code>BP-03</code></td><td style="text-align:left">TDB 협력사 반입·11종 자동 진단·확인 필요 조치</td><td style="text-align:left">CM (반입권한)</td><td style="text-align:left">11종 진단(표기불일치·오배정 방지 포함) + 재첨부 자동 도면 해결 + 비교 보기</td></tr><tr><td style="text-align:left"><code>BP-04</code></td><td style="text-align:left">검수 승인·반려 및 중복반출 분기 수동 CAD 통합</td><td style="text-align:left">CM (승인권한)</td><td style="text-align:left">순수 상태 머신(<code>revision.ts</code>), 불변 Blob 즉시 승격(디스크 rename 제거), 전량 회수 통제</td></tr><tr><td style="text-align:left"><code>BP-05</code></td><td style="text-align:left">TDB/MDB 직접 편집·Zip 폴더 업로드·짝 폴더 병합</td><td style="text-align:left">CM (편집권한)</td><td style="text-align:left"><code>ltree</code> 폴더 1ms 변경, 2단계 확인 티켓, DWG·PDF 짝 폴더 자동/사후 병합 및 경고 해제</td></tr><tr><td style="text-align:left"><code>BP-06</code></td><td style="text-align:left">삭제·폐기 보관함 복구 및 ADMIN 완전 삭제</td><td style="text-align:left">CM / ADMIN</td><td style="text-align:left">묶음 단위 복구·Zip 다운로드, 폐기 완전삭제 차단, <code>refcount</code> 참조 보호 기반 2단계 완전삭제</td></tr><tr><td style="text-align:left"><code>BP-07</code></td><td style="text-align:left">MDB 설비 Tag No 일괄 변경 이력 관리</td><td style="text-align:left">CM (MDB Tag권한)</td><td style="text-align:left"><code>DRAFT</code>→대상 미리보기→<code>APPLIED</code>→<code>REVERTED</code> 무손실 일괄 적용·원복</td></tr><tr><td style="text-align:left"><code>BP-08</code></td><td style="text-align:left">PDF 도면 마크업·스탬프·보관 및 DWG 원본 변환</td><td style="text-align:left">전체 사용자 / 관리자</td><td style="text-align:left"><code>dms-*.js</code> 17종 마크업 + 스탬프 관리 연동 + LibreDWG/PyMuPDF 비동기 PDF 변환 캐싱</td></tr><tr><td style="text-align:left"><code>BP-09</code></td><td style="text-align:left">사용자·권한(그룹/개인/메뉴 CRUD)·동적 메뉴 관리</td><td style="text-align:left">시스템 관리자</td><td style="text-align:left">신원·조직·협력사 통합 + 그룹∪개인 36리프 + 메뉴 C/R/U/D 매트릭스 + DB 동적 메뉴 즉시 반영</td></tr><tr><td style="text-align:left"><code>BP-10</code></td><td style="text-align:left">시스템 전체/증분 백업 생성·다운로드·파일 삭제</td><td style="text-align:left">백업 권한자</td><td style="text-align:left">비동기 워커 <code>pg_dump</code>(해시 치환)+Blob 백업, 다운로드 추적, 파일 삭제 후 이력 영구 보존</td></tr></tbody></table></div>
+<hr />
+<h2>2. 핵심 To-Be 업무 프로세스 상세</h2>
+<h3>2.1 [BP-01] 사내 인증·비밀번호 변경·TOTP 2차 인증</h3>
+<ol><li><strong>선행 조건</strong>: 사내 허용 네트워크 경유 HTTPS 접속, 활성 계정(<code>is_active = true</code>).</li><li><strong>정상 절차</strong>:<ul><li>사용자가 <code>/login</code>에서 아이디·비밀번호 제출 (<code>POST /auth/login</code>).</li><li>API가 IP 실패 횟수(20회/15분) 및 계정 잠금(<code>login_attempts</code> 5회/15분)을 확인한 뒤 PBKDF2-SHA256(60만회) 검증(미존재 계정도 동일 시간 연산).</li><li><code>AUTH_TOTP</code> 활성 시 <code>login_challenges</code> 발급 → 미등록자는 QR 스캔으로 등록(<code>enroll</code>, 15분 TTL), 등록자는 6자리 OTP 입력(<code>verify</code>, 5분 TTL, <code>POST /auth/mfa</code>).</li><li>인증 완료 시 PostgreSQL <code>sessions</code> 행 생성 + <code>tdms_sid</code> 보안 쿠키 설정 + <code>audit_log</code> 로그인 기록.</li><li><code>GET /auth/me</code>로 동적 메뉴·36리프 권한·메뉴 C/R/U/D·레이아웃 설정을 로드하고 접근 가능한 첫 화면으로 자동 진입.</li></ul></li><li><strong>예외 처리</strong>:<ul><li>구 초기 비밀번호 또는 임시 비밀번호 감지 시 <code>/password-change</code> 강제 유도(<code>PASSWORD_CHANGE_REQUIRED</code>); 변경 성공 시 기존 전 세션 즉시 폐기(<code>destroyAllSessions</code>).</li><li>작업 중 세션 만료(<code>401</code>) 시 화면 이탈 없이 <code>ReauthenticationModal</code>에서 재인증 후 중단 API 1회 자동 재시도.</li><li>접근 가능 메뉴 0건 시 <code>/no-access</code> 안내.</li></ul></li></ol>
+<h3>2.2 [BP-02] TDB 도면 탐색·반출대기함·비동기 Zip 반출 및 다운로드</h3>
+<ol><li><strong>선행 조건</strong>: <code>screen.tdb_list.access</code> 권한 (수정용 반출은 <code>screen.tdb_list.distribute.modify</code> 추가 필요).</li><li><strong>정상 절차</strong>:<ul><li><code>TDB 조회</code>(<code>/</code>)에서 지연 로딩 폴더 트리(<code>ltree</code>)와 다조건 검색(Isometric 기본 숨김 토글, 보유형식, 상태, 수정일 구간, 3단계 정렬)으로 대상 도면 탐색.</li><li>체크박스 선택 도면 또는 폴더 전체를 본인 전용 <code>반출대기함</code>(<code>user_cart_items</code>)에 담기.</li><li><code>CartModal</code>에서 사용자별 계층 폴더(<code>user_cart_folders</code>)를 생성·이름변경·드래그앤드롭하여 반출 패키지를 구성.</li><li>반출 실행 모달에서 목적(<code>MODIFY</code>/<code>REFERENCE</code>/<code>ETC</code>), 업체(<code>vendors</code>), 공사(<code>projects</code>), 폴더 경로 유지, 비고를 지정하고 제출(<code>POST /distributions</code> 또는 대기함 직접 <code>POST /cart/export-zip</code>).</li><li>타 업체 미반납 수정용 반출이 존재하면 <strong>중복 반출 경고 팝업</strong>을 표시(확인 시 진행 허용).</li><li>시스템은 <code>distributions</code> 이력(자료명/경로 스냅샷 포함)을 기록하고 <code>jobs</code> 테이블에 <code>zip_build</code> 작업을 등록(<code>202 {jobId}</code> 즉시 반환).</li><li>Python 워커(<code>zipbuild.py</code>)가 <code>pairing_folder</code> 구조 복원 및 수식 무력화 <code>반출목록.xlsx</code>를 포함한 Zip을 빌드하고 SSE로 진행률 송출.</li><li>사용자는 <code>반출자료 다운로드</code>(<code>/export-downloads</code>)에서 완료 상태를 확인하고 Nginx <code>X-Accel-Redirect</code> 직송으로 Zip을 내려받아 협력사에 전달.</li></ul></li><li><strong>예외 처리</strong>:<ul><li>조회전용 사용자가 수정용(<code>MODIFY</code>) 선택 시도 시 UI 비활성화 및 API <code>403 FORBIDDEN</code> 차단.</li><li>작업 중 취소 요청(<code>POST /jobs/:id/cancel</code>) 시 <code>canceled</code> 전환 및 임시 파일 정리.</li><li>수정용 반출 후 실제 수정 없이 종결할 경우 <code>TDB 반출이력</code>에서 <code>manual_return</code> 권한자가 개별/Zip 단위 [수정없이 반납처리] 수행.</li></ul></li></ol>
+<h3>2.3 [BP-03] TDB 협력사 반입·11종 자동 진단·확인 필요 조치</h3>
+<ol><li><strong>선행 조건</strong>: <code>screen.tdb_import.access</code> + <code>screen.tdb_import.register</code> 권한, 수정용 미반납 반출 건 존재.</li><li><strong>정상 절차</strong>:<ul><li>협력사 회수 파일을 <code>TDB 반입·검수</code>(<code>/import</code>)에서 <strong>Zip 일괄 반입</strong>(<code>POST /imports/zip</code>), <strong>반입 자료 선택 업로드</strong>(<code>POST /imports/by-selection</code>), 또는 <strong>개별 반입</strong>(<code>POST /documents/:id/revisions</code>)으로 등록.</li><li>Zip 업로드 시 경로 탈출(<code>..</code>)·암호화·항목 2만 건·압축률 200배·실제 해제 크기·CRC32 검증 후 백그라운드 반입 엔진 실행.</li><li>반입 엔진(<code>imports/service.ts</code>)이 폴더·도면번호·DWG/PDF 짝 폴더·<code>_RevNN</code> 표기·파일 세트(PDF 필수 <code>D-19</code>)·중복 파일·기 반입 여부를 대조하여 <strong>11종 진단</strong> 수행.</li><li>진단 통과 건 → <code>files</code> 테이블에 <code>review_status=&#x27;PENDING&#x27;</code> 등록 (<code>검수 대기</code> 탭 이동).</li><li>진단 실패 건 → <code>import_issues</code> 테이블에 <code>state=&#x27;OPEN&#x27;</code> 및 사유 코드 등록 (<code>확인 필요</code> 탭 이동).</li></ul></li><li><strong>확인 필요 4대 조치 및 예외 처리</strong>:<ul><li><strong>자료 재첨부</strong>(<code>reattach</code>): 누락/중복/오타 파일 재업로드. 대상 도면이 비어 있어도 재검수 시 같은 업체·공사의 미반납 도면과 이름이 정확히 일치하면 자동 매칭(<code>D-44</code>).</li><li><strong>경로 재선택</strong>(<code>resolve</code>): 다건 반출 폴더 오배정 방지(<code>D-43</code>) 등으로 <code>NOT_DISTRIBUTED</code>/<code>PATH_MISMATCH</code> 판정된 건의 실제 대상 도면을 CM이 수동 지정.</li><li><strong>재검수</strong>(<code>recheck</code>): 재진단 수행. <code>REV_MISMATCH</code>(표기 불일치 <code>D-42</code>)는 CM이 [비교]로 확인 후 [재검수]를 누르면 즉시 검수 대기로 통과.</li><li><strong>반려</strong>(<code>discard</code>): 사유 입력 후 <code>DISCARDED</code> 종결 (이력 보존).</li></ul></li></ol>
+<h3>2.4 [BP-04] 검수 승인·반려 및 중복반출 분기 수동 CAD 통합</h3>
+<ol><li><strong>선행 조건</strong>: <code>screen.tdb_import.review.approve</code> / <code>reject</code> 권한, <code>files.review_status = &#x27;PENDING&#x27;</code>.</li><li><strong>정상 절차 (단독 반입)</strong>:<ul><li>CM이 <code>검수 대기</code>에서 기존 승인본 PDF와 반입본 PDF를 [비교] 열람.</li><li><strong>[승인]</strong> 시: <code>approveOutcome()</code> 판정에 따라 <code>documents.current_rev = rev</code>, 기존 현재본 <code>is_current = false</code>(구본 보존), 신규 세트 <code>is_current = true</code>·<code>APPROVED</code>, 해당 반출 건 <code>returned_at = now()</code>, <code>documents.status = &#x27;ACTIVE&#x27;</code>로 원자적 갱신(디스크 rename 0건).</li><li><strong>[반려]</strong> 시: 반려 사유 기록, Rev 정수를 올리지 않고 <code>rejectLetter()</code>로 <code>a, b, c...</code> 분기 문자 부여 + <code>review_status = &#x27;REJECTED&#x27;</code> 보존.</li></ul></li><li><strong>예외 처리 (중복반출 동시 수정 → 수동 CAD 통합)</strong>:<ul><li>서로 다른 2개 이상 업체로 미반납 수정용 반출이 존재하거나 대기 중 시도가 겹치면 <code>determineRevBranch()</code>가 <code>RevN-a</code>, <code>RevN-b</code> 분기를 부여(선행 무분기 대기 건은 <code>&#x27;a&#x27;</code>로 소급).</li><li>모든 반출 건이 회수되지 않은 상태에서는 <code>branchApprovalBlocked()</code>가 분기 승인을 차단.</li><li>분기본 승인 시 <code>is_current</code>로 승격하지 않고 <code>documents.status = &#x27;MERGE_REQUIRED&#x27;</code>로 전환.</li><li>CM이 두 분기본을 다운로드하여 <strong>CAD(캐디안)로 수기 통합</strong>한 뒤 <a href="<code>POST /documents/:id/branch-merge</code>, 업체명=<code>사내</code>">병합본 첨부 후 승인</a>을 실행하면, 정식 <code>RevN</code>(branch=null)이 <code>is_current = true</code>·<code>ACTIVE</code>로 승격되고 기존 분기본들은 일괄 <code>MERGED</code>로 종결.</li></ul></li></ol>
+<h3>2.5 [BP-05] TDB/MDB 직접 편집·Zip 폴더 업로드·짝 폴더 병합</h3>
+<ol><li><strong>선행 조건</strong>: <code>screen.tdb_editor.*</code> 또는 <code>screen.mdb_editor.*</code> 권한.</li><li><strong>정상 절차</strong>:<ul><li><strong>폴더 편집</strong>: 생성·이름변경·이동 시 <code>folders</code> <code>ltree</code> 경로와 집계 건수를 단일 트랜잭션으로 갱신(순환 이동·TDB↔MDB 교차 이동 차단).</li><li><strong>자료 등록/교체</strong>: 신규 등록 시 <code>existing-rev</code> 조회로 기존 동명 자료 존재 시 Rev 자동 고정(<code>D-45</code>), 단건/일괄 교체는 검수 없이 즉시 현재본 갱신.</li><li><strong>Zip 폴더 업로드</strong>: 1차 분석 시 <code>..</code> 경로·반쪽 세트·중복 파일이 발견되면 30분 TTL 2단계 확인 티켓 반환 → CM 승인 후 2차 확정 실행.</li><li><strong>DWG·PDF 짝 폴더 관리</strong>: 동일 상위 폴더 직하위에 <code>DWG</code>·<code>PDF</code>가 모두 존재하고 파일명 대소문자 일치 시 자동 병합(<code>pairing_folder</code> 저장, 트리 숨김). 기 분리 폴더는 [DWG·PDF 폴더 병합]으로 사후 병합하며, <code>숨김 폴더 보기</code>에서 짝 폴더 편집 시 경고 팝업(<code>split_count</code> 안내) 후 병합을 해제하고 원 자료에 이력을 보존(<code>D-41</code>).</li></ul></li></ol>
+<h3>2.6 [BP-06] 삭제·폐기 보관함 복구 및 ADMIN 완전 삭제</h3>
+<ol><li><strong>삭제/폐기 이동</strong>: 폴더·자료 선택 후 <code>삭제 보관함</code>(<code>TRASH</code>) 또는 <code>폐기 보관함</code>(<code>RETIRE</code>)으로 묶음 이동(<code>archive_batches</code> 생성, <code>is_archived=true</code> 또는 <code>status=&#x27;RETIRED&#x27;</code>).</li><li><strong>복구 및 조회</strong>: 보관함 팝업에서 비고 작성, 삭제 보관함 묶음 Zip 다운로드, [복구] 실행 시 <code>original_path</code>로 원상 복구.</li><li><strong>ADMIN 완전 삭제 (삭제 보관함 한정)</strong>: <code>role=ADMIN</code>이 2단계 확인(&quot;완전삭제&quot; 입력)을 거쳐 실행(<code>POST /editor/trash/purge</code>, <code>/mdb-editor/trash/purge</code>). 타 활성 자료가 참조하는 Blob(<code>refcount &gt; 0</code>)은 보존하고 고아 파일만 정리하며 감사 로그에 기록. <strong>폐기 보관함은 완전 삭제 요청 시 <code>422 PURGE_NOT_ALLOWED</code>로 원천 차단</strong>.</li></ol>
+<h3>2.7 [BP-07] MDB 설비 Tag No 일괄 변경 이력</h3>
+<ol><li>CM이 <code>MDB 관리</code> &gt; <code>Tag 이력</code> 모달에서 공사 폴더·기존 Tag·신규 Tag·변경 사유를 입력해 초안(<code>DRAFT</code>) 등록 (<code>POST /mdb-tag-history</code>).</li><li>대상 자료 미리보기(<code>GET /mdb-tag-history/:id/targets</code>)로 영향 받는 MDB 파일 전수 확인.</li><li><a href="<code>POST /mdb-tag-history/:id/apply</code>">적용</a> 실행 시 <code>mdb_file_tags</code> 일괄 갱신 + <code>mdb_tag_history_items</code> 변경 전/후 기록 + 상태 <code>APPLIED</code> 전환.</li><li>오류 발견 시 <a href="<code>POST /mdb-tag-history/:id/revert</code>">되돌리기</a>로 <code>mdb_tag_history_items</code> 기준 원복 + 상태 <code>REVERTED</code> 전환.</li></ol>
+<h3>2.8 [BP-08] PDF 도면 마크업·스탬프·보관 및 DWG 원본 변환</h3>
+<ol><li>도면 상세(<code>TdbDetailPage</code>/<code>MdbDetailPage</code>) 진입 시 PDF 보유 건은 <code>PdfViewer.vue</code> iframe이 <code>/files/:id/view</code>를 로드(권한+감사 기록+Nginx 직송)하고 <code>dms-*.js</code> 17종 마크업 도구 및 DB 스탬프(<code>GET /stamps</code>)를 초기화.</li><li>사용자가 도형·텍스트·스탬프를 배치 후 [보관하기] 클릭 시 <code>FavoritesHost</code> 브리지를 거쳐 <code>user_favorites</code>에 마크업 JSON 저장(건수·용량 상한 검증).</li><li>PDF가 없거나 원본 DWG/DXF 미리보기 선택 시 <code>/files/:id/rendition</code>이 <code>preview_renditions</code> 캐시를 확인하고, 미존재 시 <code>convert_preview</code> 작업 등록 → 워커가 LibreDWG(<code>dwg2dxf</code>/<code>dwglayers</code>) → <code>ezdxf</code>(한글 폰트 <code>NanumGothic</code> 치환) → <code>PyMuPDF</code>로 PDF 생성·캐싱 후 즉시 표시(실패 건은 24시간 재시도 억제).</li></ol>
+<h3>2.9 [BP-09] 사용자·권한(그룹/개인/메뉴 CRUD)·동적 메뉴 관리</h3>
+<ol><li>관리자가 <code>사용자 관리</code>에서 소속 협력사(<code>partner_companies</code>)·신원·조직·재직상태 3단계(<code>ACTIVE</code>/<code>RETIRED</code>/<code>DELETED</code>)를 관리하고, 퇴직/중지 시 <code>is_active=false</code>로 로그인 즉시 차단(마지막 ADMIN 보호 <code>LAST_ADMIN</code>).</li><li><code>접속권한 관리</code>에서 그룹별 36리프 권한 트리 + 사용자별 개인 추가 권한(합집합, 그룹 중복 키 차단 <code>ALREADY_FROM_GROUP</code>) 저장.</li><li><code>그룹 메뉴권한 관리</code>에서 그룹별 17개 메뉴 V/C/R/U/D 버튼 권한 매트릭스 저장.</li><li><code>메뉴 관리</code>에서 17개 메뉴 표시명·카테고리·순서·경로·활성여부 저장(<code>menus</code> 자체 비활성화 <code>MENU_LOCKED</code> 차단).</li><li>모든 권한·메뉴 저장 커밋 시 <code>NOTIFY cache_perm</code> / <code>cache_menu</code>가 발생하여 재로그인 없이 전 API 인스턴스 캐시가 즉시 갱신.</li></ol>
+<h3>2.10 [BP-10] 시스템 전체/증분 백업 생성·다운로드·파일 삭제</h3>
+<ol><li><code>백업 관리</code>(<code>/backup</code>)에서 <code>GET /backup/status</code>로 현재 Blob 파일 수·최근 백업 확인.</li><li><code>screen.backup.run</code> 권한자가 유형(<code>FULL</code>/<code>INCREMENTAL</code>)·범위(<code>DB</code>/<code>FILES</code>)·압축 여부를 선택해 실행(<code>POST /backup/run</code>) → <code>backup_runs(PREPARING)</code> 생성 및 워커 <code>backup</code> 작업 등록.</li><li>워커(<code>handlers/backup.py</code>)가 <code>pg_dump</code>(비밀번호 해시 초기값 치환) + 대상 Blob(증분 시 직전 백업 이후 신규 Blob)을 패키징하여 <code>BACKUP_ROOT</code>에 저장하고 <code>READY</code> 전환.</li><li><code>screen.backup.run</code> 권한자가 다운로드 시 <code>download_count</code>·<code>last_download_at</code> 및 감사 로그 기록.</li><li>용량 확보 시 <code>screen.backup.delete_file</code> 권한자가 물리 파일 삭제 실행 → 파일만 삭제하고 <code>backup_runs</code> 이력 행은 <code>FILE_DELETED</code> 상태로 영구 보존.</li></ol>
+    <div class="footer-note">
+      <span>SK가스 G.Hub TDMS 재구축 프로젝트 · RQ-05-01 (v1.0)</span>
+      <span>작성 기준일: 2026-12-01 · 소스 및 현업 요건 통합 도출</span>
+    </div>
+  </div>
+</body>
+</html>

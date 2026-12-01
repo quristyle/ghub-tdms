@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RQ-04-01 비기능 요구사항 정의서 (NFR: Non-Functional Requirements) — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 16mm 14mm 16mm 14mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.8pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1080px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id { font-family: "Noto Sans Mono CJK KR", monospace; font-size: 11pt; font-weight: 700; background: rgba(255,255,255,0.16); padding: 3px 10px; border-radius: 4px; }
+h1 { font-size: 18pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 13pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 22px 0 10px 0; }
+h3 { font-size: 10.5pt; color: #2c4a75; margin: 15px 0 6px 0; }
+h4 { font-size: 9.8pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 6px 0 9px 0; }
+ul, ol { margin: 5px 0 10px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 16px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.4pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 9px 14px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 8px 0 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 8px;
+  border: 1px solid #1B365D;
+  white-space: nowrap;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.5pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 4px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 180px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 10px 0 14px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 8pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.8pt;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 24px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 8pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">02. 요구사항정의 표준 산출물</div>
+      </div>
+      <div class="doc-id">RQ-04-01 · v1.0</div>
+    </div>
+    <h1>비기능 요구사항 정의서 (NFR: Non-Functional Requirements)</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>RQ-04-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전</strong></td><td style="text-align:left"><code>v1.0</code></td></tr><tr><td style="text-align:left"><strong>작성 기준일</strong></td><td style="text-align:left">2026-12-01</td></tr><tr><td style="text-align:left"><strong>도출 기준</strong></td><td style="text-align:left"><code>docs/06-성능기준.md</code>, <code>TDMS_시스템분석_보안_AWS이관_요건서_20261012.xlsx</code>(보안 25건·양호 20건·유출방지 22건), <code>SD-01</code>~<code>SD-06</code> 설계 기준 및 52,000건 DB 실측 결과</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>02. 요구사항정의 &gt; 04. 비기능요구사항</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 개요 및 비기능 품질 목표 체계</h2>
+<p>본 문서는 GHub TDMS 재구축 시스템이 충족해야 하는 <strong>성능·확장성, 보안·감사, 데이터 무결성·신뢰성, 가용성·백업·운영성, 사용성·호환성, 유지보수성·테스트</strong> 6개 품질 영역의 <strong>36개 비기능 요구사항(<code>NFR-001</code>~<code>NFR-036</code>)</strong>을 정의한다.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">영역</th><th style="text-align:left">ID 범위</th><th style="text-align:right">건수</th><th style="text-align:left">핵심 품질 목표</th></tr></thead><tbody><tr><td style="text-align:left"><strong>1. 성능 및 확장성</strong></td><td style="text-align:left"><code>NFR-001</code> ~ <code>NFR-008</code></td><td style="text-align:right">8</td><td style="text-align:left">TDB 목록 p95 &lt; 150ms, 트리 &lt; 30ms, 폴더 변경 &lt; 50ms, 대용량 비동기 무블로킹</td></tr><tr><td style="text-align:left"><strong>2. 보안·인증·감사</strong></td><td style="text-align:left"><code>NFR-009</code> ~ <code>NFR-019</code></td><td style="text-align:right">11</td><td style="text-align:left">고객 보안점검 25건 해소 + 양호 20건 승계, TOTP MFA, 서버 세션, 선언형 RBAC/감사, 불변 로그</td></tr><tr><td style="text-align:left"><strong>3. 데이터 무결성·신뢰성</strong></td><td style="text-align:left"><code>NFR-020</code> ~ <code>NFR-024</code></td><td style="text-align:right">5</td><td style="text-align:left">SHA-256 Blob 불변·<code>refcount</code> 보호, 무삭제 원칙, 좀비 작업 자동 회수, SQL 체크섬 검증</td></tr><tr><td style="text-align:left"><strong>4. 가용성·백업·운영성</strong></td><td style="text-align:left"><code>NFR-025</code> ~ <code>NFR-028</code></td><td style="text-align:right">4</td><td style="text-align:left">Docker 3-컨테이너 격리, 503 점검화면, Git SHA 무중단 롤백, 전체/증분 백업·관측성</td></tr><tr><td style="text-align:left"><strong>5. 사용성·호환성</strong></td><td style="text-align:left"><code>NFR-029</code> ~ <code>NFR-032</code></td><td style="text-align:right">4</td><td style="text-align:left">Chrome/Edge 호환, 오프라인 한글 폰트, 다크/라이트 테마, 1만 행 가상 스크롤·청크 복구</td></tr><tr><td style="text-align:left"><strong>6. 유지보수성·품질</strong></td><td style="text-align:left"><code>NFR-033</code> ~ <code>NFR-036</code></td><td style="text-align:right">4</td><td style="text-align:left">Zod 단일 계약(SSOT), TypeScript strict, Vitest 29개 자동 테스트, CI 품질 게이트</td></tr><tr><td style="text-align:left"><strong>합계</strong></td><td style="text-align:left"><strong><code>NFR-001</code> ~ <code>NFR-036</code></strong></td><td style="text-align:right"><strong>36</strong></td><td style="text-align:left"><strong>설계(<code>SD-01</code>~<code>SD-06</code>)·실측 100% 연계</strong></td></tr></tbody></table></div>
+<hr />
+<h2>2. 영역별 비기능 요구사항 상세</h2>
+<h3>2.1 성능 및 확장성 (<code>NFR-001</code> ~ <code>NFR-008</code>)</h3>
+<ul><li><strong><code>NFR-001</code> 목록·검색 응답시간</strong>: 실제 규모(10,827건)의 5배인 52,000건 도면 기준, TDB 목록·검색 DB 쿼리 및 로컬 운영 API 응답시간 p95를 <strong>150ms 미만</strong>으로 유지한다. (52,000건 DB 실측: 목록 1페이지 0.07ms, 한글 <code>pg_trgm</code> 검색 1.57ms, 도면번호 검색 9.44ms).</li><li><strong><code>NFR-002</code> 깊은 페이지 일정 응답 (Keyset 페이징)</strong>: 모든 대용량 목록에 <code>OFFSET</code> 페이징을 금지하고 Keyset(cursor) 페이징을 적용하여 마지막 페이지(예: 37,000번째 행) 점프 시에도 응답 저하가 없어야 한다. (실측: 2.45ms).</li><li><strong><code>NFR-003</code> 폴더 트리 및 폴더 편집 즉시 응답</strong>: <code>folders</code> <code>ltree</code> GiST 인덱스와 자동 건수 집계로 트리 펼치기 <strong>30ms 미만</strong>(실측 0.35~0.64ms), 하위 수만 건 포함 폴더 이름 변경·이동을 <strong>50ms 미만</strong>(실측 이름 변경 0.89ms, 이동 8.16ms)으로 처리한다.</li><li><strong><code>NFR-004</code> 리비전 승인 및 상세 조회 응답</strong>: Blob 불변 구조로 리비전 승인 시 디스크 rename I/O를 제거하여 <strong>30ms 미만</strong>으로 처리하고, 상세 조회는 120ms hover prefetch 및 TanStack Query 캐시로 뒤로가기·재열람 체감 <strong>0ms</strong>를 달성한다.</li><li><strong><code>NFR-005</code> 대용량 파일 전송 제로-카피</strong>: 최대 2GB 업로드 스트리밍 및 수 GB 반출 Zip/도면 다운로드를 Nginx <code>X-Accel-Redirect: /_blob/</code> 커널 <code>sendfile</code> + <code>aio threads</code>로 직송하여 API 이벤트 루프 CPU/메모리 점유를 차단한다.</li><li><strong><code>NFR-006</code> 장시간 작업 비동기 분리 및 진행률</strong>: 엑셀 내보내기(1만 행+), 반출 Zip 빌드, DWG→PDF 변환, 백업, 대량 반입은 요청 즉시 HTTP <code>202 {jobId}</code>를 반환하고 워커 큐와 SSE(<code>/jobs/:id/stream</code>)로 진행률을 스트리밍한다.</li><li><strong><code>NFR-007</code> 프론트엔드 번들 및 API 자원 예산</strong>: 라우트별 코드 스플리팅과 무외부 UI 키트 전략으로 초기 번들 <strong>150KB gzip 미만</strong>, API 컨테이너 상주 메모리 <strong>250MB 미만</strong>, 커넥션 풀 <code>max=16</code>을 유지하며 PostgreSQL 전역 <code>jit=off</code>를 적용한다.</li><li><strong><code>NFR-008</code> 부하 확장 전제 및 워커 수평 확장</strong>: 동시 사용자 수십 명(피크 20 동시 요청), 도면 20,000건+/파일 20GB+, 감사로그 연 50만 건(10년 보존) 규모를 수용하며, <code>FOR UPDATE SKIP LOCKED</code> 큐로 <code>worker</code> 컨테이너 <code>replicas</code> 수평 확장이 중복 실행 없이 가능해야 한다.</li></ul>
+<h3>2.2 보안·인증·감사 (<code>NFR-009</code> ~ <code>NFR-019</code>)</h3>
+<ul><li><strong><code>NFR-009</code> 비밀번호 강도·암호화 및 초기 비밀번호 보호 (<code>S-01</code>, <code>S-02</code>, <code>G-02</code>, <code>G-03</code>)</strong>: PBKDF2-HMAC-SHA256 600,000회 + 계정별 솔트 + 상수시간 비교(<code>timingSafeEqual</code>)를 적용하고, 미존재 계정도 동일 시간 연산(<code>burnTime()</code>)으로 열거를 방지한다. 신규/초기화 시 12자 난수 임시 비밀번호를 발급하고, 영문+숫자 8자 이상·아이디 미포함·기존 비밀번호 불일치를 강제한다.</li><li><strong><code>NFR-010</code> 브루트포스 다중 차단 (<code>S-04</code>)</strong>: 계정 단위 5회 연속 실패 시 15분 잠금(<code>login_attempts</code>)과 출발지 IP 단위 20회/15분 실패 차단(<code>ipFailures</code>)을 동시 적용하며, 관리자의 명시적 잠금 해제(<code>POST /users/:id/unlock</code>)를 지원한다.</li><li><strong><code>NFR-011</code> 서버 측 세션 및 즉시 무효화 (<code>S-03</code>, <code>G-04</code>)</strong>: 256-bit 랜덤 ID 기반 PostgreSQL <code>sessions</code> 테이블로 세션을 관리하고 <code>HttpOnly</code>·<code>SameSite=Strict</code>·<code>Secure</code> 쿠키(12시간)를 부여한다. 비밀번호 변경·계정 비활성화 시 모든 활성 세션을 즉시 삭제한다.</li><li><strong><code>NFR-012</code> RFC 6238 TOTP 2차 인증 (<code>S-05</code>)</strong>: Authenticator 기반 6자리 TOTP MFA를 지원하며, 비밀키는 HKDF-SHA256 파생 키로 <strong>AES-256-GCM 암호화</strong> 저장하고 <code>totp_last_step</code>으로 동일 코드 재사용을 차단한다. 운영 전환 시 <code>AUTH_TOTP=required</code> 및 <code>TOTP_ENC_KEY</code> 분리를 강제한다.</li><li><strong><code>NFR-013</code> 선언형 인가 및 기동 시 전수 검증 (<code>S-06</code>, <code>G-17</code>, <code>G-18</code>)</strong>: 211개 모든 API를 <code>defineRoute()</code>로 선언하고, 서버 기동 시 <code>assertRouteDeclarations()</code>가 권한 키 존재·변경/파일 경로 감사 선언·응답 스키마를 검증하여 1건이라도 누락 시 기동을 중단한다. 권한 변경은 <code>LISTEN cache_perm</code>으로 즉시 반영한다.</li><li><strong><code>NFR-014</code> 네트워크 경계·TLS·CSRF·보안 헤더 (<code>S-08</code>, <code>S-09</code>, <code>S-10</code>, <code>G-05</code>, <code>G-06</code>)</strong>: 호스트 Nginx에서 HTTPS(TLS 1.2/1.3, HSTS 1년, 80→443 리다이렉트)와 <code>X-Forwarded-For $remote_addr</code> 덮어쓰기를 수행하고 Fastify <code>TRUST_PROXY=2</code>로 IP 스푸핑을 차단한다. CSRF는 <code>SameSite=Strict</code> + <code>Origin</code> 검증 2중 방어, Nginx 전 location에 <code>nosniff</code>/<code>X-Frame-Options</code>/<code>Referrer-Policy</code>/<code>CSP</code>를 개별 include한다.</li><li><strong><code>NFR-015</code> 업로드·Zip·변환기 입력 보안 (<code>S-11</code>, <code>S-12</code>, <code>S-13</code>, <code>G-09</code>, <code>G-12</code>)</strong>: 2GB 용량 상한, 파트/필드 수 상한, 0바이트 차단, 확장자 화이트리스트 및 매직바이트(<code>%PDF-</code>, <code>PK</code>, <code>AC</code>)를 검증한다. Zip은 경로 탈출(<code>..</code>)·암호화·항목 2만 건·압축률 200배·실제 해제 크기·CRC32를 전수 검사하고, 외부 변환기는 <code>subprocess.run(list, shell=False)</code> + 180초 타임아웃으로 격리 실행한다.</li><li><strong><code>NFR-016</code> SQL·XSS·엑셀 수식 인젝션 방어 (<code>G-08</code>, <code>G-10</code>, <code>G-11</code>)</strong>: 전 SQL 쿼리에 파라미터 바인딩(<code>$1..$N</code>)과 정렬 화이트리스트를 적용하고, Vue 3 자동 이스케이프 및 Python 워커 <code>neutralize()</code>로 엑셀 셀 선두 <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code> 수식을 무력화한다.</li><li><strong><code>NFR-017</code> 감사 로그 전수 기록 및 불변성 (<code>S-07</code>, <code>S-24</code>, <code>S-25</code>, <code>G-16</code>)</strong>: 파일 열람(<code>/view</code>, <code>/preview</code>, <code>/download</code>)과 모든 변경 행위를 월별 파티션 <code>audit_log</code>에 기록하며, <code>trg_audit_no_update</code> 트리거와 DB <code>UPDATE/DELETE</code> 권한 회수로 변조·삭제를 원천 차단한다(10년 보존 기준).</li><li><strong><code>NFR-018</code> 시크릿 격리·로그 마스킹·개발경로 차단 (<code>S-12</code>, <code>S-17</code>, <code>G-01</code>, <code>G-13</code>, <code>G-14</code>)</strong>: <code>SESSION_SECRET</code> 32자 미만 기동 거부, <code>.env</code> <code>chmod 600</code> 및 이미지 미포함, <code>pino</code> 로그 민감정보(<code>cookie</code>/<code>authorization</code>/<code>password</code>) redact, 백업 덤프 비밀번호 해시 치환을 적용하며, 운영 전환 시 개발용 <code>quick-login</code> 경로를 반드시 차단한다.</li><li><strong><code>NFR-019</code> 의존성 무결성 및 취약점 관리 (<code>S-20</code>, <code>S-21</code>, <code>G-19</code>)</strong>: <code>pnpm-lock.yaml</code> <code>--frozen-lockfile</code>과 LibreDWG 0.13.4 SHA-256 검증 빌드를 적용하고, 월 1회 <code>pnpm audit</code>/<code>pip-audit</code>/이미지 스캔 및 PDF.js 2줄 패치 추적 체계를 유지한다.</li></ul>
+<h3>2.3 데이터 무결성 및 신뢰성 (<code>NFR-020</code> ~ <code>NFR-024</code>)</h3>
+<ul><li><strong><code>NFR-020</code> Content-Addressed Blob 무결성 및 참조 카운트</strong>: 모든 물리 파일은 SHA-256 해시 주소 불변 파일로 저장하고 <code>blobs.refcount</code>로 참조를 추적하여 중복 저장을 제거하고, 완전 삭제 시에도 타 활성 자료가 참조하는 물리 파일 삭제를 차단한다(<code>D-47</code> ⑥).</li><li><strong><code>NFR-021</code> 무삭제 보존 및 트랜잭션 원자성</strong>: 삭제·폐기 보관함 이동 및 복구, 리비전 승격, 폴더 이동은 단일 PostgreSQL 트랜잭션으로 처리하여 DB와 스토리지 간 불일치를 원천 방지한다.</li><li><strong><code>NFR-022</code> 리비전 상태 머신 결정론적 정합성</strong>: <code>contracts/revision.ts</code> 순수 함수로 리비전·분기·반려·병합 규칙을 단일화하고 단위 테스트로 전수 검증한다.</li><li><strong><code>NFR-023</code> 비동기 작업 장애 복구 (좀비 회수 &amp; 재시도)</strong>: 워커 기동 및 실행 중 2분 이상 하트비트가 끊긴 <code>running</code> 작업을 <code>revive_zombies()</code>로 자동 회수하고 <code>max_attempts</code> 이내 재시도한다.</li><li><strong><code>NFR-024</code> DB 마이그레이션 무결성 검증</strong>: <code>db/migrate.mjs</code> 실행 시 <code>schema_migrations</code>의 기적용 SQL SHA-256 체크섬을 대조하여 수정·변조 감지 시 배포를 즉시 중단한다.</li></ul>
+<h3>2.4 가용성·백업·운영성 (<code>NFR-025</code> ~ <code>NFR-028</code>)</h3>
+<ul><li><strong><code>NFR-025</code> 컨테이너 격리 및 자동 복구 (<code>S-15</code>)</strong>: Docker Compose 3-컨테이너(<code>web</code>, <code>api</code>, <code>worker</code>, non-root UID 1000)에 <code>restart: unless-stopped</code>와 20초 주기 Healthcheck를 적용하여 프로세스 장애 시 자동 복구한다.</li><li><strong><code>NFR-026</code> 무중단 배포·자동 롤백 및 점검 화면 (<code>S-10</code>)</strong>: GitHub Actions + Self-Hosted Runner로 Git SHA 불변 태그 이미지를 배포하고, 헬스체크 실패 시 직전 태그로 자동 롤백하며, <code>web</code> 다운/전환 순간에는 호스트 Nginx가 <code>/var/www/tdms-down/</code> 503 점검 화면을 반환한다.</li><li><strong><code>NFR-027</code> 전체·증분 백업 및 복구 가능성 (<code>S-18</code>, <code>S-19</code>)</strong>: DB(<code>pg_dump</code>) + Blob 전체/증분 백업을 웹 UI에서 비동기 생성·다운로드하고 이력을 영구 보존한다. 운영 전환 시 일간 자동 스케줄 및 반기 1회 복구 리허설(목표 RPO 24시간, RTO 4시간 이내)을 정착한다.</li><li><strong><code>NFR-028</code> 상시 관측성 및 구조화 로깅 (<code>S-16</code>)</strong>: <code>X-Request-Id</code> 전 구간 상관 추적, <code>pino</code> 구조화 JSON stdout 로깅, PostgreSQL <code>log_min_duration_statement=200ms</code> 및 <code>pg_stat_statements</code>/<code>pg_stat_user_indexes</code> 정기 점검을 수행한다.</li></ul>
+<h3>2.5 사용성·호환성 (<code>NFR-029</code> ~ <code>NFR-032</code>)</h3>
+<ul><li><strong><code>NFR-029</code> 사내 표준 브라우저 호환성</strong>: Chrome 및 Microsoft Edge 최신 계열(및 모바일 외부 브라우저 기본 열람)에서 전 화면과 PDF.js 마크업 뷰어가 동일하게 동작한다.</li><li><strong><code>NFR-030</code> 사내 폐쇄망 오프라인 자산 자급</strong>: 외부 CDN 폰트·아이콘·스크립트 호출 없이 시스템 글꼴(<code>Malgun Gothic</code>, <code>D2Coding</code>), 인라인 SVG 아이콘 12종, 로컬 <code>/pdfjs/</code> 자산, 서버 내장 <code>NanumGothic.ttf</code>(CAD 변환용)만으로 완전히 동작한다.</li><li><strong><code>NFR-031</code> 시각 일관성·접근성 및 테마 지원</strong>: <code>tokens.css</code> 디자인 토큰 기반 라이트/다크/시스템 테마, 권한 없음 버튼 비활성화(<code>--cursor-forbidden</code>, 숨김 대신 흐리게 표시하는 현업 규칙), 포커스 트랩·ESC 닫기 모달, 이모티콘 남용 금지(<code>D-30</code>)를 준수한다.</li><li><strong><code>NFR-032</code> 배포 회복성 및 세션 유지 편의</strong>: 배포 후 구 청크 404 시 자동 새로고침(<code>chunkReload.ts</code>)과 세션 만료 시 작업 화면 유지 인라인 재인증(<code>ReauthenticationModal</code>)으로 사용자 작업 유실을 방지한다.</li></ul>
+<h3>2.6 유지보수성 및 품질 (<code>NFR-033</code> ~ <code>NFR-036</code>)</h3>
+<ul><li><strong><code>NFR-033</code> 단일 진실 원천(SSOT) 계약 공유</strong>: <code>@tdms/contracts</code>에 Zod v4 요청/응답 스키마, 권한 트리 36리프, 리비전 상태 머신, 반입 진단 규칙을 단일 정의하여 API·Web 간 타입 불일치를 컴파일 타임에 차단한다.</li><li><strong><code>NFR-034</code> 모듈 계층 규약 및 엄격한 정적 타입</strong>: TypeScript <code>strict</code> + <code>noUncheckedIndexedAccess</code>를 전 패키지에 적용하고, API 15개 모듈을 <code>routes.ts</code> → <code>service.ts</code> → <code>queries.ts</code> 3단 책임으로 일관 구조화한다.</li><li><strong><code>NFR-035</code> 자동화 회귀 테스트 체계</strong>: Vitest 기반 29개 단위 테스트 스위트(Contracts 5 / API 5 / Web 19)로 리비전 상태 머신, Zip 보안, TOTP/비밀번호, 반출대기함 격리/트리, 권한 매트릭스, 그리드 정렬의 회귀를 상시 검증한다.</li><li><strong><code>NFR-036</code> CI 품질·보안 게이트</strong>: 커밋/PR 시 <code>typecheck</code>, <code>lint</code>, <code>test</code>, 번들 예산(<code>size-limit</code>), CVE 점검(<code>pnpm audit</code>/<code>pip-audit</code>)을 통과해야 배포할 수 있는 품질 기준을 유지한다.</li></ul>
+    <div class="footer-note">
+      <span>SK가스 G.Hub TDMS 재구축 프로젝트 · RQ-04-01 (v1.0)</span>
+      <span>작성 기준일: 2026-12-01 · 소스 및 현업 요건 통합 도출</span>
+    </div>
+  </div>
+</body>
+</html>

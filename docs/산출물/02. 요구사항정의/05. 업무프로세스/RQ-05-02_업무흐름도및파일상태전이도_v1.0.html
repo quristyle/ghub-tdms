@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RQ-05-02 업무 흐름도 및 파일 상태 전이도 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 16mm 14mm 16mm 14mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.8pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1080px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id { font-family: "Noto Sans Mono CJK KR", monospace; font-size: 11pt; font-weight: 700; background: rgba(255,255,255,0.16); padding: 3px 10px; border-radius: 4px; }
+h1 { font-size: 18pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 13pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 22px 0 10px 0; }
+h3 { font-size: 10.5pt; color: #2c4a75; margin: 15px 0 6px 0; }
+h4 { font-size: 9.8pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 6px 0 9px 0; }
+ul, ol { margin: 5px 0 10px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 16px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.4pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 9px 14px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 8px 0 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 8px;
+  border: 1px solid #1B365D;
+  white-space: nowrap;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.5pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 4px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 180px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 10px 0 14px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 8pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.8pt;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 24px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 8pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">02. 요구사항정의 표준 산출물</div>
+      </div>
+      <div class="doc-id">RQ-05-02 · v1.0</div>
+    </div>
+    <h1>업무 흐름도 및 파일 상태 전이도</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>RQ-05-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전</strong></td><td style="text-align:left"><code>v1.0</code></td></tr><tr><td style="text-align:left"><strong>작성 기준일</strong></td><td style="text-align:left">2026-12-01</td></tr><tr><td style="text-align:left"><strong>기준 소스</strong></td><td style="text-align:left"><code>packages/contracts/src/revision.ts</code>, <code>packages/contracts/src/importMatch.ts</code>, <code>db/migrations/0004~0032</code>, <code>packages/worker/tdms_worker/__main__.py</code></td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>02. 요구사항정의 &gt; 05. 업무프로세스</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. TDB 도면 전체 생애주기 업무 흐름도 (End-to-End)</h2>
+<div class="diagram-box"><div class="diagram-label">다이어그램 명세 (Mermaid)</div><pre class="diagram-pre"><code>flowchart LR
+    U1[&quot;1. TDB 조회&lt;br/&gt;(폴더·검색·Isometric 토글)&quot;]
+    U2[&quot;2. 반출대기함&lt;br/&gt;(개인 계층 폴더 구성)&quot;]
+    U3[&quot;3. 반출 실행&lt;br/&gt;(목적·업체·공사·중복경고)&quot;]
+    W1[&quot;4. 비동기 Zip 빌드&lt;br/&gt;(워커 + 반출목록.xlsx)&quot;]
+    U4[&quot;5. 반출자료 다운로드&lt;br/&gt;(Nginx sendfile 직송)&quot;]
+    V1[&quot;6. 협력사 수정&lt;br/&gt;(오프라인 이메일 중계)&quot;]
+    U5[&quot;7. TDB 반입 등록&lt;br/&gt;(Zip/선택/개별 + 보안검증)&quot;]
+    E1{&quot;8. 11종 자동 진단&quot;}
+    Q1[&quot;9A. 확인 필요(OPEN)&lt;br/&gt;재첨부·경로재선택·재검수·반려&quot;]
+    Q2[&quot;9B. 검수 대기(PENDING)&lt;br/&gt;승인본↔반입본 비교&quot;]
+    D1{&quot;10. 승인/반려·분기 판정&quot;}
+    S1[&quot;11A. 정식 Rev 승격&lt;br/&gt;(ACTIVE · current_rev+1)&quot;]
+    S2[&quot;11B. 분기 보관&lt;br/&gt;(MERGE_REQUIRED · RevN-a/b)&quot;]
+    S3[&quot;11C. 사내 CAD 통합&lt;br/&gt;(branch-merge → ACTIVE)&quot;]
+    S4[&quot;11D. 반려 이력 보존&lt;br/&gt;(REJECTED · 문자 분기)&quot;]
+
+    U1 --&gt; U2 --&gt; U3 --&gt; W1 --&gt; U4 --&gt; V1 --&gt; U5 --&gt; E1
+    E1 --&gt;|이상 감지| Q1
+    Q1 --&gt;|재검수 통과| Q2
+    E1 --&gt;|정상 통과| Q2
+    Q2 --&gt; D1
+    D1 --&gt;|단독 승인| S1
+    D1 --&gt;|중복반출 승인| S2
+    S2 --&gt;|전량회수 후 사내통합| S3
+    D1 --&gt;|반려| S4
+    S4 --&gt;|재반입| U5</code></pre></div>
+<hr />
+<h2>2. TDB 문서 상태 전이도 (<code>documents.status</code> &amp; <code>is_archived</code>)</h2>
+<div class="diagram-box"><div class="diagram-label">다이어그램 명세 (Mermaid)</div><pre class="diagram-pre"><code>stateDiagram-v2
+    [*] --&gt; ACTIVE : 신규 등록 / 일괄 적재 (Rev0~N)
+
+    ACTIVE --&gt; PENDING : 수정본 반입 (검수 대기 등록)
+    PENDING --&gt; ACTIVE : 단독 정식 승인 (current_rev + 1)
+    PENDING --&gt; ACTIVE : 반려 후 잔여 대기 없음 (Rev 유지)
+    PENDING --&gt; MERGE_REQUIRED : 중복반출 분기본 승인 (RevN-a / RevN-b)
+    MERGE_REQUIRED --&gt; ACTIVE : 사내 CAD 통합본 승인 (branch-merge, 정식 RevN)
+
+    ACTIVE --&gt; SUPERSEDED : 상위 정식 리비전으로 대체된 구본 이력 참조
+    ACTIVE --&gt; RETIRED : 폐기 보관함 이동 (RETIRE, 완전삭제 불가)
+    RETIRED --&gt; ACTIVE : 폐기 보관함 복구
+
+    ACTIVE --&gt; TRASH_ARCHIVED : 삭제 보관함 이동 (is_archived = true)
+    TRASH_ARCHIVED --&gt; ACTIVE : 삭제 보관함 복구 (is_archived = false)
+    TRASH_ARCHIVED --&gt; [*] : ADMIN 2단계 확인 완전 삭제 (purge, refcount 보호)</code></pre></div>
+<h3>TDB 문서 상태 전이 규칙 표</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">현재 상태</th><th style="text-align:left">이벤트 / 동작</th><th style="text-align:left">다음 상태</th><th style="text-align:left">권한 / 조건</th><th style="text-align:left">비고</th></tr></thead><tbody><tr><td style="text-align:left"><code>(신규)</code></td><td style="text-align:left">신규 등록 / Zip 폴더 업로드</td><td style="text-align:left"><code>ACTIVE</code></td><td style="text-align:left"><code>tdb_editor.document</code> / <code>zip_register</code> / <code>tdb_import.register</code></td><td style="text-align:left">지정 Rev(기본 0) 또는 기존 자료 Rev 매칭</td></tr><tr><td style="text-align:left"><code>ACTIVE</code></td><td style="text-align:left">반입 진단 통과</td><td style="text-align:left"><code>PENDING</code></td><td style="text-align:left"><code>tdb_import.register</code></td><td style="text-align:left">검수 대기 파일 생성</td></tr><tr><td style="text-align:left"><code>PENDING</code></td><td style="text-align:left">단독 검수 승인</td><td style="text-align:left"><code>ACTIVE</code></td><td style="text-align:left"><code>tdb_import.review.approve</code></td><td style="text-align:left"><code>current_rev += 1</code>, 이전 현재본 <code>is_current=false</code></td></tr><tr><td style="text-align:left"><code>PENDING</code></td><td style="text-align:left">중복반출 분기본 승인</td><td style="text-align:left"><code>MERGE_REQUIRED</code></td><td style="text-align:left"><code>tdb_import.review.approve</code> + 전량 회수 완료</td><td style="text-align:left"><code>is_current</code> 승격 안 함 (<code>branchApprovalBlocked</code> 검증)</td></tr><tr><td style="text-align:left"><code>MERGE_REQUIRED</code></td><td style="text-align:left">사내 통합본 병합 승인</td><td style="text-align:left"><code>ACTIVE</code></td><td style="text-align:left"><code>tdb_import.review.approve</code> (<code>vendor=&#x27;사내&#x27;</code>)</td><td style="text-align:left">정식 <code>RevN</code> 승격, 기존 분기본 <code>MERGED</code> 종결</td></tr><tr><td style="text-align:left"><code>ACTIVE</code></td><td style="text-align:left">폐기 보관함 이동 / 복구</td><td style="text-align:left"><code>RETIRED</code> ↔ <code>ACTIVE</code></td><td style="text-align:left"><code>tdb_editor.retire</code></td><td style="text-align:left">완전 삭제 절대 불가 (<code>PURGE_NOT_ALLOWED</code>)</td></tr><tr><td style="text-align:left"><code>ACTIVE</code></td><td style="text-align:left">삭제 보관함 이동 / 복구</td><td style="text-align:left"><code>is_archived=true</code> ↔ <code>false</code></td><td style="text-align:left"><code>tdb_editor.restore</code></td><td style="text-align:left"><code>archive_batches(TRASH)</code> 묶음 관리</td></tr><tr><td style="text-align:left"><code>is_archived=true</code></td><td style="text-align:left">ADMIN 완전 삭제</td><td style="text-align:left">물리/논리 삭제</td><td style="text-align:left"><code>role=ADMIN</code> + 2단계 확인(&quot;완전삭제&quot;)</td><td style="text-align:left">타 활성 자료 참조 Blob(<code>refcount</code>) 보존</td></tr></tbody></table></div>
+<hr />
+<h2>3. TDB 파일 검수 및 리비전 분기 상태 전이도 (<code>files.review_status</code>)</h2>
+<div class="diagram-box"><div class="diagram-label">다이어그램 명세 (Mermaid)</div><pre class="diagram-pre"><code>stateDiagram-v2
+    [*] --&gt; ISSUE : 반입 진단 실패 (11종 사유)
+    [*] --&gt; PENDING : 반입 진단 통과 (Rev = current_rev + 1)
+
+    ISSUE --&gt; PENDING : 확인 필요 재검수 통과 (recheck)
+    ISSUE --&gt; REJECTED : 확인 필요 반려 (discard)
+
+    PENDING --&gt; APPROVED : 단독 정식 승인 (branch=null, is_current=true)
+    PENDING --&gt; APPROVED_BRANCH : 분기본 승인 (branch=a/b, is_current=false)
+    PENDING --&gt; REJECTED : 검수 반려 (정수 미증가, 분기 문자 a/b/c 부여)
+
+    APPROVED_BRANCH --&gt; MERGED : 사내 CAD 통합본 승인 시 기존 분기본 일괄 종결
+    APPROVED --&gt; [*] : 영구 이력 보존 (상위 Rev 승인 시 is_current=false)
+    MERGED --&gt; [*] : 영구 이력 보존 (D-6 무삭제)
+    REJECTED --&gt; [*] : 영구 이력 보존 (D-6 무삭제)</code></pre></div>
+<h3>리비전·분기 자동 채번 결정 매트릭스 (<code>contracts/revision.ts</code>)</h3>
+<div class="table-wrap"><table class="data-table dense"><thead><tr><th style="text-align:left">시나리오</th><th style="text-align:left"><code>vendorName</code></th><th style="text-align:left">진행중 동일 Rev 시도</th><th style="text-align:right">미반납 수정용 반출 업체 수</th><th style="text-align:left">부여 <code>rev</code> / <code>branch</code></th><th style="text-align:center">선행 소급 (<code>backfillToA</code>)</th><th style="text-align:left">승인 시 결과 (<code>approveOutcome</code>)</th></tr></thead><tbody><tr><td style="text-align:left">단독 정상 반입</td><td style="text-align:left">일반 업체</td><td style="text-align:left">없음</td><td style="text-align:right">1개 이하</td><td style="text-align:left"><code>current_rev+1</code> / <code>null</code></td><td style="text-align:center">N</td><td style="text-align:left"><code>is_current=true</code>, <code>ACTIVE</code></td></tr><tr><td style="text-align:left">중복반출 첫 반입</td><td style="text-align:left">A업체</td><td style="text-align:left">없음</td><td style="text-align:right"><strong>2개 이상</strong></td><td style="text-align:left"><code>current_rev+1</code> / <strong><code>a</code></strong></td><td style="text-align:center">N</td><td style="text-align:left"><code>is_current=false</code>, <code>MERGE_REQUIRED</code></td></tr><tr><td style="text-align:left">중복반출 후속 반입</td><td style="text-align:left">B업체</td><td style="text-align:left"><code>RevN-a</code> 존재</td><td style="text-align:right">2개 이상</td><td style="text-align:left"><code>current_rev+1</code> / <strong><code>b</code></strong></td><td style="text-align:center">N</td><td style="text-align:left"><code>is_current=false</code>, <code>MERGE_REQUIRED</code></td></tr><tr><td style="text-align:left">대기 중 겹침 반입</td><td style="text-align:left">B업체</td><td style="text-align:left">무분기 대기 존재</td><td style="text-align:right">1개+</td><td style="text-align:left"><code>current_rev+1</code> / <strong><code>b</code></strong></td><td style="text-align:center"><strong>Y (선행→<code>a</code>)</strong></td><td style="text-align:left"><code>is_current=false</code>, <code>MERGE_REQUIRED</code></td></tr><tr><td style="text-align:left">검수 반려</td><td style="text-align:left">일반 업체</td><td style="text-align:left">-</td><td style="text-align:right">-</td><td style="text-align:left"><code>current_rev+1</code> / <code>a,b,c...</code></td><td style="text-align:center">N</td><td style="text-align:left">정수 미증가, <code>REJECTED</code> 이력 보존</td></tr><tr><td style="text-align:left">사내 CAD 통합본</td><td style="text-align:left"><strong><code>사내</code></strong></td><td style="text-align:left">분기본 존재</td><td style="text-align:right">-</td><td style="text-align:left"><code>current_rev+1</code> / <strong><code>null</code></strong></td><td style="text-align:center">N</td><td style="text-align:left"><code>is_current=true</code>, <code>ACTIVE</code>, 형제 분기본 <strong><code>MERGED</code></strong></td></tr></tbody></table></div>
+<hr />
+<h2>4. 반입 확인 필요 상태 전이도 (<code>import_issues.state</code>)</h2>
+<div class="diagram-box"><div class="diagram-label">다이어그램 명세 (Mermaid)</div><pre class="diagram-pre"><code>stateDiagram-v2
+    [*] --&gt; OPEN : 반입 진단 실패 (11종 사유 중 1개 이상)
+
+    OPEN --&gt; SUPERSEDED : 자료 재첨부(reattach) / 경로 재선택(resolve) 시 신규 이슈로 대체
+    SUPERSEDED --&gt; OPEN : 신규 이슈(superseded_by)에서 재진단 대기
+    OPEN --&gt; RESOLVED : 재검수(recheck) 통과 → files(PENDING) 등록
+    OPEN --&gt; DISCARDED : CM 반려(discard) → 반입 거부 종결
+
+    RESOLVED --&gt; [*]
+    DISCARDED --&gt; [*]</code></pre></div>
+<hr />
+<h2>5. 비동기 작업 큐(<code>jobs.state</code>) 및 반출·백업·변환·Tag 이력 상태 전이도</h2>
+<div class="diagram-box"><div class="diagram-label">다이어그램 명세 (Mermaid)</div><pre class="diagram-pre"><code>stateDiagram-v2
+    state &quot;비동기 작업 큐 (jobs.state)&quot; as JOBS {
+        [*] --&gt; queued : API 요청 등록 (HTTP 202 + NOTIFY job_enqueued)
+        queued --&gt; running : 워커 SKIP LOCKED 획득 (locked_by, heartbeat 갱신)
+        running --&gt; done : 처리 완료 (result_blob / result_json 저장)
+        running --&gt; queued : 좀비 회수 (2분 하트비트 단절 &amp; attempts &lt; max_attempts)
+        running --&gt; failed : 예외 발생 또는 재시도 한도 초과
+        queued --&gt; canceled : 사용자 취소 (POST /jobs/:id/cancel)
+        running --&gt; canceled : 실행 중 취소 요청 반영
+    }</code></pre></div>
+<div class="diagram-box"><div class="diagram-label">다이어그램 명세 (Mermaid)</div><pre class="diagram-pre"><code>stateDiagram-v2
+    state &quot;반출 이력 (distributions)&quot; as DIST {
+        [*] --&gt; OUT_MODIFY : 수정용 반출 (returned_at IS NULL)
+        [*] --&gt; OUT_REF : 참조용/기타 반출 (미입고 집계 제외)
+        OUT_MODIFY --&gt; RETURNED_BY_IMPORT : 반입 검수 승인 완료 (returned_at 기록)
+        OUT_MODIFY --&gt; RETURNED_MANUAL : 수정없이 반납처리 (manual_return)
+    }
+
+    state &quot;MDB Tag 이력 (mdb_tag_histories)&quot; as TAG {
+        [*] --&gt; DRAFT : Tag 변경 이력 등록
+        DRAFT --&gt; APPLIED : 대상 MDB 파일 일괄 적용
+        APPLIED --&gt; REVERTED : 변경 전/후 이력 기준 원복
+    }
+
+    state &quot;백업 회차 (backup_runs)&quot; as BKP {
+        [*] --&gt; PREPARING : 백업 요청 등록
+        PREPARING --&gt; READY : pg_dump + Blob 패키징 완료
+        PREPARING --&gt; FAILED : 백업 작업 실패
+        READY --&gt; FILE_DELETED : 물리 파일 삭제 (이력 행 영구 보존)
+    }
+
+    state &quot;미리보기 변환 (preview_renditions)&quot; as PRV {
+        [*] --&gt; pending : DWG/DXF 최초 변환 요청
+        pending --&gt; done : PDF 렌디션 생성 완료 (캐시 재사용)
+        pending --&gt; failed : 변환 실패 (24시간 재시도 억제)
+    }</code></pre></div>
+<h3>부가 상태 머신 요약 표</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">엔티티 / 테이블</th><th style="text-align:left">상태 값</th><th style="text-align:left">전이 조건 및 핵심 정책</th></tr></thead><tbody><tr><td style="text-align:left"><strong>비동기 작업 (<code>jobs</code>)</strong></td><td style="text-align:left"><code>queued</code> → <code>running</code> → <code>done</code> / <code>failed</code> / <code>canceled</code></td><td style="text-align:left"><code>FOR UPDATE SKIP LOCKED</code> 원자적 획득, 2분 하트비트 단절 시 <code>revive_zombies()</code> 자동 회수</td></tr><tr><td style="text-align:left"><strong>반출 (<code>distributions</code>)</strong></td><td style="text-align:left">미반납(<code>returned_at IS NULL</code>) → 반납완료(<code>returned_at IS NOT NULL</code>)</td><td style="text-align:left">미입고 현황은 <code>purpose=&#x27;MODIFY&#x27;</code>이면서 미반납인 건만 집계</td></tr><tr><td style="text-align:left"><strong>보관함 (<code>archive_batches</code>)</strong></td><td style="text-align:left"><code>TRASH</code>(활성→복구/완전삭제) / <code>RETIRE</code>(활성→복구만 가능)</td><td style="text-align:left">묶음 단위 <code>original_path</code> 복구, 폐기 보관함은 완전삭제 금지</td></tr><tr><td style="text-align:left"><strong>MDB Tag 이력 (<code>mdb_tag_histories</code>)</strong></td><td style="text-align:left"><code>DRAFT</code> → <code>APPLIED</code> → <code>REVERTED</code></td><td style="text-align:left">적용 전 대상 미리보기 제공, <code>mdb_tag_history_items</code>로 무손실 원복</td></tr><tr><td style="text-align:left"><strong>백업 (<code>backup_runs</code>)</strong></td><td style="text-align:left"><code>PREPARING</code> → <code>READY</code> / <code>FAILED</code>, <code>READY</code> → <code>FILE_DELETED</code></td><td style="text-align:left">파일 삭제 권한(<code>backup.delete_file</code>) 분리, 이력 행 삭제 금지</td></tr><tr><td style="text-align:left"><strong>미리보기 (<code>preview_renditions</code>)</strong></td><td style="text-align:left"><code>pending</code> → <code>done</code> / <code>failed</code></td><td style="text-align:left"><code>done</code>은 SHA-256 기반 영구 캐시, <code>failed</code>는 24시간 재시도 억제</td></tr><tr><td style="text-align:left"><strong>MFA 챌린지 (<code>login_challenges</code>)</strong></td><td style="text-align:left"><code>enroll</code>(15분) / <code>verify</code>(5분) → 소비 완료 또는 5회 실패 폐기</td><td style="text-align:left">단기 해시 토큰, 완료 즉시 삭제</td></tr><tr><td style="text-align:left"><strong>사용자 (<code>users</code>)</strong></td><td style="text-align:left"><code>employment_status</code>: <code>ACTIVE</code> / <code>RETIRED</code> / <code>DELETED</code> (<code>is_active</code>)</td><td style="text-align:left">퇴직/삭제 시에도 행 물리 삭제 금지(<code>D-6</code>), <code>is_active=false</code>로 로그인 즉시 차단</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub TDMS 재구축 프로젝트 · RQ-05-02 (v1.0)</span>
+      <span>작성 기준일: 2026-12-01 · 소스 및 현업 요건 통합 도출</span>
+    </div>
+  </div>
+</body>
+</html>

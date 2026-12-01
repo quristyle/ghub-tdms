@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RQ-04-02 성능 및 품질 목표 기준표 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 16mm 14mm 16mm 14mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.8pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1080px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id { font-family: "Noto Sans Mono CJK KR", monospace; font-size: 11pt; font-weight: 700; background: rgba(255,255,255,0.16); padding: 3px 10px; border-radius: 4px; }
+h1 { font-size: 18pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 13pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 22px 0 10px 0; }
+h3 { font-size: 10.5pt; color: #2c4a75; margin: 15px 0 6px 0; }
+h4 { font-size: 9.8pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 6px 0 9px 0; }
+ul, ol { margin: 5px 0 10px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 16px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.4pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 9px 14px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 8px 0 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 8px;
+  border: 1px solid #1B365D;
+  white-space: nowrap;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.5pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 4px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 180px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 10px 0 14px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 8pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.8pt;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 24px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 8pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">02. 요구사항정의 표준 산출물</div>
+      </div>
+      <div class="doc-id">RQ-04-02 · v1.0</div>
+    </div>
+    <h1>성능 및 품질 목표 기준표</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>RQ-04-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전</strong></td><td style="text-align:left"><code>v1.0</code></td></tr><tr><td style="text-align:left"><strong>작성 기준일</strong></td><td style="text-align:left">2026-12-01</td></tr><tr><td style="text-align:left"><strong>최종 산출물 형식</strong></td><td style="text-align:left">Excel (<code>.xlsx</code>)</td></tr><tr><td style="text-align:left"><strong>기준 자료</strong></td><td style="text-align:left"><code>docs/06-성능기준.md</code>, <code>SD-01-02</code>, <code>SD-06-02</code>, 52,000건 PostgreSQL 16.15 실측 결과</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>02. 요구사항정의 &gt; 04. 비기능요구사항</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 비기능 요구사항 전수 목록표 (총 36건: NFR-001 ~ NFR-036)</h2>
+<div class="table-wrap"><table class="data-table dense"><thead><tr><th style="text-align:left">NFR ID</th><th style="text-align:left">품질 영역</th><th style="text-align:left">요구사항명</th><th style="text-align:left">목표 기준 / 측정 지표</th><th style="text-align:left">구현 수단</th><th style="text-align:left">검증 방법</th><th style="text-align:center">충족 상태</th></tr></thead><tbody><tr><td style="text-align:left"><code>NFR-001</code></td><td style="text-align:left">성능</td><td style="text-align:left">TDB 목록·검색 응답시간</td><td style="text-align:left">p95 &lt; 150ms (52k건 DB 실측 0.07~9.44ms)</td><td style="text-align:left"><code>pg_trgm</code> GIN, partial index(<code>0008</code>), prepared stmt</td><td style="text-align:left">DB EXPLAIN / k6</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-002</code></td><td style="text-align:left">성능</td><td style="text-align:left">깊은 페이지 일정 응답</td><td style="text-align:left">마지막 페이지 점프 시 속도 저하 없음 (37k행 2.45ms)</td><td style="text-align:left">Keyset(cursor) 페이징 (<code>OFFSET</code> 금지)</td><td style="text-align:left">DB EXPLAIN / k6</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-003</code></td><td style="text-align:left">성능</td><td style="text-align:left">폴더 트리·폴더 편집 속도</td><td style="text-align:left">트리 &lt; 30ms(0.35ms), 이름변경 &lt; 50ms(0.89ms)</td><td style="text-align:left"><code>folders</code> <code>ltree</code> GiST + 자동 건수 집계</td><td style="text-align:left">DB EXPLAIN / 통합</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-004</code></td><td style="text-align:left">성능</td><td style="text-align:left">리비전 승인·상세 조회</td><td style="text-align:left">승인 &lt; 30ms, 캐시 적중 상세 체감 0ms</td><td style="text-align:left">불변 Blob(rename 0) + 120ms hover prefetch</td><td style="text-align:left">통합 / 브라우저</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-005</code></td><td style="text-align:left">성능</td><td style="text-align:left">대용량 파일 전송 제로-카피</td><td style="text-align:left">2GB 업로드·1GB+ Zip 전송 시 API CPU 영향 0</td><td style="text-align:left">Nginx <code>X-Accel-Redirect: /_blob/</code> <code>sendfile</code></td><td style="text-align:left">부하 중 p95 측정</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-006</code></td><td style="text-align:left">성능</td><td style="text-align:left">장시간 배치 비동기 처리</td><td style="text-align:left">엑셀·Zip·변환·백업 즉시 <code>202</code> + SSE 진행률</td><td style="text-align:left">PostgreSQL <code>jobs</code> + Python 워커 + SSE</td><td style="text-align:left">E2E / SSE 검증</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-007</code></td><td style="text-align:left">성능</td><td style="text-align:left">번들 크기·메모리 자원 예산</td><td style="text-align:left">초기 번들 &lt; 150KB gzip, API 메모리 &lt; 250MB</td><td style="text-align:left">라우트 스플리팅, 무외부 UI키트, <code>jit=off</code></td><td style="text-align:left"><code>size-limit</code> / stats</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-008</code></td><td style="text-align:left">확장성</td><td style="text-align:left">부하·데이터·워커 수평 확장</td><td style="text-align:left">도면 2만건+/20GB+/감사 연50만건(10년), 다중 워커</td><td style="text-align:left"><code>SKIP LOCKED</code> 큐, 월 파티션, <code>Pool max=16</code></td><td style="text-align:left">52k건 부하 검증</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-009</code></td><td style="text-align:left">보안</td><td style="text-align:left">비밀번호 강도·암호화·난수 발급</td><td style="text-align:left">PBKDF2 60만회, 12자 난수 초기비번, 열거 방지</td><td style="text-align:left"><code>core/password.ts</code>, <code>timingSafeEqual</code>, <code>burnTime</code></td><td style="text-align:left"><code>password.test.ts</code></td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-010</code></td><td style="text-align:left">보안</td><td style="text-align:left">로그인 브루트포스 다중 차단</td><td style="text-align:left">계정 5회/15분 + IP 20회/15분 잠금</td><td style="text-align:left"><code>login_attempts</code> 테이블 + <code>ipFailures</code></td><td style="text-align:left"><code>login.test.ts</code></td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-011</code></td><td style="text-align:left">보안</td><td style="text-align:left">서버 측 세션 및 즉시 폐기</td><td style="text-align:left">256-bit DB 세션, HttpOnly/SameSite=Strict/Secure</td><td style="text-align:left"><code>sessions</code> 테이블 + <code>destroyAllSessions</code></td><td style="text-align:left">통합 검증</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-012</code></td><td style="text-align:left">보안</td><td style="text-align:left">TOTP 2차 인증(MFA)</td><td style="text-align:left">RFC 6238, AES-256-GCM 암호화, 재사용 차단</td><td style="text-align:left"><code>core/totp.ts</code>, <code>0025_totp_mfa.sql</code></td><td style="text-align:left"><code>totp.test.ts</code> (운영강제필수)</td><td style="text-align:center">달성(운영설정필수)</td></tr><tr><td style="text-align:left"><code>NFR-013</code></td><td style="text-align:left">보안</td><td style="text-align:left">선언형 RBAC 기동 전수 검증</td><td style="text-align:left">211 API 권한·감사·스키마 누락 0건</td><td style="text-align:left"><code>defineRoute</code> + <code>assertRouteDeclarations</code></td><td style="text-align:left">서버 기동 자동검증</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-014</code></td><td style="text-align:left">보안</td><td style="text-align:left">경계 TLS·IP 신뢰·CSRF·보안헤더</td><td style="text-align:left">TLS 1.2+, HSTS 1년, <code>TRUST_PROXY=2</code>, CSRF 2중</td><td style="text-align:left"><code>tdms.jsini.co.kr.conf</code>, <code>security-headers.conf</code>, <code>app.ts</code></td><td style="text-align:left">Nginx 설정·헤더 검증</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-015</code></td><td style="text-align:left">보안</td><td style="text-align:left">업로드·Zip·변환 파서 보안</td><td style="text-align:left">2GB 상한, 매직바이트, Zip 2만건/200배, 180s 타임아웃</td><td style="text-align:left"><code>imports/zip.ts</code>, <code>editor/zipPlan.ts</code>, <code>preview.py</code></td><td style="text-align:left"><code>zip.test.ts</code>·<code>zipPlan.test.ts</code></td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-016</code></td><td style="text-align:left">보안</td><td style="text-align:left">SQL·XSS·엑셀 수식 인젝션 방어</td><td style="text-align:left">동적 SQL 0건, 엑셀 수식 접두 전 셀 무력화</td><td style="text-align:left"><code>$1..$N</code> 바인딩, Vue 이스케이프, <code>neutralize()</code></td><td style="text-align:left">코드 검수·단위테스트</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-017</code></td><td style="text-align:left">보안</td><td style="text-align:left">감사 로그 전수 기록 및 불변성</td><td style="text-align:left">파일 열람 포함 100% 기록, UPDATE/DELETE 차단</td><td style="text-align:left">월 파티션 <code>audit_log</code> + <code>trg_audit_no_update</code></td><td style="text-align:left">DB 트리거·권한 검증</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-018</code></td><td style="text-align:left">보안</td><td style="text-align:left">시크릿 격리·로그 마스킹·개발차단</td><td style="text-align:left">32자 미만 기동거부, <code>.env</code> 600, <code>pino</code> redact</td><td style="text-align:left"><code>core/config.ts</code>, <code>app.ts</code>, <code>backup.py</code></td><td style="text-align:left">운영 전환 체크리스트</td><td style="text-align:center">달성(quick-login차단필수)</td></tr><tr><td style="text-align:left"><code>NFR-019</code></td><td style="text-align:left">보안</td><td style="text-align:left">의존성 무결성·CVE 점검 체계</td><td style="text-align:left"><code>--frozen-lockfile</code>, LibreDWG SHA-256, 월 1회 스캔</td><td style="text-align:left"><code>Dockerfile.*</code>, <code>pnpm audit</code>/<code>pip-audit</code></td><td style="text-align:left">빌드·정기 점검</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-020</code></td><td style="text-align:left">신뢰성</td><td style="text-align:left">Content-Addressed Blob 무결성</td><td style="text-align:left">SHA-256 불변 경로, <code>refcount</code> 참조 보호</td><td style="text-align:left"><code>core/blob.ts</code>, <code>blobs</code> 테이블</td><td style="text-align:left">통합 검증</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-021</code></td><td style="text-align:left">신뢰성</td><td style="text-align:left">무삭제 보존 및 트랜잭션 원자성</td><td style="text-align:left">보관함 복구 100%, 폐기 완전삭제 0건(<code>PURGE_NOT_ALLOWED</code>)</td><td style="text-align:left"><code>archive_batches</code> + DB 트랜잭션 경계</td><td style="text-align:left">통합 검증</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-022</code></td><td style="text-align:left">신뢰성</td><td style="text-align:left">리비전 상태 머신 결정론적 정합</td><td style="text-align:left">승인·반려·분기·병합 오류 0건</td><td style="text-align:left"><code>contracts/revision.ts</code> 순수 함수</td><td style="text-align:left"><code>revision.test.ts</code></td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-023</code></td><td style="text-align:left">신뢰성</td><td style="text-align:left">비동기 작업 좀비 회수·재시도</td><td style="text-align:left">2분 하트비트 단절 작업 100% 자동 회수</td><td style="text-align:left"><code>tdms_worker/__main__.py</code> <code>revive_zombies()</code></td><td style="text-align:left">워커 장애 시뮬레이션</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-024</code></td><td style="text-align:left">신뢰성</td><td style="text-align:left">DB 마이그레이션 변조 차단</td><td style="text-align:left">기적용 SQL SHA-256 불일치 시 즉시 중단</td><td style="text-align:left"><code>db/migrate.mjs</code>, <code>schema_migrations</code></td><td style="text-align:left">배포 파이프라인</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-025</code></td><td style="text-align:left">가용성</td><td style="text-align:left">컨테이너 격리 및 자동 재시작</td><td style="text-align:left">3-컨테이너 non-root, 20s Healthcheck, 자동 재시작</td><td style="text-align:left"><code>deploy/docker-compose.yml</code></td><td style="text-align:left">컨테이너 장애 테스트</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-026</code></td><td style="text-align:left">가용성</td><td style="text-align:left">무중단 배포·자동 롤백·503 화면</td><td style="text-align:left">Git SHA 태그 일괄 배포, 실패 시 자동 롤백</td><td style="text-align:left"><code>.github/workflows/deploy.yml</code>, <code>/var/www/tdms-down</code></td><td style="text-align:left">배포 리허설</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-027</code></td><td style="text-align:left">가용성</td><td style="text-align:left">전체/증분 백업 및 복구 목표</td><td style="text-align:left">전체/증분 백업 생성·다운로드, 목표 RPO 24h / RTO 4h</td><td style="text-align:left"><code>worker/handlers/backup.py</code>, <code>backup_runs</code></td><td style="text-align:left">백업 생성·복구 훈련</td><td style="text-align:center">달성(스케줄연계)</td></tr><tr><td style="text-align:left"><code>NFR-028</code></td><td style="text-align:left">운영성</td><td style="text-align:left">상시 관측성 및 느린 쿼리 추적</td><td style="text-align:left"><code>X-Request-Id</code> 추적, 느린 쿼리 &gt;= 200ms 기록</td><td style="text-align:left"><code>pino</code> JSON, <code>pg_stat_statements</code>, <code>/health</code></td><td style="text-align:left">운영 점검</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-029</code></td><td style="text-align:left">사용성</td><td style="text-align:left">사내 표준 브라우저 호환성</td><td style="text-align:left">Chrome / Edge 최신 계열 전 기능 100% 동작</td><td style="text-align:left">표준 ES2023 + Vue 3.5 + PDF.js 6.3</td><td style="text-align:left">브라우저 검증</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-030</code></td><td style="text-align:left">사용성</td><td style="text-align:left">폐쇄망 오프라인 자산 자급</td><td style="text-align:left">외부 CDN 요청 0건 (오프라인 완결 동작)</td><td style="text-align:left">시스템 폰트, 인라인 SVG 12종, 로컬 <code>/pdfjs/</code>, NanumGothic</td><td style="text-align:left">네트워크 탭 검증</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-031</code></td><td style="text-align:left">사용성</td><td style="text-align:left">디자인 일관성·테마·접근성</td><td style="text-align:left">라이트/다크/시스템 테마, 금지 커서·포커스 트랩</td><td style="text-align:left"><code>tokens.css</code>, <code>Modal.vue</code>, <code>ThemeToggle.vue</code></td><td style="text-align:left"><code>theme.test.ts</code>·UI검수</td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-032</code></td><td style="text-align:left">사용성</td><td style="text-align:left">배포 청크 복구·인라인 재인증</td><td style="text-align:left">구 청크 404 자동 복구(10s 쿨다운), 401 재인증 재시도</td><td style="text-align:left"><code>chunkReload.ts</code>, <code>ReauthenticationModal.vue</code></td><td style="text-align:left"><code>chunkReload.test.ts</code>·<code>api.test.ts</code></td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-033</code></td><td style="text-align:left">유지보수성</td><td style="text-align:left">Zod 단일 계약(SSOT) 공유</td><td style="text-align:left">API-Web 스키마 불일치 컴파일 타임 0건</td><td style="text-align:left"><code>@tdms/contracts</code> Zod v4 + <code>fastify-type-provider-zod</code></td><td style="text-align:left"><code>contracts.test.ts</code>·<code>tsc</code></td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-034</code></td><td style="text-align:left">유지보수성</td><td style="text-align:left">모듈 규약 및 엄격한 타입 검증</td><td style="text-align:left"><code>strict</code> + <code>noUncheckedIndexedAccess</code> 오류 0건</td><td style="text-align:left"><code>routes.ts</code>/<code>service.ts</code>/<code>queries.ts</code> 3단 분리</td><td style="text-align:left"><code>pnpm -r typecheck</code></td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-035</code></td><td style="text-align:left">유지보수성</td><td style="text-align:left">자동화 회귀 테스트 커버리지</td><td style="text-align:left">Vitest 29개 테스트 스위트 전량 통과</td><td style="text-align:left">Contracts(5) + API(5) + Web(19) 테스트</td><td style="text-align:left"><code>pnpm -r test</code></td><td style="text-align:center">달성</td></tr><tr><td style="text-align:left"><code>NFR-036</code></td><td style="text-align:left">유지보수성</td><td style="text-align:left">CI 품질·보안 자동 게이트</td><td style="text-align:left">typecheck·test·빌드·CVE 통과 후 배포</td><td style="text-align:left"><code>.github/workflows/</code> CI/CD 기준</td><td style="text-align:left">CI 실행 이력</td><td style="text-align:center">달성</td></tr></tbody></table></div>
+<hr />
+<h2>2. 응답시간 및 성능 목표 vs 52,000건 실측 비교표</h2>
+<blockquote><p>실측 환경: 2026-10-25, 실제 규모(10,827건)의 약 5배인 <strong>52,000건</strong> 적재 / PostgreSQL 16.15 (<code>ghub_tdms</code> 스키마).</p></blockquote>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">측정 항목</th><th style="text-align:left">As-Is (현행)</th><th style="text-align:left">To-Be 목표</th><th style="text-align:left">DB 실측 결과 (52,000건)</th><th style="text-align:center">달성 여부</th><th style="text-align:left">비고</th></tr></thead><tbody><tr><td style="text-align:left">TDB 목록 1페이지 (전체 범위)</td><td style="text-align:left">~2,000ms</td><td style="text-align:left">&lt; 150ms</td><td style="text-align:left"><strong>0.07ms</strong></td><td style="text-align:center">달성</td><td style="text-align:left"><code>0008</code> <code>ix_documents_recent</code> 적용 (51ms→0.2ms 255배 개선)</td></tr><tr><td style="text-align:left">TDB 목록 1페이지 (말단 폴더 1개)</td><td style="text-align:left">~1,500ms</td><td style="text-align:left">&lt; 150ms</td><td style="text-align:left"><strong>0.54ms</strong></td><td style="text-align:center">달성</td><td style="text-align:left"><code>folder_id</code> 선두 복합 인덱스</td></tr><tr><td style="text-align:left">TDB 목록 (Isometric 포함)</td><td style="text-align:left">~2,000ms+</td><td style="text-align:left">&lt; 150ms</td><td style="text-align:left"><strong>0.37ms</strong></td><td style="text-align:center">달성</td><td style="text-align:left">Partial index 분리</td></tr><tr><td style="text-align:left">깊은 페이지 점프 (37,000번째)</td><td style="text-align:left">갈수록 급격히 저하</td><td style="text-align:left">1페이지와 동일</td><td style="text-align:left"><strong>2.45ms</strong></td><td style="text-align:center">달성</td><td style="text-align:left">Keyset(cursor) 페이징 (<code>OFFSET</code> 제거)</td></tr><tr><td style="text-align:left">한글 자료명 부분일치 검색</td><td style="text-align:left">수백ms~수초</td><td style="text-align:left">&lt; 150ms</td><td style="text-align:left"><strong>1.57ms</strong></td><td style="text-align:center">달성</td><td style="text-align:left"><code>pg_trgm</code> GIN + <code>search_text</code> 생성 컬럼</td></tr><tr><td style="text-align:left">도면번호 부분일치 검색</td><td style="text-align:left">수백ms~수초</td><td style="text-align:left">&lt; 150ms</td><td style="text-align:left"><strong>9.44ms</strong></td><td style="text-align:center">달성</td><td style="text-align:left"><code>pg_trgm</code> GIN</td></tr><tr><td style="text-align:left">폴더 서브트리 ID 조회</td><td style="text-align:left">문자열 <code>LIKE</code> 스캔</td><td style="text-align:left">&lt; 30ms</td><td style="text-align:left"><strong>0.64ms</strong></td><td style="text-align:center">달성</td><td style="text-align:left"><code>folders</code> <code>ltree</code> GiST 인덱스</td></tr><tr><td style="text-align:left">폴더 직계 자식 펼치기</td><td style="text-align:left">문자열 파싱</td><td style="text-align:left">&lt; 30ms</td><td style="text-align:left"><strong>0.35ms</strong></td><td style="text-align:center">달성</td><td style="text-align:left"><code>parent_id</code> 인덱스</td></tr><tr><td style="text-align:left">도면 상세 단건 조회</td><td style="text-align:left">~100ms</td><td style="text-align:left">&lt; 100ms (캐시 0ms)</td><td style="text-align:left"><strong>0.12ms</strong></td><td style="text-align:center">달성</td><td style="text-align:left">PK 조회 + hover prefetch</td></tr><tr><td style="text-align:left">미입고 현황 조회</td><td style="text-align:left">전체 스캔</td><td style="text-align:left">&lt; 100ms</td><td style="text-align:left"><strong>0.06ms</strong></td><td style="text-align:center">달성</td><td style="text-align:left"><code>purpose=&#x27;MODIFY&#x27; AND returned_at IS NULL</code> partial index</td></tr><tr><td style="text-align:left"><strong>폴더 이름 변경 (하위 38,000건)</strong></td><td style="text-align:left"><strong>수십 초 (디스크 이동)</strong></td><td style="text-align:left"><strong>&lt; 50ms</strong></td><td style="text-align:left"><strong>0.89ms</strong></td><td style="text-align:center">달성</td><td style="text-align:left"><code>folders</code> 1행 UPDATE, 디스크 I/O 0</td></tr><tr><td style="text-align:left"><strong>폴더 이동 (path 접두어 교체)</strong></td><td style="text-align:left"><strong>수십 초 (디스크 이동)</strong></td><td style="text-align:left"><strong>&lt; 50ms</strong></td><td style="text-align:left"><strong>8.16ms</strong></td><td style="text-align:center">달성</td><td style="text-align:left"><code>ltree</code> 접두어 치환, 디스크 I/O 0</td></tr><tr><td style="text-align:left">리비전 승인 1건</td><td style="text-align:left">디스크 rename 동반</td><td style="text-align:left">&lt; 30ms</td><td style="text-align:left"><strong>&lt; 10ms</strong></td><td style="text-align:center">달성</td><td style="text-align:left">불변 Blob, 메타 갱신만 수행</td></tr><tr><td style="text-align:left">엑셀 1만 행 내보내기</td><td style="text-align:left">요청 스레드 정지</td><td style="text-align:left">즉시 <code>202</code> + 진행률</td><td style="text-align:left">비동기 <code>202</code> + SSE</td><td style="text-align:center">달성</td><td style="text-align:left"><code>openpyxl write_only</code> 스트리밍</td></tr><tr><td style="text-align:left">반출 Zip 1GB+ 생성·다운로드</td><td style="text-align:left">앱 메모리 스트리밍</td><td style="text-align:left">API CPU 영향 0</td><td style="text-align:left">비동기 생성 + <code>sendfile</code></td><td style="text-align:center">달성</td><td style="text-align:left">워커 생성 + Nginx <code>/_blob/</code> 직송</td></tr></tbody></table></div>
+<hr />
+<h2>3. 운영 인프라·용량 산정 및 PostgreSQL 튜닝 기준표</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">분류</th><th style="text-align:left">항목</th><th style="text-align:left">운영 권장 기준</th><th style="text-align:left">비고</th></tr></thead><tbody><tr><td style="text-align:left"><strong>부하 전제</strong></td><td style="text-align:left">동시 사용자 / 피크 동시 요청</td><td style="text-align:left">수십 명 / 피크 20 동시 요청</td><td style="text-align:left">사내 설비기술팀 및 사업장 사용자</td></tr><tr><td style="text-align:left"><strong>부하 전제</strong></td><td style="text-align:left">도면 / MDB / 파일 저장 용량</td><td style="text-align:left">도면 20,000건+ / MDB 2,000건+ / 20GB+</td><td style="text-align:left">현행 10,827건(6.5GB) 대비 3배 여유</td></tr><tr><td style="text-align:left"><strong>부하 전제</strong></td><td style="text-align:left">감사 로그 적재 및 보존</td><td style="text-align:left">연 50만 건 / 10년 보존 (월별 파티션)</td><td style="text-align:left">BRIN + 월 범위 파티션</td></tr><tr><td style="text-align:left"><strong>운영 서버</strong></td><td style="text-align:left">OS / CPU / RAM / 디스크</td><td style="text-align:left">Ubuntu 24.04 LTS / 4 vCPU / 16GB RAM / NVMe 200GB+</td><td style="text-align:left"><code>han</code> 운영 서버 Docker Compose 3-컨테이너</td></tr><tr><td style="text-align:left"><strong>자원 제한</strong></td><td style="text-align:left">워커 CPU 우선순위 / 메모리</td><td style="text-align:left"><code>CPUWeight=50</code> / <code>MemoryMax=2G</code> (systemd 참고)</td><td style="text-align:left">변환 부하로부터 조회 응답 보호</td></tr><tr><td style="text-align:left"><strong>PG 튜닝</strong></td><td style="text-align:left"><code>shared_buffers</code> / <code>effective_cache_size</code></td><td style="text-align:left"><code>4GB</code> (RAM 25%) / <code>12GB</code> (RAM 75%)</td><td style="text-align:left">핫 인덱스·폴더·도면 페이지 상주</td></tr><tr><td style="text-align:left"><strong>PG 튜닝</strong></td><td style="text-align:left"><code>jit</code> / <code>log_min_duration_statement</code></td><td style="text-align:left"><code>jit = off</code> / <code>200ms</code></td><td style="text-align:left">짧은 OLTP 쿼리 JIT 지연 방지·느린 쿼리 상시 포착</td></tr><tr><td style="text-align:left"><strong>PG 튜닝</strong></td><td style="text-align:left"><code>PG_POOL_MAX</code> / 타임아웃</td><td style="text-align:left">API 풀 최대 16 연결 / idle 30s / connect 5s</td><td style="text-align:left"><code>search_path = ghub_tdms, public</code> 고정</td></tr></tbody></table></div>
+<hr />
+<h2>4. 품질·보안 게이트 및 운영 전환 필수 점검 기준표</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">게이트 ID</th><th style="text-align:left">단계</th><th style="text-align:left">점검 항목</th><th style="text-align:left">합격 기준</th><th style="text-align:left">주기 / 시점</th></tr></thead><tbody><tr><td style="text-align:left"><code>QG-01</code></td><td style="text-align:left">CI 빌드</td><td style="text-align:left">정적 타입 검사 (<code>pnpm -r typecheck</code>)</td><td style="text-align:left">TypeScript / vue-tsc 오류 0건</td><td style="text-align:left">매 PR / 커밋</td></tr><tr><td style="text-align:left"><code>QG-02</code></td><td style="text-align:left">CI 테스트</td><td style="text-align:left">단위 테스트 (<code>pnpm -r test</code>)</td><td style="text-align:left">Vitest 29개 스위트 100% 통과</td><td style="text-align:left">매 PR / 커밋</td></tr><tr><td style="text-align:left"><code>QG-03</code></td><td style="text-align:left">기동 검증</td><td style="text-align:left">라우트 선언 전수 검사 (<code>assertRouteDeclarations</code>)</td><td style="text-align:left">211 API 권한·감사·스키마 위반 0건</td><td style="text-align:left">매 서버 기동</td></tr><tr><td style="text-align:left"><code>QG-04</code></td><td style="text-align:left">DB 배포</td><td style="text-align:left">마이그레이션 체크섬 검증 (<code>db/migrate.mjs</code>)</td><td style="text-align:left">기적용 SQL SHA-256 불일치 0건</td><td style="text-align:left">매 배포</td></tr><tr><td style="text-align:left"><code>QG-05</code></td><td style="text-align:left">번들 예산</td><td style="text-align:left">프론트엔드 초기 청크 크기</td><td style="text-align:left">초기 진입 &lt; 150KB gzip, 화면 청크 &lt; 80KB</td><td style="text-align:left">매 릴리스</td></tr><tr><td style="text-align:left"><code>QG-06</code></td><td style="text-align:left">보안 전환</td><td style="text-align:left">운영 환경 보안 설정 (<code>SEC-CHK-01~05</code>)</td><td style="text-align:left"><code>quick-login</code> 404 차단, <code>AUTH_TOTP=required</code>, <code>TOTP_ENC_KEY</code> 분리, DB 방화벽, <code>audit_log</code> REVOKE</td><td style="text-align:left">운영 전환 전 필수</td></tr><tr><td style="text-align:left"><code>QG-07</code></td><td style="text-align:left">정기 보안</td><td style="text-align:left">의존성·이미지 CVE 스캔 (<code>pnpm audit</code> / <code>pip-audit</code>)</td><td style="text-align:left">High/Critical CVE 2주 내 패치</td><td style="text-align:left">월 1회</td></tr><tr><td style="text-align:left"><code>QG-08</code></td><td style="text-align:left">정기 DB</td><td style="text-align:left"><code>pg_stat_statements</code> / 미사용 인덱스 / 팽창 점검</td><td style="text-align:left">느린 쿼리 200ms 초과 원인 조치</td><td style="text-align:left">주 1회 / 월 1회</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub TDMS 재구축 프로젝트 · RQ-04-02 (v1.0)</span>
+      <span>작성 기준일: 2026-12-01 · 소스 및 현업 요건 통합 도출</span>
+    </div>
+  </div>
+</body>
+</html>
