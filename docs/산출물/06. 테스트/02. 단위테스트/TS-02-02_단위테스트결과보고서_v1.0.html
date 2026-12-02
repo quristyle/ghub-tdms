@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TS-02-02 단위 테스트 결과 보고서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">06. 테스트 표준 산출물</div>
+      </div>
+      <div class="doc-id">TS-02-02 · v1.0</div>
+    </div>
+    <h1>단위 테스트 결과 보고서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>TS-02-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>실행 일시 / 도구</strong></td><td style="text-align:left">2026-12-02 / Vitest v3.2.7 (<code>pnpm -r test</code>)</td></tr><tr><td style="text-align:left"><strong>종합 판정</strong></td><td style="text-align:left"><strong>합격 (29/29 파일, 254/254 케이스, 100.0% PASS)</strong></td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>06. 테스트 &gt; 02. 단위테스트</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 패키지별 단위 테스트 실행 통계</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">패키지</th><th style="text-align:right">테스트 파일 수</th><th style="text-align:right">총 테스트 수</th><th style="text-align:right">통과(PASS)</th><th style="text-align:right">실패(FAIL)</th><th style="text-align:right">소요 시간</th><th style="text-align:right">통과율</th></tr></thead><tbody><tr><td style="text-align:left"><code>@tdms/contracts</code></td><td style="text-align:right">5</td><td style="text-align:right">106</td><td style="text-align:right">106</td><td style="text-align:right">0</td><td style="text-align:right">0.94s</td><td style="text-align:right">100.0%</td></tr><tr><td style="text-align:left"><code>@tdms/api</code></td><td style="text-align:right">5</td><td style="text-align:right">39</td><td style="text-align:right">39</td><td style="text-align:right">0</td><td style="text-align:right">1.95s</td><td style="text-align:right">100.0%</td></tr><tr><td style="text-align:left"><code>@tdms/web</code></td><td style="text-align:right">19</td><td style="text-align:right">109</td><td style="text-align:right">109</td><td style="text-align:right">0</td><td style="text-align:right">5.40s</td><td style="text-align:right">100.0%</td></tr><tr><td style="text-align:left"><strong>합계</strong></td><td style="text-align:right"><strong>29</strong></td><td style="text-align:right"><strong>254</strong></td><td style="text-align:right"><strong>254</strong></td><td style="text-align:right"><strong>0</strong></td><td style="text-align:right"><strong>~8.3s</strong></td><td style="text-align:right"><strong>100.0%</strong></td></tr></tbody></table></div>
+<hr />
+<h2>2. 핵심 영역별 단위 검증 내용</h2>
+<ol><li>**도메인 계약 및 리비전 상태 머신 (<code>@tdms/contracts</code> — 106건)**:</li></ol>
+<ul><li><code>revision.test.ts</code> (28건): 승인 시 정수 Rev 증가, 반려 글자(<code>a/b/c</code>) 채번, 중복반출 A·B 동시 수정 분기, 전 반출 미도착 시 분기 승인 차단, 병합본 정식 승인 전 시나리오 검증.</li><li><code>importMatch.test.ts</code> (32건): 파일명 정규화, 리비전 꼬리(<code>rev_naming</code>), DWG·PDF 짝 폴더 인식, Zip 경로 이탈(<code>..</code>) 차단.</li><li><code>contracts.test.ts</code> (25건) · <code>cart.test.ts</code> (14건) · <code>browse.test.ts</code> (7건): <code>BoolParam</code> <code>&quot;false&quot;</code> 회귀 방지, 36리프 권한 트리 무결성, 반출대기함 계층 폴더 스키마, 감사 다중 필터 검증.</li></ul>
+<ol><li>**백엔드 보안·압축·그룹핑 (<code>@tdms/api</code> — 39건)**:</li></ol>
+<ul><li><code>password.test.ts</code> (3건) · <code>totp.test.ts</code> (5건): Scrypt 해싱/검증, RFC 6238 TOTP 생성·검증·시간 창·AES-256-GCM 암복호화.</li><li><code>zip.test.ts</code> (11건) · <code>zipPlan.test.ts</code> (11건): Zip Bomb(비정상 압축률) 목록 단계 거부, 상위 경로 이탈 차단, 짝 폴더 자동 묶기 계획.</li><li><code>grouping.test.ts</code> (9건): MDB 동일 폴더+자료명 원본/사본 1건 자동 통합 및 대표 ID 고정.</li></ul>
+<ol><li>**프론트엔드 권한·그리드·격리·UX (<code>@tdms/web</code> — 109건)**:</li></ol>
+<ul><li><code>permissions.test.ts</code> (13건) · <code>groupMenuPermissions.test.ts</code> (5건) · <code>users.test.ts</code> (15건): 36리프+메뉴 C/R/U/D 버튼 활성 제어, 그룹/소속 탭 및 D&amp;D 소속 이동.</li><li><code>gridSort.test.ts</code> (16건) · <code>CartModalTree.test.ts</code> (5건) · <code>cartUserIsolation.test.ts</code> (2건): 3단계 그리드 정렬, 반출대기함 폴더 트리·D&amp;D·사용자 격리.</li><li><code>api.test.ts</code> (8건) · <code>NavSidebar.test.ts</code> (7건) · <code>theme.test.ts</code> (6건) · <code>toast.test.ts</code> (6건) · <code>tdbDetail.test.ts</code> (4건) · <code>router.test.ts</code> (4건) 등 전수 통과.</li></ul>
+<hr />
+<h2>3. 지속적 회귀 방지 (CI 연동)</h2>
+<p><code>.github/workflows/deploy.yml</code>의 1단계 <code>verify</code> 잡에서 모든 <code>main</code> 푸시마다 <code>pnpm -r typecheck</code> + <code>pnpm -r test</code> + <code>pnpm -r build</code>가 자동 실행되며, 1건이라도 실패 시 Docker 이미지 빌드 및 배포 단계가 즉시 차단된다.</p>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>TS-02-02 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

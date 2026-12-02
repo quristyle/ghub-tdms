@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TS-06-01 결함(Defect) 등록 및 조치 관리대장 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">06. 테스트 표준 산출물</div>
+      </div>
+      <div class="doc-id">TS-06-01 · v1.0</div>
+    </div>
+    <h1>결함(Defect) 등록 및 조치 관리대장</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>TS-06-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>집계 현황</strong></td><td style="text-align:left">총 <strong>16건 등록 / 16건 조치 완료 / 0건 미결 (조치율 100.0%)</strong></td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>06. 테스트 &gt; 06. 결함관리</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 결함 등록 및 조치 전수 대장 (실제 발견·조치 16건)</h2>
+<div class="table-wrap"><table class="data-table dense"><thead><tr><th style="text-align:left">결함 ID</th><th style="text-align:left">발견일</th><th style="text-align:left">단계</th><th style="text-align:center">심각도</th><th style="text-align:left">영역</th><th style="text-align:left">결함 증상 및 재현 절차</th><th style="text-align:left">근본 원인</th><th style="text-align:left">조치 내용 및 회귀 방지</th><th style="text-align:left">조치일</th><th style="text-align:center">상태</th></tr></thead><tbody><tr><td style="text-align:left"><code>DEF-001</code></td><td style="text-align:left">2026-10-25</td><td style="text-align:left">성능</td><td style="text-align:center">높음</td><td style="text-align:left">DB</td><td style="text-align:left">52,000건 목록 1페이지 조회가 51ms(Seq Scan) 소요</td><td style="text-align:left"><code>ix_documents_browse</code> 선두가 <code>folder_id</code>여서 <code>ANY</code> 다중 폴더 정렬 미사용</td><td style="text-align:left"><code>0008_browse_index_fix.sql</code> 정렬키 선두 짝 인덱스 추가 (<code>51ms → 0.2ms</code>)</td><td style="text-align:left">2026-10-25</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>DEF-002</code></td><td style="text-align:left">2026-10-25</td><td style="text-align:left">단위/통합</td><td style="text-align:center">높음</td><td style="text-align:left">계약</td><td style="text-align:left"><code>include_isometric=false</code> 전달 시 Isometric 필터가 켜져 63% 숨김 무력화</td><td style="text-align:left"><code>z.coerce.boolean()</code>이 비어있지 않은 문자열 <code>&quot;false&quot;</code>를 <code>true</code> 변환</td><td style="text-align:left">전용 <code>BoolParam</code> 파서 구현 + <code>contracts.test.ts</code> 회귀 테스트 4건 추가</td><td style="text-align:left">2026-10-25</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>DEF-003</code></td><td style="text-align:left">2026-10-25</td><td style="text-align:left">통합</td><td style="text-align:center">중간</td><td style="text-align:left">인증</td><td style="text-align:left">최초 비밀번호 변경 &#x27;미루기&#x27; 후 새로고침 시 변경 화면 재노출</td><td style="text-align:left">미루기 상태를 프론트 메모리에만 저장</td><td style="text-align:left"><code>0009_session_password_defer.sql</code>로 서버 세션 컬럼 이관</td><td style="text-align:left">2026-10-25</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>DEF-004</code></td><td style="text-align:left">2026-10-25</td><td style="text-align:left">통합</td><td style="text-align:center">치명</td><td style="text-align:left">API/저장</td><td style="text-align:left">모든 멀티파트 파일 업로드가 0바이트로 저장·중복제거됨</td><td style="text-align:left"><code>part.file.once(&#x27;data&#x27;)</code>가 스트림을 flowing 전환해 <code>pipeline()</code> 전 청크 소실</td><td style="text-align:left"><code>core/blob.ts</code> 단일 <code>Transform</code> 파이프라인 통합 + 0바이트 거부 회귀 테스트</td><td style="text-align:left">2026-10-25</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>DEF-005</code></td><td style="text-align:left">2026-10-25</td><td style="text-align:left">통합</td><td style="text-align:center">중간</td><td style="text-align:left">TDB반입</td><td style="text-align:left">검수대기 목록 업체명 칸에 <code>&quot;Rev05&quot;</code>가 노출됨</td><td style="text-align:left"><code>coalesce(v.name, fl.vendor_labeled_rev)</code> 오작성</td><td style="text-align:left"><code>0011_file_vendor_name.sql</code>에 반입 시점 업체명 전용 컬럼 추가</td><td style="text-align:left">2026-10-25</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>DEF-006</code></td><td style="text-align:left">2026-10-25</td><td style="text-align:left">통합</td><td style="text-align:center">높음</td><td style="text-align:left">API</td><td style="text-align:left">입력 검증 오류(400)가 HTTP 500 내부 오류로 반환됨</td><td style="text-align:left">Fastify <code>FST_ERR_VALIDATION</code>을 오류 처리기에서 미분기</td><td style="text-align:left">전역 오류 처리기에 <code>FST_ERR_VALIDATION</code>·4xx·413·415 명시적 매핑</td><td style="text-align:left">2026-10-25</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>DEF-007</code></td><td style="text-align:left">2026-10-25</td><td style="text-align:left">통합</td><td style="text-align:center">높음</td><td style="text-align:left">보관함</td><td style="text-align:left">폴더째 삭제한 묶음 복구 시 충돌 오류로 복구 불가</td><td style="text-align:left"><code>restoreTargetAlive</code>가 동일 묶음 폴더까지 장애물로 판정</td><td style="text-align:left">동일 <code>archive_batch_id</code> 폴더를 충돌 검사에서 제외</td><td style="text-align:left">2026-10-25</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>DEF-008</code></td><td style="text-align:left">2026-10-25</td><td style="text-align:left">통합</td><td style="text-align:center">높음</td><td style="text-align:left">DB/반출</td><td style="text-align:left">삭제 보관함 완전삭제 시 반출 기록 FK 제약으로 삭제 불가 또는 이력 소실</td><td style="text-align:left"><code>distributions.document_id NOT NULL</code> FK 제약</td><td style="text-align:left"><code>0013_distribution_snapshot.sql</code> <code>document_label</code> 스냅샷 추가, 완전삭제 시 FK NULL</td><td style="text-align:left">2026-10-25</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>DEF-009</code></td><td style="text-align:left">2026-10-25</td><td style="text-align:left">성능</td><td style="text-align:center">중간</td><td style="text-align:left">Web번들</td><td style="text-align:left">반출이력 화면 청크가 34.8KB gzip(타 화면 7배) 비대화</td><td style="text-align:left"><code>@tdms/contracts</code> 런타임 라벨 import로 Zod 전체 번들 유입</td><td style="text-align:left"><code>web/src/lib/labels.ts</code> 분리 및 <code>import type</code> 규약화 (<code>34.8KB → 4.84KB</code>)</td><td style="text-align:left">2026-10-25</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>DEF-010</code></td><td style="text-align:left">2026-10-25</td><td style="text-align:left">통합</td><td style="text-align:center">높음</td><td style="text-align:left">MDB</td><td style="text-align:left">MDB 자료 수정 및 Tag 이력 적용 시 HTTP 500 발생</td><td style="text-align:left"><code>INSERT ... SELECT $1</code>에서 PG가 <code>$1</code>을 <code>text</code>로 추론해 <code>bigint</code> 불일치</td><td style="text-align:left"><code>$1::bigint</code> 명시적 타입 캐스트 적용 및 SQL 규약 추가</td><td style="text-align:left">2026-10-25</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>DEF-011</code></td><td style="text-align:left">2026-10-25</td><td style="text-align:left">통합</td><td style="text-align:center">높음</td><td style="text-align:left">인프라/캐시</td><td style="text-align:left">DB 유휴 <code>LISTEN</code> 연결 단절 후 권한 변경 캐시 무효화 중단</td><td style="text-align:left"><code>pg</code> 드라이버가 유휴 단절 시 <code>error</code> 대신 <code>end</code> 이벤트 발행</td><td style="text-align:left"><code>end</code> 리스너 + TCP keepalive + 30초 핑 재연결(7초 복구 검증)</td><td style="text-align:left">2026-10-25</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>DEF-012</code></td><td style="text-align:left">2026-11-23</td><td style="text-align:left">UI</td><td style="text-align:center">낮음</td><td style="text-align:left">Web</td><td style="text-align:left">모바일·날짜 입력란 브라우저 기본 화살표/스피너 겹침 및 마이페이지 탭 잘림</td><td style="text-align:left">브라우저 native indicator 및 컨테이너 높이 미고정</td><td style="text-align:left">커스텀 캘린더 아이콘 정리(<code>5809369</code>, <code>902ccc3</code>) 및 컨테이너 높이 고정(<code>dddf849</code>)</td><td style="text-align:left">2026-11-25</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>DEF-013</code></td><td style="text-align:left">2026-11-25</td><td style="text-align:left">기능</td><td style="text-align:center">중간</td><td style="text-align:left">MDB정렬</td><td style="text-align:left">그리드 전체 정렬 확장 후 MDB 공사 컬럼 정렬 오류 발생</td><td style="text-align:left">MDB 정렬 키 매핑 누락</td><td style="text-align:left">정렬 키 매핑 수정 및 <code>gridSort.test.ts</code> 16건 추가(<code>e13b7a3</code>)</td><td style="text-align:left">2026-11-25</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>DEF-014</code></td><td style="text-align:left">2026-11-25</td><td style="text-align:left">보안</td><td style="text-align:center">높음</td><td style="text-align:left">반출대기함</td><td style="text-align:left">동일 브라우저에서 사용자 전환 시 이전 사용자의 반출대기함 캐시 잔존</td><td style="text-align:left">사용자별 격리 미흡 및 로그아웃 시 캐시 미초기화</td><td style="text-align:left"><code>0029_user_cart_folders</code> 격리 + 세션 전환 캐시 초기화 + <code>cartUserIsolation.test.ts</code>(<code>43cd3d9</code>)</td><td style="text-align:left">2026-11-25</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>DEF-015</code></td><td style="text-align:left">2026-11-26</td><td style="text-align:left">UX</td><td style="text-align:center">낮음</td><td style="text-align:left">인증</td><td style="text-align:left">로그아웃 직후 로그인 정보 확인(재인증) 모달이 순간 노출됨</td><td style="text-align:left">로그아웃 중 잔여 요청의 401 응답이 재인증 인터셉터 트리거</td><td style="text-align:left">로그아웃 상태 플래그 처리 및 <code>logout.test.ts</code> 회귀 테스트 추가(<code>5746415</code>)</td><td style="text-align:left">2026-11-26</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>DEF-016</code></td><td style="text-align:left">2026-11-26</td><td style="text-align:left">UI</td><td style="text-align:center">낮음</td><td style="text-align:left">Web</td><td style="text-align:left">다크모드 반출대기함 선택 폴더 가독성 저하 및 <code>DataTable</code> 슬롯 flex 충돌</td><td style="text-align:left">다크모드 토큰 대비 부족 및 슬롯 <code>display:flex</code> 덮어쓰기</td><td style="text-align:left">다크모드 대비 개선(<code>19ede8b</code>) 및 <code>DataTable</code> 슬롯 스타일 수정(<code>19c85aa</code>)</td><td style="text-align:left">2026-11-26</td><td style="text-align:center">완료</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>TS-06-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

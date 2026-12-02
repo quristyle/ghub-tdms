@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PM-05-02 이슈(Issue) 및 변경요청(CR) 관리대장 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">01. 프로젝트관리 표준 산출물</div>
+      </div>
+      <div class="doc-id">PM-05-02 · v1.0</div>
+    </div>
+    <h1>이슈(Issue) 및 변경요청(CR) 관리대장</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>PM-05-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>집계 현황</strong></td><td style="text-align:left">이슈 10건 (해결 8 · 진행중 2) / 변경요청(CR) 6건 (승인·반영 6 · 미결 0)</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>01. 프로젝트관리 &gt; 05. 위험및이슈관리</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 프로젝트 이슈(Issue) 관리대장</h2>
+<div class="table-wrap"><table class="data-table dense"><thead><tr><th style="text-align:left">이슈 ID</th><th style="text-align:left">등록일</th><th style="text-align:left">분류</th><th style="text-align:center">심각도</th><th style="text-align:left">이슈 내용</th><th style="text-align:left">원인 분석</th><th style="text-align:left">조치 내용 / 대응 방안</th><th style="text-align:left">담당</th><th style="text-align:left">완료일</th><th style="text-align:left">상태</th></tr></thead><tbody><tr><td style="text-align:left"><code>ISS-01</code></td><td style="text-align:left">2026-10-25</td><td style="text-align:left">성능</td><td style="text-align:center">높음</td><td style="text-align:left">52,000건 목록 1페이지 조회가 51ms(Seq Scan) 소요</td><td style="text-align:left"><code>ix_documents_browse</code> 선두가 <code>folder_id</code>여서 다중 폴더 <code>ANY</code> 조건 시 정렬 인덱스 미사용</td><td style="text-align:left">정렬키 선두 짝 인덱스(<code>0008_browse_index_fix.sql</code>) 추가 → <code>51ms → 0.2ms</code></td><td style="text-align:left">DB 리드</td><td style="text-align:left">2026-10-25</td><td style="text-align:left">해결</td></tr><tr><td style="text-align:left"><code>ISS-02</code></td><td style="text-align:left">2026-10-25</td><td style="text-align:left">데이터</td><td style="text-align:center">치명</td><td style="text-align:left">업로드 파일이 0바이트로 저장되는 현상 발생</td><td style="text-align:left">매직바이트 검사 <code>once(&#x27;data&#x27;)</code>가 스트림을 flowing 모드로 전환해 청크 소비</td><td style="text-align:left">단일 Transform 파이프라인(<code>core/blob.ts</code>)으로 통합, 0바이트 회귀 테스트 추가</td><td style="text-align:left">BE 리드</td><td style="text-align:left">2026-10-25</td><td style="text-align:left">해결</td></tr><tr><td style="text-align:left"><code>ISS-03</code></td><td style="text-align:left">2026-10-25</td><td style="text-align:left">기능</td><td style="text-align:center">높음</td><td style="text-align:left"><code>z.coerce.boolean()</code>이 <code>&quot;false&quot;</code>를 <code>true</code>로 해석해 Isometric 토글 무력화</td><td style="text-align:left">Zod 기본 boolean 강제 변환이 비어있지 않은 문자열을 true 처리</td><td style="text-align:left">전용 <code>BoolParam</code> 파서 구현 및 단위 테스트 4건 추가</td><td style="text-align:left">AA</td><td style="text-align:left">2026-10-25</td><td style="text-align:left">해결</td></tr><tr><td style="text-align:left"><code>ISS-04</code></td><td style="text-align:left">2026-10-25</td><td style="text-align:left">번들</td><td style="text-align:center">중간</td><td style="text-align:left">반출이력 화면 청크가 34.8KB gzip으로 타 화면의 7배 비대화</td><td style="text-align:left"><code>@tdms/contracts</code>에서 런타임 라벨 상수를 import하며 Zod 전체가 번들 유입</td><td style="text-align:left">라벨 맵을 <code>web/src/lib/labels.ts</code>로 분리, <code>import type</code> 규칙 제정 → <code>4.84KB</code></td><td style="text-align:left">FE 리드</td><td style="text-align:left">2026-10-25</td><td style="text-align:left">해결</td></tr><tr><td style="text-align:left"><code>ISS-05</code></td><td style="text-align:left">2026-10-25</td><td style="text-align:left">인프라</td><td style="text-align:center">높음</td><td style="text-align:left">PostgreSQL <code>LISTEN</code> 유휴 연결 단절 시 권한 캐시 무효화 미동작</td><td style="text-align:left"><code>pg</code> 드라이버가 유휴 단절 시 <code>error</code>가 아닌 <code>end</code> 이벤트 발생</td><td style="text-align:left"><code>end</code> 리스너 + keepalive + 30초 핑 재연결 구현(7초 복구 검증)</td><td style="text-align:left">BE 리드</td><td style="text-align:left">2026-10-25</td><td style="text-align:left">해결</td></tr><tr><td style="text-align:left"><code>ISS-06</code></td><td style="text-align:left">2026-10-25</td><td style="text-align:left">데이터</td><td style="text-align:center">높음</td><td style="text-align:left">완전 삭제(<code>D-38</code>)와 반출 기록 보존 간 FK 충돌</td><td style="text-align:left"><code>distributions.document_id NOT NULL</code> 외래키 제약</td><td style="text-align:left"><code>document_label</code> 스냅샷 컬럼 추가(<code>0013</code>) 후 완전삭제 시 FK만 NULL 해제</td><td style="text-align:left">DB 리드</td><td style="text-align:left">2026-10-25</td><td style="text-align:left">해결</td></tr><tr><td style="text-align:left"><code>ISS-07</code></td><td style="text-align:left">2026-11-25</td><td style="text-align:left">보안</td><td style="text-align:center">높음</td><td style="text-align:left">반출대기함이 동일 브라우저 세션 전환 시 타 사용자 캐시 잔존</td><td style="text-align:left">클라이언트 상태 초기화 누락 및 서버 격리 보강 필요</td><td style="text-align:left">사용자별 DB 테이블(<code>user_cart_folders</code>) 완전 격리 및 세션 전환 시 캐시 초기화(<code>43cd3d9</code>)</td><td style="text-align:left">BE/FE</td><td style="text-align:left">2026-11-25</td><td style="text-align:left">해결</td></tr><tr><td style="text-align:left"><code>ISS-08</code></td><td style="text-align:left">2026-11-25</td><td style="text-align:left">기능</td><td style="text-align:center">중간</td><td style="text-align:left">폴더 반출 시 5,000건 제한으로 대규모 폴더 일괄 반출 불가</td><td style="text-align:left">초기 API 스키마 상한값 5,000 고정</td><td style="text-align:left">상한 제한 제거(<code>3f82b21</code>) 및 워커 비동기 Zip 압축 전환</td><td style="text-align:left">BE 리드</td><td style="text-align:left">2026-11-25</td><td style="text-align:left">해결</td></tr><tr><td style="text-align:left"><code>ISS-09</code></td><td style="text-align:left">2026-11-24</td><td style="text-align:left">데이터</td><td style="text-align:center">높음</td><td style="text-align:left">기존 As-Is DB 덤프 및 6.5GB 파일 원본 1차 수령 대기</td><td style="text-align:left">사내 반출 승인 및 백업 추출 일정 조율 중</td><td style="text-align:left">12/08 수령 목표 추적, 12/11 리허설 일정 연계 관리</td><td style="text-align:left">발주 PM / CM</td><td style="text-align:left">2026-12-08(예정)</td><td style="text-align:left">진행중</td></tr><tr><td style="text-align:left"><code>ISS-10</code></td><td style="text-align:left">2026-12-01</td><td style="text-align:left">보안</td><td style="text-align:center">높음</td><td style="text-align:left">운영 전환 전 <code>quick-login</code> 비활성화 및 <code>AUTH_TOTP=required</code> 확인 필요</td><td style="text-align:left">개발·시연 편의를 위해 임시 활성화된 기능</td><td style="text-align:left">컷오버 체크리스트(<code>DP-01-02</code>) 필수 게이트 등록, 전환 시 비활성화 검증</td><td style="text-align:left">인프라 / AA</td><td style="text-align:left">2027-01-11(예정)</td><td style="text-align:left">진행중</td></tr></tbody></table></div>
+<hr />
+<h2>2. 변경요청(CR: Change Request) 관리대장</h2>
+<div class="table-wrap"><table class="data-table dense"><thead><tr><th style="text-align:left">CR ID</th><th style="text-align:left">요청일</th><th style="text-align:left">요청자</th><th style="text-align:left">변경 제목</th><th style="text-align:left">변경 내용 및 사유</th><th style="text-align:left">영향 분석 (일정/비용/범위)</th><th style="text-align:right">승인 결과</th><th style="text-align:left">반영 커밋 / 마이그레이션</th><th style="text-align:left">상태</th></tr></thead><tbody><tr><td style="text-align:left"><code>CR-01</code></td><td style="text-align:left">2026-11-15</td><td style="text-align:left">발주 IT/보안</td><td style="text-align:left">TOTP 2차 인증(MFA) 추가</td><td style="text-align:left">Microsoft Authenticator 6자리 코드 등록·검증·관리자 초기화 추가</td><td style="text-align:left">일정 영향 없음(선행 반영), 보안성 대폭 향상</td><td style="text-align:right">승인</td><td style="text-align:left"><code>0025_totp_mfa.sql</code></td><td style="text-align:left">반영완료</td></tr><tr><td style="text-align:left"><code>CR-02</code></td><td style="text-align:left">2026-11-23</td><td style="text-align:left">현업 CM</td><td style="text-align:left">마이페이지 및 레이아웃 개인화</td><td style="text-align:left">개인정보·비번·사이드바 고정·내비게이션 레이아웃·로그아웃 통합 화면 신설</td><td style="text-align:left">일정 영향 없음, 사용자 편의성 향상</td><td style="text-align:right">승인</td><td style="text-align:left"><code>0026</code>, <code>0027</code>, <code>8300cc0</code>, <code>48699e2</code></td><td style="text-align:left">반영완료</td></tr><tr><td style="text-align:left"><code>CR-03</code></td><td style="text-align:left">2026-11-24</td><td style="text-align:left">현업 CM</td><td style="text-align:left">모바일 도면 전체화면 뷰어 지원</td><td style="text-align:left">모바일 환경 TDB 미리보기 전체화면·확대/축소·뒤로가기 닫기 추가</td><td style="text-align:left">일정 영향 없음, 현장 활용성 증대</td><td style="text-align:right">승인</td><td style="text-align:left"><code>000b6e3</code></td><td style="text-align:left">반영완료</td></tr><tr><td style="text-align:left"><code>CR-04</code></td><td style="text-align:left">2026-11-24</td><td style="text-align:left">현업 CM</td><td style="text-align:left">그룹별 메뉴 C/R/U/D 권한 관리</td><td style="text-align:left">기존 36리프 외 메뉴별 C/R/U/D 권한 UI 및 화면 버튼 활성 제어(<code>v-permission</code>)</td><td style="text-align:left">일정 영향 없음, 권한 정밀도 향상</td><td style="text-align:right">승인</td><td style="text-align:left"><code>0028</code>, <code>0030</code>, <code>0031</code>, <code>0c3edda</code></td><td style="text-align:left">반영완료</td></tr><tr><td style="text-align:left"><code>CR-05</code></td><td style="text-align:left">2026-11-25</td><td style="text-align:left">현업 CM</td><td style="text-align:left">전 화면 그리드 3단계 정렬 및 토스트</td><td style="text-align:left">전 그리드 컬럼 오름/내림/초기화 정렬 아이콘 및 전역 토스트 알림 전환</td><td style="text-align:left">일정 영향 없음, UI 일관성 확보</td><td style="text-align:right">승인</td><td style="text-align:left"><code>e13b7a3</code>, <code>7f6b220</code></td><td style="text-align:left">반영완료</td></tr><tr><td style="text-align:left"><code>CR-06</code></td><td style="text-align:left">2026-11-26</td><td style="text-align:left">현업 CM</td><td style="text-align:left">반출대기함 계층 폴더 트리 및 다운로드 화면</td><td style="text-align:left">개인 폴더 트리·드래그앤드롭 이동, 비동기 Zip 압축 및 <code>/export-downloads</code> 추가</td><td style="text-align:left">일정 영향 없음, 대량 반출 업무 효율화</td><td style="text-align:right">승인</td><td style="text-align:left"><code>0029</code>, <code>0032</code>, <code>1a27634</code></td><td style="text-align:left">반영완료</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>PM-05-02 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

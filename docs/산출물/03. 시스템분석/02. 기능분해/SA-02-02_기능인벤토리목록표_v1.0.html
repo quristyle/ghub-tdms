@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SA-02-02 기능 인벤토리 목록표 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">03. 시스템분석 표준 산출물</div>
+      </div>
+      <div class="doc-id">SA-02-02 · v1.0</div>
+    </div>
+    <h1>기능 인벤토리 목록표</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>SA-02-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>집계 현황</strong></td><td style="text-align:left">화면 23종 · 공용 UI/모달 24종(모달 11종) · API 모듈 15개(211개 엔드포인트) · 워커 핸들러 4종</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>03. 시스템분석 &gt; 02. 기능분해</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 화면별 기능 인벤토리 (23개 화면)</h2>
+<div class="table-wrap"><table class="data-table dense"><thead><tr><th style="text-align:left">화면 ID</th><th style="text-align:left">화면명</th><th style="text-align:left">라우트</th><th style="text-align:left">Vue 파일</th><th style="text-align:left">대응 API 모듈</th><th style="text-align:left">주요 기능 요약</th><th style="text-align:left">매핑 FR</th><th style="text-align:left">구현 상태</th></tr></thead><tbody><tr><td style="text-align:left"><code>SCR-01</code></td><td style="text-align:left">로그인</td><td style="text-align:left"><code>/login</code></td><td style="text-align:left"><code>LoginPage.vue</code></td><td style="text-align:left"><code>auth</code></td><td style="text-align:left">ID/PW 로그인, TOTP 2FA QR 등록·검증, 개발용 그룹 빠른로그인</td><td style="text-align:left"><code>FR-001~002</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-02</code></td><td style="text-align:left">비밀번호 변경</td><td style="text-align:left"><code>/password</code></td><td style="text-align:left"><code>PasswordChangePage.vue</code></td><td style="text-align:left"><code>auth</code></td><td style="text-align:left">최초/임시 비밀번호 강제 변경, 세션 미루기(<code>0009</code>)</td><td style="text-align:left"><code>FR-003</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-03</code></td><td style="text-align:left">접근 불가 안내</td><td style="text-align:left"><code>/no-access</code></td><td style="text-align:left"><code>NoAccessPage.vue</code></td><td style="text-align:left">-</td><td style="text-align:left">미인가 화면 접근 시 안내 및 허용 화면 이동</td><td style="text-align:left"><code>FR-006</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-04</code></td><td style="text-align:left">TDB 조회</td><td style="text-align:left"><code>/</code></td><td style="text-align:left"><code>TdbListPage.vue</code></td><td style="text-align:left"><code>documents</code>, <code>folders</code>, <code>cart</code>, <code>distributions</code></td><td style="text-align:left">폴더 트리, Isometric 토글, 다조건 검색, 3단계 정렬, 반출대기함, 폐기보관함, 엑셀</td><td style="text-align:left"><code>FR-013~020</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-05</code></td><td style="text-align:left">TDB 자료 상세</td><td style="text-align:left"><code>/detail/:id</code></td><td style="text-align:left"><code>TdbDetailPage.vue</code></td><td style="text-align:left"><code>documents</code>, <code>files</code>, <code>favorites</code></td><td style="text-align:left">4탭(내용·미리보기·Rev이력·반출이력), 모바일 전체화면 뷰어, 비고 편집, 이전/다음</td><td style="text-align:left"><code>FR-021~024</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-06</code></td><td style="text-align:left">TDB 반입·검수</td><td style="text-align:left"><code>/import</code></td><td style="text-align:left"><code>TdbImportPage.vue</code></td><td style="text-align:left"><code>imports</code>, <code>jobs</code></td><td style="text-align:left">반입등록(Zip/선택/개별), 검수대기(비교·승인·반려), 확인필요(4대조치), 중복반출 병합</td><td style="text-align:left"><code>FR-037~046</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-07</code></td><td style="text-align:left">TDB 관리</td><td style="text-align:left"><code>/editor</code></td><td style="text-align:left"><code>TdbEditorPage.vue</code></td><td style="text-align:left"><code>editor</code>, <code>folders</code>, <code>archive</code></td><td style="text-align:left">폴더/자료 편집, Zip 업로드, 숨김폴더 보기, 짝폴더 병합, 삭제/폐기 보관함</td><td style="text-align:left"><code>FR-047~054</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-08</code></td><td style="text-align:left">TDB 반출이력</td><td style="text-align:left"><code>/distributions</code></td><td style="text-align:left"><code>TdbDistributionsPage.vue</code></td><td style="text-align:left"><code>distributions</code>, <code>catalog</code></td><td style="text-align:left">자료별/Zip별 조회, 8필드 검색, 미입고 현황, 반납/수정없이 반납, Zip 상세</td><td style="text-align:left"><code>FR-032~036</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-09</code></td><td style="text-align:left">반출자료 다운로드</td><td style="text-align:left"><code>/export-downloads</code></td><td style="text-align:left"><code>ExportDownloadsPage.vue</code></td><td style="text-align:left"><code>cart</code>, <code>jobs</code>, <code>files</code></td><td style="text-align:left">비동기 Zip 반출 작업 진행률(SSE) 및 완료 Zip 다운로드 이력</td><td style="text-align:left"><code>FR-029~031</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-10</code></td><td style="text-align:left">MDB 조회</td><td style="text-align:left"><code>/mdb</code></td><td style="text-align:left"><code>MdbListPage.vue</code></td><td style="text-align:left"><code>mdb</code>, <code>folders</code>, <code>jobs</code></td><td style="text-align:left">원본+사본 통합 조회, 자료명/폴더/Tag 자동완성, 5종 필터, 다운대기함</td><td style="text-align:left"><code>FR-055~059</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-11</code></td><td style="text-align:left">MDB 자료 상세</td><td style="text-align:left"><code>/mdb/:id</code></td><td style="text-align:left"><code>MdbDetailPage.vue</code></td><td style="text-align:left"><code>mdb</code>, <code>files</code>, <code>favorites</code></td><td style="text-align:left">2탭(자료내용·미리보기), Tag 목록, 폴더 경로, 원본/PDF 다운로드</td><td style="text-align:left"><code>FR-056~058</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-12</code></td><td style="text-align:left">MDB 관리</td><td style="text-align:left"><code>/mdb-editor</code></td><td style="text-align:left"><code>MdbEditorPage.vue</code></td><td style="text-align:left"><code>mdb</code>, <code>archive</code>, <code>folders</code></td><td style="text-align:left">폴더/자료 편집, 설비유형 일괄변경, 미분류 정리, 3종 기준목록, Tag 이력, 보관함 2종</td><td style="text-align:left"><code>FR-060~066</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-13</code></td><td style="text-align:left">시스템 로그</td><td style="text-align:left"><code>/audit</code></td><td style="text-align:left"><code>AuditPage.vue</code></td><td style="text-align:left"><code>admin</code></td><td style="text-align:left">6필드 검색, 상세 모달, 사용자 조회 권한 분리, 엑셀 내보내기</td><td style="text-align:left"><code>FR-072</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-14</code></td><td style="text-align:left">사용자 관리</td><td style="text-align:left"><code>/users</code></td><td style="text-align:left"><code>UsersPage.vue</code></td><td style="text-align:left"><code>admin</code>, <code>catalog</code></td><td style="text-align:left">그룹/소속 탭, 드래그앤드롭 그룹이동, 등록/상태변경/비번초기화/OTP 초기화</td><td style="text-align:left"><code>FR-073~074</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-15</code></td><td style="text-align:left">접속권한 관리</td><td style="text-align:left"><code>/permissions</code></td><td style="text-align:left"><code>PermissionsPage.vue</code></td><td style="text-align:left"><code>admin</code></td><td style="text-align:left">그룹/개인 36리프 권한 트리(cascade), 그룹 사용자 이동, 메뉴 C/R/U/D 연동</td><td style="text-align:left"><code>FR-075~077</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-16</code></td><td style="text-align:left">그룹 메뉴권한</td><td style="text-align:left"><code>/group-menu-permissions</code></td><td style="text-align:left"><code>GroupMenuPermissionsPage.vue</code></td><td style="text-align:left"><code>admin</code></td><td style="text-align:left">사용자 그룹별 메뉴 열람 및 C/R/U/D 일괄 권한 매트릭스 설정</td><td style="text-align:left"><code>FR-076</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-17</code></td><td style="text-align:left">메뉴 관리</td><td style="text-align:left"><code>/menus</code></td><td style="text-align:left"><code>MenusPage.vue</code></td><td style="text-align:left"><code>admin</code></td><td style="text-align:left">DB 기반 메뉴 추가·순서·카테고리·동적 라우트 경로 관리</td><td style="text-align:left"><code>FR-078</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-18</code></td><td style="text-align:left">공사·업체 관리</td><td style="text-align:left"><code>/catalog</code></td><td style="text-align:left"><code>CatalogPage.vue</code></td><td style="text-align:left"><code>catalog</code></td><td style="text-align:left">공사 마스터, 반출 업체, 소속 협력사 통합 CRUD</td><td style="text-align:left"><code>FR-079</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-19</code></td><td style="text-align:left">도면 스탬프 관리</td><td style="text-align:left"><code>/stamps</code></td><td style="text-align:left"><code>StampsPage.vue</code></td><td style="text-align:left"><code>stamps</code></td><td style="text-align:left">PDF.js 마크업 도장/표 스탬프 등록·순서·활성화 관리</td><td style="text-align:left"><code>FR-069</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-20</code></td><td style="text-align:left">백업 관리</td><td style="text-align:left"><code>/backup</code></td><td style="text-align:left"><code>BackupPage.vue</code></td><td style="text-align:left"><code>admin</code>, <code>jobs</code></td><td style="text-align:left">현재 상태 조회, 전체/증분 백업 생성(워커), 이력·다운로드·파일삭제·비고</td><td style="text-align:left"><code>FR-080~081</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-21</code></td><td style="text-align:left">마이페이지</td><td style="text-align:left"><code>/mypage</code></td><td style="text-align:left"><code>MyPage.vue</code></td><td style="text-align:left"><code>auth</code>, <code>admin</code></td><td style="text-align:left">프로필 조회, 비밀번호 변경, 내비게이션 레이아웃·사이드바 고정, 로그아웃</td><td style="text-align:left"><code>FR-008~009</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-22</code></td><td style="text-align:left">도움말</td><td style="text-align:left"><code>/help</code></td><td style="text-align:left"><code>HelpPage.vue</code></td><td style="text-align:left">-</td><td style="text-align:left">핵심 업무 규칙 4종, 화면별 안내, 권한 동작 원리, FAQ</td><td style="text-align:left"><code>FR-011</code></td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>SCR-23</code></td><td style="text-align:left">동적/예비 페이지</td><td style="text-align:left"><code>/dynamic/*</code></td><td style="text-align:left"><code>PlaceholderPage.vue</code></td><td style="text-align:left">-</td><td style="text-align:left">동적 메뉴 신규 경로 등록 시 폴백 화면</td><td style="text-align:left"><code>FR-078</code></td><td style="text-align:left">완료</td></tr></tbody></table></div>
+<hr />
+<h2>2. 백엔드 API 모듈 및 워커 핸들러 인벤토리</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">모듈명</th><th style="text-align:left">위치</th><th style="text-align:left">역할</th><th style="text-align:left">주요 엔드포인트 / 핸들러 영역</th><th style="text-align:left">연계 테이블</th></tr></thead><tbody><tr><td style="text-align:left"><code>auth</code></td><td style="text-align:left"><code>packages/api/src/modules/auth</code></td><td style="text-align:left">인증·세션·TOTP MFA·내 정보</td><td style="text-align:left"><code>/auth/login</code>, <code>/auth/totp/*</code>, <code>/auth/me</code>, <code>/auth/password</code>, <code>/auth/logout</code>, <code>/auth/quick-login</code></td><td style="text-align:left"><code>users</code>, <code>sessions</code>, <code>login_challenges</code></td></tr><tr><td style="text-align:left"><code>folders</code></td><td style="text-align:left"><code>packages/api/src/modules/folders</code></td><td style="text-align:left"><code>ltree</code> 폴더 트리 조회·생성·이동</td><td style="text-align:left"><code>/folders</code>, <code>/folders/:id/*</code></td><td style="text-align:left"><code>folders</code></td></tr><tr><td style="text-align:left"><code>documents</code></td><td style="text-align:left"><code>packages/api/src/modules/documents</code></td><td style="text-align:left">TDB 목록·상세·이력·최근수정·엑셀</td><td style="text-align:left"><code>/documents</code>, <code>/documents/:id</code>, <code>/documents/:id/revisions</code>, <code>/documents/notices</code></td><td style="text-align:left"><code>documents</code>, <code>files</code>, <code>distributions</code></td></tr><tr><td style="text-align:left"><code>files</code></td><td style="text-align:left"><code>packages/api/src/modules/files</code></td><td style="text-align:left">Blob 다운로드·미리보기 스트리밍·직송</td><td style="text-align:left"><code>/files/:id/download</code>, <code>/files/:id/preview</code>, <code>/files/:id/rendition</code></td><td style="text-align:left"><code>files</code>, <code>blobs</code>, <code>preview_renditions</code></td></tr><tr><td style="text-align:left"><code>cart</code></td><td style="text-align:left"><code>packages/api/src/modules/cart</code></td><td style="text-align:left">사용자별 반출대기함·계층 폴더·비동기 Zip</td><td style="text-align:left"><code>/cart</code>, <code>/cart/folders</code>, <code>/cart/export-zip</code>, <code>/cart/exports</code></td><td style="text-align:left"><code>user_cart_folders</code>, <code>user_cart_items</code>, <code>jobs</code></td></tr><tr><td style="text-align:left"><code>distributions</code></td><td style="text-align:left"><code>packages/api/src/modules/distributions</code></td><td style="text-align:left">반출 실행·자료별/Zip별 이력·미입고·반납</td><td style="text-align:left"><code>/distributions</code>, <code>/distributions/zips</code>, <code>/distributions/unreturned</code>, <code>/distributions/:id/return</code></td><td style="text-align:left"><code>distributions</code>, <code>projects</code>, <code>vendors</code></td></tr><tr><td style="text-align:left"><code>imports</code></td><td style="text-align:left"><code>packages/api/src/modules/imports</code></td><td style="text-align:left">반입 등록·11종 진단·검수 승인/반려·병합</td><td style="text-align:left"><code>/imports/upload</code>, <code>/imports/zip</code>, <code>/imports/pending</code>, <code>/imports/issues</code>, <code>/imports/merge</code></td><td style="text-align:left"><code>files</code>, <code>import_issues</code>, <code>documents</code></td></tr><tr><td style="text-align:left"><code>editor</code></td><td style="text-align:left"><code>packages/api/src/modules/editor</code></td><td style="text-align:left">TDB 관리 편집·Zip 등록·짝폴더 병합</td><td style="text-align:left"><code>/editor/folders</code>, <code>/editor/documents</code>, <code>/editor/zip-register</code>, <code>/editor/pair-merge</code>, <code>/editor/trash</code></td><td style="text-align:left"><code>documents</code>, <code>files</code>, <code>folders</code>, <code>archive_batches</code></td></tr><tr><td style="text-align:left"><code>archive</code></td><td style="text-align:left"><code>packages/api/src/modules/archive</code></td><td style="text-align:left">TDB·MDB 공용 보관함(복구/완전삭제)</td><td style="text-align:left">내부 공용 서비스(<code>editor</code>/<code>mdb</code> 공유)</td><td style="text-align:left"><code>archive_batches</code>, <code>documents</code>, <code>mdb_files</code></td></tr><tr><td style="text-align:left"><code>mdb</code></td><td style="text-align:left"><code>packages/api/src/modules/mdb</code></td><td style="text-align:left">MDB 조회·관리·짝병합·기준목록·Tag 이력</td><td style="text-align:left"><code>/mdb</code>, <code>/mdb-editor/*</code>, <code>/mdb/tag-history/*</code>, <code>/mdb/type-lists/*</code></td><td style="text-align:left"><code>mdb_files</code>, <code>mdb_file_tags</code>, <code>mdb_tag_history</code>, <code>equipment_types</code></td></tr><tr><td style="text-align:left"><code>favorites</code></td><td style="text-align:left"><code>packages/api/src/modules/favorites</code></td><td style="text-align:left">PDF.js 마크업 즐겨찾기 보관함</td><td style="text-align:left"><code>/favorites</code>, <code>/favorites/:id</code></td><td style="text-align:left"><code>user_favorites</code></td></tr><tr><td style="text-align:left"><code>stamps</code></td><td style="text-align:left"><code>packages/api/src/modules/stamps</code></td><td style="text-align:left">도면 마크업 스탬프 관리</td><td style="text-align:left"><code>/stamps</code>, <code>/stamps/:id</code></td><td style="text-align:left"><code>stamps</code></td></tr><tr><td style="text-align:left"><code>catalog</code></td><td style="text-align:left"><code>packages/api/src/modules/catalog</code></td><td style="text-align:left">공사·반출업체·협력사 마스터</td><td style="text-align:left"><code>/catalog/projects</code>, <code>/catalog/vendors</code>, <code>/catalog/partners</code></td><td style="text-align:left"><code>projects</code>, <code>vendors</code>, <code>partner_companies</code></td></tr><tr><td style="text-align:left"><code>jobs</code></td><td style="text-align:left"><code>packages/api/src/modules/jobs</code></td><td style="text-align:left">비동기 작업 큐·SSE 진행률·결과 받기</td><td style="text-align:left"><code>/jobs</code>, <code>/jobs/:id/stream</code>, <code>/jobs/:id/download</code></td><td style="text-align:left"><code>jobs</code></td></tr><tr><td style="text-align:left"><code>admin</code></td><td style="text-align:left"><code>packages/api/src/modules/admin</code></td><td style="text-align:left">사용자·그룹·권한·메뉴·감사·백업</td><td style="text-align:left"><code>/users</code>, <code>/groups</code>, <code>/menus</code>, <code>/group-menu-permissions</code>, <code>/audit</code>, <code>/backup</code></td><td style="text-align:left"><code>users</code>, <code>groups</code>, <code>group_permissions</code>, <code>menus</code>, <code>audit_log</code>, <code>backup_runs</code></td></tr><tr><td style="text-align:left"><code>worker</code></td><td style="text-align:left"><code>packages/worker/tdms_worker/handlers</code></td><td style="text-align:left">비동기 변환·압축·엑셀·백업 워커</td><td style="text-align:left"><code>preview.py</code>(DWG/오피스), <code>zipbuild.py</code>, <code>excel.py</code>, <code>backup.py</code></td><td style="text-align:left"><code>jobs</code>, <code>blobs</code>, <code>preview_renditions</code>, <code>backup_runs</code></td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>SA-02-02 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

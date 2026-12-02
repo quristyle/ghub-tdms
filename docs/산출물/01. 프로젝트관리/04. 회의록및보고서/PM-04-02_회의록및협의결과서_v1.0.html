@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PM-04-02 회의록 및 협의 결과서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">01. 프로젝트관리 표준 산출물</div>
+      </div>
+      <div class="doc-id">PM-04-02 · v1.0</div>
+    </div>
+    <h1>회의록 및 협의 결과서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>PM-04-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>수록 범위</strong></td><td style="text-align:left">회의록 #01 (착수보고회 Kick-off) ~ 회의록 #03 (설계·산출물·이관 준비 협의)</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>01. 프로젝트관리 &gt; 04. 회의록및보고서</code></td></tr></tbody></table></div>
+<hr />
+<h2>회의록 #01 — 프로젝트 착수보고회 (Kick-off Meeting)</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>일시 / 장소</strong></td><td style="text-align:left">2026-11-24(화) 11:00 ~ 11:40 / G.Hub 정비동 회의실</td></tr><tr><td style="text-align:left"><strong>참석자</strong></td><td style="text-align:left">발주사(지허브 설비기술팀 발주 PM, 현업 CM 담당자), 수행사(진네트웍스 수행 PM, 아키텍트, 프론트엔드 리드)</td></tr><tr><td style="text-align:left"><strong>발표 자료</strong></td><td style="text-align:left"><code>docs/발표자료/TDMS_Kickoff_20261124.html</code></td></tr></tbody></table></div>
+<h3>주요 논의 및 협의 결과</h3>
+<ol><li><strong>현황 진단 공감</strong>: 기존 시스템은 순수 조회(12%)가 아닌 파일 상태 전이·워크플로 엔진(88%)이며, 문자열 폴더·경로 결합 파일 저장·동기 장시간 작업의 3대 구조적 한계와 보안 25건을 재구축으로 해소하는 방향에 합의.</li><li><strong>선행 구축 시연 확인</strong>: 8단계 중 7단계 완료, 52,000건 기준 목록 <code>0.07ms</code>·폴더 이름변경 <code>0.89ms</code> 실측 결과 및 자동 롤백 배포 파이프라인 확인.</li><li><strong>6대 핵심 결정 안건 협의</strong>:</li></ol>
+<ul><li><strong>운영 환경(안건 1·2)</strong>: 1차 사내 Linux 서버 + PostgreSQL 16 유지(이중 백업)로 우선 전환하고, AWS 이관(월 약 66만 원)은 안정화 이후 별도 검토하는 방향 잠정 합의.</li><li><strong>도면 유출 방지(안건 3)</strong>: 1차 우선 과제로 열람·다운로드 감사 이력, 다운로드 제한, IP 경계 통제를 적용하기로 함.</li><li><strong>기존 데이터 제공(안건 4)</strong>: 11월 말~12월 초 1차 스냅샷 전달, 본 이행은 업무 외 시간 수행 원칙 합의.</li><li><strong>검증 참여 및 인수 기준(안건 5·6)</strong>: 담당 CM 1~2명이 2주 섀도 비교(주 2회·1시간)에 참여하며, 기능 전수 + 성능 기준 + SHA-256 전수 일치 + 업무 흐름 1회전 성공을 인수 기준으로 합의.</li></ul>
+<hr />
+<h2>회의록 #02 — 권한 체계 고도화 및 반출대기함 개선 실무 협의</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>일시 / 장소</strong></td><td style="text-align:left">2026-11-26(목) 14:00 ~ 15:00 / 설비기술팀 실무 협의</td></tr><tr><td style="text-align:left"><strong>참석자</strong></td><td style="text-align:left">현업 CM 담당자, 수행사 백엔드/프론트엔드 리드</td></tr></tbody></table></div>
+<h3>주요 논의 및 협의 결과</h3>
+<ol><li><strong>화면별 버튼 C/R/U/D 권한 연동</strong>: 기존 36개 리프 권한 트리 외에 사용자 그룹별 메뉴 C/R/U/D 매트릭스(<code>group_menu_permissions</code>)를 도입하고, 조회전용 그룹은 편집·수정용 반출·비고 작성 버튼을 명시적으로 비활성화(<code>v-permission</code>)하기로 확정(<code>docs/접속권한_화면별_버튼_및_기능_권한_분석서.md</code> 기준 동기화).</li><li><strong>반출대기함 고도화</strong>: 사용자별 반출대기함 완전 격리, 개인 하위 폴더 트리 생성 및 드래그앤드롭 이동, 폴더 반출 시 5,000건 제한 제거, 비동기 Zip 압축 및 별도 <strong>반출자료 다운로드</strong> 화면(<code>/export-downloads</code>) 신설 확정 및 당일 반영 완료(<code>1a27634</code>).</li></ol>
+<hr />
+<h2>회의록 #03 — 전체 산출물 기준선 및 이관 리허설 준비 협의</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>일시 / 장소</strong></td><td style="text-align:left">2026-12-02(수) 09:30 ~ 10:30 / 프로젝트 실무 점검</td></tr><tr><td style="text-align:left"><strong>참석자</strong></td><td style="text-align:left">발주 PM, 수행 PM, QA/형상 담당, 이관 담당</td></tr></tbody></table></div>
+<h3>주요 논의 및 협의 결과</h3>
+<ol><li><strong>89종 표준 산출물 확정</strong>: 8개 대분류(PM/RQ/SA/SD/DV/TS/DP/OP) 42개 세부 폴더 89종 산출물을 2단계 형식(MD/HTML → PDF/Excel)으로 일괄 완비하고, 향후 리허설·UAT·전환 실적 발생 시 해당 대장(<code>TS-05</code>, <code>DP-03/04</code>, <code>PM-06</code>)을 최종본으로 갱신하기로 함.</li><li><strong>운영 보안 전환 체크</strong>: 개발·시연 편의를 위해 로그인 화면에 임시 제공된 그룹별 자동 로그인(<code>quick-login</code>)은 운영 전환 전 반드시 비활성화하고, TOTP 2차 인증(<code>AUTH_TOTP=required</code>) 강제 적용을 컷오버 체크리스트(<code>DP-01-02</code>) 필수 항목으로 등록함.</li></ol>
+<h3>후속 조치 (Action Items)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:right">번호</th><th style="text-align:left">조치 항목</th><th style="text-align:left">담당자</th><th style="text-align:left">목표 기한</th><th style="text-align:left">상태</th></tr></thead><tbody><tr><td style="text-align:right">1</td><td style="text-align:left">As-Is DB 덤프 및 6.5GB 파일 원본 전달</td><td style="text-align:left">현업 CM</td><td style="text-align:left">2026-12-08</td><td style="text-align:left">진행중</td></tr><tr><td style="text-align:right">2</td><td style="text-align:left">사내 허용 IP 대역(<code>tdms-allow.conf</code>) 및 SSL 인증서 확정</td><td style="text-align:left">발주 IT/보안</td><td style="text-align:left">2026-12-08</td><td style="text-align:left">진행중</td></tr><tr><td style="text-align:right">3</td><td style="text-align:left">데이터 이관 리허설 수행 및 SHA-256 대조 결과 보고</td><td style="text-align:left">수행사 이관 담당</td><td style="text-align:left">2026-12-11</td><td style="text-align:left">예정</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>PM-04-02 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

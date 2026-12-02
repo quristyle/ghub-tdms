@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PM-01-02 프로젝트 조직도 및 R&amp;R 정의서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">01. 프로젝트관리 표준 산출물</div>
+      </div>
+      <div class="doc-id">PM-01-02 · v1.0</div>
+    </div>
+    <h1>프로젝트 조직도 및 R&amp;R 정의서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>PM-01-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>적용 기간</strong></td><td style="text-align:left">2026-11-17 ~ 2027-01-15 (9주)</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>01. 프로젝트관리 &gt; 01. 프로젝트착수</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 프로젝트 추진 조직도</h2>
+<div class="diagram-box"><div class="diagram-label">DIAGRAM / FLOW</div><pre><code>                    ┌─────────────────────────────────────────┐
+                    │      프로젝트 운영위원회 (Steering)       │
+                    │   SK가스 G.Hub 사업장 책임자 / 수행사 임원   │
+                    └────────────────────┬────────────────────┘
+                                         │
+              ┌──────────────────────────┴──────────────────────────┐
+              ▼                                                     ▼
+┌────────────────────────────────────┐        ┌────────────────────────────────────┐
+│      발주사 (SK가스 G.Hub / 지허브)  │        │       수행사 (진네트웍스)            │
+├────────────────────────────────────┤        ├────────────────────────────────────┤
+│ · 발주 PM (설비기술팀 리더)          │◄──────►│ · 수행 PM (프로젝트 총괄)            │
+│ · 현업 CM 담당자 (TDB/MDB 총괄)      │        │ · 아키텍트 / 백엔드·DB 리드 (AA/DA)  │
+│ · 현업 검수자 (UAT / 섀도 검증)      │        │ · 프론트엔드 / PDF 뷰어 리드         │
+│ · 사내 인프라·보안 담당자 (IT/보안)   │        │ · 워커 / 인프라·CI/CD·이관 담당      │
+│                                    │        │ · QA / 산출물·형상관리 담당          │
+└────────────────────────────────────┘        └────────────────────────────────────┘</code></pre></div>
+<hr />
+<h2>2. 조직별 상세 역할 및 책임 (R&amp;R)</h2>
+<h3>2.1 발주사 (SK가스 G.Hub 사업장)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">역할</th><th style="text-align:left">소속</th><th style="text-align:left">주요 책임 (R&amp;R)</th><th style="text-align:left">주요 의사결정 권한</th></tr></thead><tbody><tr><td style="text-align:left"><strong>사업 책임자 (Sponsor)</strong></td><td style="text-align:left">G.Hub 사업장</td><td style="text-align:left">사업 방향성 승인, 예산·일정 변경 최종 결재, 유관 부서 협조 지원</td><td style="text-align:left">최종 검수 및 사업 종료 승인</td></tr><tr><td style="text-align:left"><strong>발주 PM</strong></td><td style="text-align:left">설비기술팀</td><td style="text-align:left">단계별 마일스톤 점검, 주간 보고 주관, 이슈·CR 조정, 인프라·보안 협의 창구</td><td style="text-align:left">단계 완료 승인, CR 승인</td></tr><tr><td style="text-align:left"><strong>현업 CM 담당자 (SME)</strong></td><td style="text-align:left">설비기술팀</td><td style="text-align:left">업무 요건(D-1~D-111) 확정, 기존 DB·파일(6.5GB) 제공, 섀도 비교(주 2회) 및 UAT 검수</td><td style="text-align:left">기능 동등성·업무 규칙 승인</td></tr><tr><td style="text-align:left"><strong>인프라·보안 담당자</strong></td><td style="text-align:left">IT/보안팀</td><td style="text-align:left">사내 Linux 서버·방화벽·SSL 인증서·허용 IP 목록 제공, 보안 취약점 조치 결과 확인</td><td style="text-align:left">운영 서버 배포 및 보안 점검 승인</td></tr></tbody></table></div>
+<h3>2.2 수행사 (진네트웍스)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">역할</th><th style="text-align:left">담당 영역</th><th style="text-align:left">주요 책임 (R&amp;R)</th><th style="text-align:left">주요 담당 산출물</th></tr></thead><tbody><tr><td style="text-align:left"><strong>수행 PM</strong></td><td style="text-align:left">프로젝트 총괄</td><td style="text-align:left">WBS·일정·진척·위험·이슈·변경관리, 고객 의사소통, 최종 검수 및 인계 총괄</td><td style="text-align:left"><code>PM-01~06</code>, <code>DP-04</code>, <code>OP-05</code></td></tr><tr><td style="text-align:left"><strong>아키텍트 / 백엔드·DB 리드</strong></td><td style="text-align:left">API · DB · 보안</td><td style="text-align:left">PostgreSQL 16 스키마(36테이블)·마이그레이션(31건), Fastify 5 API(211개), <code>@tdms/contracts</code> Zod 계약, TOTP/권한/감사 구현</td><td style="text-align:left"><code>SA-01~04</code>, <code>SD-01/04/05/06</code>, <code>DV-04</code></td></tr><tr><td style="text-align:left"><strong>프론트엔드 리드</strong></td><td style="text-align:left">Web · PDF 뷰어</td><td style="text-align:left">Vue 3.5 SPA(23화면·24 UI), <code>dms-*.js</code> 17종 마크업 이식, 권한 디렉티브(<code>v-permission</code>), 성능 최적화(가상 스크롤·번들)</td><td style="text-align:left"><code>SD-02/03</code>, <code>DV-01/03</code>, <code>OP-02</code></td></tr><tr><td style="text-align:left"><strong>워커·인프라·이관 담당</strong></td><td style="text-align:left">Worker · CI/CD · ETL</td><td style="text-align:left">Python 3.12 워커(DWG/오피스 변환·Zip·엑셀·백업), Docker Compose·Nginx·GitHub Actions 배포, As-Is→To-Be ETL 및 SHA-256 검증</td><td style="text-align:left"><code>DV-02</code>, <code>DP-01~03</code>, <code>OP-01/03/04</code></td></tr><tr><td style="text-align:left"><strong>QA / 형상·산출물 담당</strong></td><td style="text-align:left">테스트 · 품질 · 문서</td><td style="text-align:left">Vitest(254건)·E2E(144건)·성능(k6)·보안 점검 수행, 결함 추적, 전체 89종 산출물 품질·링크·변환 관리</td><td style="text-align:left"><code>RQ-01~06</code>, <code>DV-05</code>, <code>TS-01~06</code></td></tr></tbody></table></div>
+<hr />
+<h2>3. RACI 책임 분담 매트릭스</h2>
+<blockquote><strong>R</strong> (Responsible: 실행 책임) · <strong>A</strong> (Accountable: 최종 승인) · <strong>C</strong> (Consulted: 사전 협의) · <strong>I</strong> (Informed: 결과 공유)</blockquote>
+<div class="table-wrap"><table class="data-table dense"><thead><tr><th style="text-align:left">프로젝트 활동</th><th style="text-align:center">발주 PM</th><th style="text-align:center">현업 CM</th><th style="text-align:center">IT/보안</th><th style="text-align:center">수행 PM</th><th style="text-align:center">AA/BE/DB</th><th style="text-align:center">FE 리드</th><th style="text-align:center">인프라/이관</th><th style="text-align:center">QA/형상</th></tr></thead><tbody><tr><td style="text-align:left">착수·수행계획 수립 및 승인</td><td style="text-align:center">A</td><td style="text-align:center">C</td><td style="text-align:center">I</td><td style="text-align:center">R</td><td style="text-align:center">C</td><td style="text-align:center">C</td><td style="text-align:center">C</td><td style="text-align:center">C</td></tr><tr><td style="text-align:left">요구사항·기준선 확정 (RTM)</td><td style="text-align:center">A</td><td style="text-align:center">R/C</td><td style="text-align:center">C</td><td style="text-align:center">C</td><td style="text-align:center">R</td><td style="text-align:center">R</td><td style="text-align:center">C</td><td style="text-align:center">R</td></tr><tr><td style="text-align:left">아키텍처·DB·API·화면·보안 설계</td><td style="text-align:center">A</td><td style="text-align:center">C</td><td style="text-align:center">C</td><td style="text-align:center">I</td><td style="text-align:center">R</td><td style="text-align:center">R</td><td style="text-align:center">C</td><td style="text-align:center">C</td></tr><tr><td style="text-align:left">백엔드·계약·DB 마이그레이션 개발</td><td style="text-align:center">I</td><td style="text-align:center">I</td><td style="text-align:center">I</td><td style="text-align:center">I</td><td style="text-align:center">R</td><td style="text-align:center">C</td><td style="text-align:center">C</td><td style="text-align:center">C</td></tr><tr><td style="text-align:left">프론트엔드·PDF 마크업 이식 개발</td><td style="text-align:center">I</td><td style="text-align:center">C</td><td style="text-align:center">I</td><td style="text-align:center">I</td><td style="text-align:center">C</td><td style="text-align:center">R</td><td style="text-align:center">I</td><td style="text-align:center">C</td></tr><tr><td style="text-align:left">변환 워커·컨테이너·CI/CD 구축</td><td style="text-align:center">I</td><td style="text-align:center">I</td><td style="text-align:center">C</td><td style="text-align:center">I</td><td style="text-align:center">C</td><td style="text-align:center">I</td><td style="text-align:center">R</td><td style="text-align:center">C</td></tr><tr><td style="text-align:left">단위·통합·성능·보안 테스트</td><td style="text-align:center">I</td><td style="text-align:center">C</td><td style="text-align:center">C</td><td style="text-align:center">A</td><td style="text-align:center">R</td><td style="text-align:center">R</td><td style="text-align:center">R</td><td style="text-align:center">R</td></tr><tr><td style="text-align:left">기존 데이터 추출 및 ETL 이행·검증</td><td style="text-align:center">A</td><td style="text-align:center">R</td><td style="text-align:center">C</td><td style="text-align:center">C</td><td style="text-align:center">C</td><td style="text-align:center">I</td><td style="text-align:center">R</td><td style="text-align:center">R</td></tr><tr><td style="text-align:left">섀도 비교(2주) 및 UAT 검수</td><td style="text-align:center">A</td><td style="text-align:center">R</td><td style="text-align:center">I</td><td style="text-align:center">C</td><td style="text-align:center">C</td><td style="text-align:center">C</td><td style="text-align:center">C</td><td style="text-align:center">R</td></tr><tr><td style="text-align:left">운영 전환(Cut-over) 및 초기 안정화</td><td style="text-align:center">A</td><td style="text-align:center">C</td><td style="text-align:center">C</td><td style="text-align:center">R</td><td style="text-align:center">R</td><td style="text-align:center">R</td><td style="text-align:center">R</td><td style="text-align:center">C</td></tr><tr><td style="text-align:left">운영/사용자 교육 및 최종 인계</td><td style="text-align:center">A</td><td style="text-align:center">C</td><td style="text-align:center">C</td><td style="text-align:center">R</td><td style="text-align:center">C</td><td style="text-align:center">R</td><td style="text-align:center">R</td><td style="text-align:center">R</td></tr></tbody></table></div>
+<hr />
+<h2>4. 의사결정 및 에스컬레이션 체계</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">등급</th><th style="text-align:left">대상 사안</th><th style="text-align:left">1차 협의 (24시간 이내)</th><th style="text-align:left">2차 에스컬레이션 (48시간 이내)</th><th style="text-align:left">최종 결정권자</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Level 1 (실무)</strong></td><td style="text-align:left">세부 UI 문구, 버그 수정, 테스트 데이터 협의</td><td style="text-align:left">현업 CM ↔ 개발 리드</td><td style="text-align:left">수행 PM ↔ 발주 PM</td><td style="text-align:left">발주 PM</td></tr><tr><td style="text-align:left"><strong>Level 2 (관리)</strong></td><td style="text-align:left">일정 조정(±3일 이내), 비기능 기준 보완, 보안 정책 조정</td><td style="text-align:left">수행 PM ↔ 발주 PM</td><td style="text-align:left">IT/보안팀 합동 회의</td><td style="text-align:left">발주 PM</td></tr><tr><td style="text-align:left"><strong>Level 3 (중대)</strong></td><td style="text-align:left">사업 범위 변경(CR), 전환일 변경, 서버 환경(사내↔AWS) 전환</td><td style="text-align:left">발주 PM ↔ 수행 PM</td><td style="text-align:left">프로젝트 운영위원회</td><td style="text-align:left">사업 책임자</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>PM-01-02 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TS-03-01 통합 테스트 시나리오 및 결과표 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">06. 테스트 표준 산출물</div>
+      </div>
+      <div class="doc-id">TS-03-01 · v1.0</div>
+    </div>
+    <h1>통합 테스트 시나리오 및 결과표</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>TS-03-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>실행 도구</strong></td><td style="text-align:left"><code>db/tools/*-flow-check.mjs</code> (5종) + <code>db/tools/queue-smoke.mjs</code> (1종)</td></tr><tr><td style="text-align:left"><strong>총합 결과</strong></td><td style="text-align:left"><strong>6개 E2E 시나리오 스위트 / 144건 검증 / 100% PASS</strong></td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>06. 테스트 &gt; 03. 통합테스트</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 통합 테스트(E2E) 스크립트별 시나리오 및 결과</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">시나리오 ID</th><th style="text-align:left">스크립트</th><th style="text-align:left">업무 영역</th><th style="text-align:left">검증 시나리오 상세</th><th style="text-align:right">체크 건수</th><th style="text-align:left">기대 결과</th><th style="text-align:center">실행 결과</th></tr></thead><tbody><tr><td style="text-align:left"><code>IT-01</code></td><td style="text-align:left"><code>db/tools/import-flow-check.mjs</code></td><td style="text-align:left">TDB 반입·검수</td><td style="text-align:left">개별/Zip 반입 → 11종 진단 → 확인필요(재첨부/경로재선택/재검수) → 승인(Rev+1) → 반려(글자 a, 반출 재개방) → A·B 중복반출 분기·차단·병합본 승인 → 권한 분리(승인 403/반려 200)</td><td style="text-align:right">27</td><td style="text-align:left">전 상태 전이 및 권한 분리 정합성 일치</td><td style="text-align:center">PASS (27/27)</td></tr><tr><td style="text-align:left"><code>IT-02</code></td><td style="text-align:left"><code>db/tools/editor-flow-check.mjs</code></td><td style="text-align:left">TDB 관리·보관함</td><td style="text-align:left"><code>ltree</code> 폴더 생성/이름변경/이동, 순환 이동(422)·이름 충돌(409) 차단, 자료 수정/이동, 삭제 보관함 묶음 복구, 폐기 보관함, 짝 폴더 병합</td><td style="text-align:right">24</td><td style="text-align:left">디스크 이동 없이 DB 트랜잭션 완료, 오류 코드 정확</td><td style="text-align:center">PASS (24/24)</td></tr><tr><td style="text-align:left"><code>IT-03</code></td><td style="text-align:left"><code>db/tools/distribution-flow-check.mjs</code></td><td style="text-align:left">TDB 반출이력</td><td style="text-align:left">반출 실행(Zip 이름·워커 작업·중복반출 경고), 자료별/Zip별 전환, 미입고 현황, 반납·수정없이 반납 권한 분리(403), 타인 반출자 조회 차단(403), 완전삭제 후 스냅샷 보존</td><td style="text-align:right">26</td><td style="text-align:left">반출 상태·스냅샷·권한 격리 100% 일치</td><td style="text-align:center">PASS (26/26)</td></tr><tr><td style="text-align:left"><code>IT-04</code></td><td style="text-align:left"><code>db/tools/mdb-flow-check.mjs</code></td><td style="text-align:left">MDB 조회·관리·Tag</td><td style="text-align:left">트리·3종 검색·5종 필터, 원본+사본 1건 통합, 설비유형 일괄변경, Tag 이력 등록(DRAFT)→미리보기→적용(APPLIED)→원복(REVERTED), 중복적용 409, 보관함 TDB/MDB 분리, 멱등 재실행</td><td style="text-align:right">34</td><td style="text-align:left">Tag 원복 정확도 100% 및 연속 실행 멱등성</td><td style="text-align:center">PASS (34/34)</td></tr><tr><td style="text-align:left"><code>IT-05</code></td><td style="text-align:left"><code>db/tools/admin-flow-check.mjs</code></td><td style="text-align:left">운영·사용자·권한·감사·백업</td><td style="text-align:left">감사 로그 검색·타인 조회 차단·불변 트리거, 사용자 추가(임시비번)·잠금·마지막 관리자 보호(409), 36리프 권한 저장 시 <code>NOTIFY cache_perm</code> 즉시 메뉴 반영, 백업 생성·파일삭제(이력 유지)</td><td style="text-align:right">27</td><td style="text-align:left">권한 즉시 반영·불변 감사·마지막 관리자 보호 통과</td><td style="text-align:center">PASS (27/27)</td></tr><tr><td style="text-align:left"><code>IT-06</code></td><td style="text-align:left"><code>db/tools/queue-smoke.mjs</code></td><td style="text-align:left">비동기 작업 큐</td><td style="text-align:left"><code>jobs</code> INSERT 트리거 <code>pg_notify</code> 방송, <code>FOR UPDATE SKIP LOCKED</code> 비경쟁 선점, 진행률 갱신, 5분 무응답 좀비 회수, SSE 진행률 스트림 완료 종료</td><td style="text-align:right">6</td><td style="text-align:left">워커 큐 계약 6항목 전수 통과</td><td style="text-align:center">PASS (6/6)</td></tr><tr><td style="text-align:left"><strong>합계</strong></td><td style="text-align:left"><strong>6개 스크립트</strong></td><td style="text-align:left"><strong>전 업무 도메인</strong></td><td style="text-align:left"><strong>실제 Fastify API + PostgreSQL 16 + Blob FS 연동</strong></td><td style="text-align:right"><strong>144</strong></td><td style="text-align:left"><strong>전 항목 100% 통과</strong></td><td style="text-align:center"><strong>PASS (144/144)</strong></td></tr></tbody></table></div>
+<hr />
+<h2>2. 주요 연계 통합 검증 항목 상세</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">검증 ID</th><th style="text-align:left">연계 구간</th><th style="text-align:left">검증 시나리오</th><th style="text-align:left">확인 결과</th></tr></thead><tbody><tr><td style="text-align:left"><code>IT-LINK-01</code></td><td style="text-align:left">Vue SPA ↔ API ↔ PDF.js</td><td style="text-align:left">PDF.js 문서 로드, <code>dms-*.js</code> 17종 도구 초기화, 마크업 DB(<code>user_favorites.markup</code>) 저장·재로드 왕복</td><td style="text-align:left">PASS</td></tr><tr><td style="text-align:left"><code>IT-LINK-02</code></td><td style="text-align:left">API ↔ Nginx ↔ Blob FS</td><td style="text-align:left">RFC 5987 한글 파일명 <code>Content-Disposition</code> 2벌 생성 및 <code>X-Accel-Redirect</code> 제로-카피 수신</td><td style="text-align:left">PASS</td></tr><tr><td style="text-align:left"><code>IT-LINK-03</code></td><td style="text-align:left">API ↔ PG <code>LISTEN</code></td><td style="text-align:left">DB 유휴 연결 강제 단절 후 7초 내 자동 재연결 및 권한 변경 즉시 반영 검증</td><td style="text-align:left">PASS</td></tr><tr><td style="text-align:left"><code>IT-LINK-04</code></td><td style="text-align:left">API ↔ <code>audit_log</code></td><td style="text-align:left">열람·다운로드·엑셀·로그인·권한변경 요청 자동 기록 및 <code>UPDATE</code>/<code>DELETE</code> DB 거부 확인</td><td style="text-align:left">PASS</td></tr><tr><td style="text-align:left"><code>IT-LINK-05</code></td><td style="text-align:left">Web ↔ API ↔ Cart</td><td style="text-align:left">반출대기함 사용자 A/B 전환 시 캐시 초기화 및 개인 폴더 트리 완전 격리 검증</td><td style="text-align:left">PASS</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>TS-03-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DV-05-02 프로그램·API 개발 진척 및 완료 체크리스트 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">05. 개발 표준 산출물</div>
+      </div>
+      <div class="doc-id">DV-05-02 · v1.0</div>
+    </div>
+    <h1>프로그램·API 개발 진척 및 완료 체크리스트</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>DV-05-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>05. 개발 &gt; 05. 개발완료내역</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 모듈·화면별 개발 완료 체크리스트</h2>
+<div class="table-wrap"><table class="data-table dense"><thead><tr><th style="text-align:right">번호</th><th style="text-align:left">도메인 / 모듈</th><th style="text-align:left">백엔드 모듈</th><th style="text-align:left">프론트 화면 / UI</th><th style="text-align:right">API 수</th><th style="text-align:center">타입검사</th><th style="text-align:center">단위테스트</th><th style="text-align:center">E2E 흐름검증</th><th style="text-align:right">완료율</th><th style="text-align:center">상태</th></tr></thead><tbody><tr><td style="text-align:right">01</td><td style="text-align:left">인증·TOTP·세션</td><td style="text-align:left"><code>api/auth</code>, <code>core/password</code>, <code>core/totp</code></td><td style="text-align:left"><code>LoginPage</code>, <code>PasswordChangePage</code>, <code>ReauthenticationModal</code></td><td style="text-align:right">11</td><td style="text-align:center">PASS</td><td style="text-align:center">13건 PASS</td><td style="text-align:center"><code>admin-flow</code></td><td style="text-align:right">100%</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:right">02</td><td style="text-align:left">폴더 트리(<code>ltree</code>)</td><td style="text-align:left"><code>api/folders</code>, <code>0003/0007</code></td><td style="text-align:left"><code>FolderTreePanel</code>, <code>LazyTree</code>, <code>TreeNode</code></td><td style="text-align:right">8</td><td style="text-align:center">PASS</td><td style="text-align:center">포함</td><td style="text-align:center"><code>editor-flow</code></td><td style="text-align:right">100%</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:right">03</td><td style="text-align:left">TDB 조회·상세</td><td style="text-align:left"><code>api/documents</code>, <code>api/files</code></td><td style="text-align:left"><code>TdbListPage</code>, <code>TdbDetailPage</code>, <code>DrawingPreview</code></td><td style="text-align:right">18</td><td style="text-align:center">PASS</td><td style="text-align:center">18건 PASS</td><td style="text-align:center"><code>import/dist</code></td><td style="text-align:right">100%</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:right">04</td><td style="text-align:left">PDF 뷰어·마크업·스탬프</td><td style="text-align:left"><code>api/favorites</code>, <code>api/stamps</code></td><td style="text-align:left"><code>PdfViewer</code>, <code>FavoritesHost</code>, <code>StampsPage</code>, <code>dms-*.js</code>(17)</td><td style="text-align:right">12</td><td style="text-align:center">PASS</td><td style="text-align:center">4건 PASS</td><td style="text-align:center">화면 확인</td><td style="text-align:right">100%</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:right">05</td><td style="text-align:left">반출대기함·다운로드</td><td style="text-align:left"><code>api/cart</code></td><td style="text-align:left"><code>CartModal</code>, <code>ExportDownloadsPage</code></td><td style="text-align:right">14</td><td style="text-align:center">PASS</td><td style="text-align:center">21건 PASS</td><td style="text-align:center"><code>dist-flow</code></td><td style="text-align:right">100%</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:right">06</td><td style="text-align:left">TDB 반출이력</td><td style="text-align:left"><code>api/distributions</code></td><td style="text-align:left"><code>TdbDistributionsPage</code>, <code>ZipStatusModal</code></td><td style="text-align:right">18</td><td style="text-align:center">PASS</td><td style="text-align:center">포함</td><td style="text-align:center"><code>dist-flow</code> 26건</td><td style="text-align:right">100%</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:right">07</td><td style="text-align:left">TDB 반입·검수</td><td style="text-align:left"><code>api/imports</code>, <code>contracts/revision</code></td><td style="text-align:left"><code>TdbImportPage</code></td><td style="text-align:right">19</td><td style="text-align:center">PASS</td><td style="text-align:center">71건 PASS</td><td style="text-align:center"><code>import-flow</code> 27건</td><td style="text-align:right">100%</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:right">08</td><td style="text-align:left">TDB 관리·보관함</td><td style="text-align:left"><code>api/editor</code>, <code>api/archive</code></td><td style="text-align:left"><code>TdbEditorPage</code></td><td style="text-align:right">31</td><td style="text-align:center">PASS</td><td style="text-align:center">11건 PASS</td><td style="text-align:center"><code>editor-flow</code> 24건</td><td style="text-align:right">100%</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:right">09</td><td style="text-align:left">MDB 조회·관리·Tag 이력</td><td style="text-align:left"><code>api/mdb</code>, <code>api/archive</code></td><td style="text-align:left"><code>MdbListPage</code>, <code>MdbDetailPage</code>, <code>MdbEditorPage</code></td><td style="text-align:right">36</td><td style="text-align:center">PASS</td><td style="text-align:center">9건 PASS</td><td style="text-align:center"><code>mdb-flow</code> 34건</td><td style="text-align:right">100%</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:right">10</td><td style="text-align:left">공사·업체 카탈로그</td><td style="text-align:left"><code>api/catalog</code></td><td style="text-align:left"><code>CatalogPage</code>, <code>ProjectManager</code></td><td style="text-align:right">12</td><td style="text-align:center">PASS</td><td style="text-align:center">포함</td><td style="text-align:center"><code>admin-flow</code></td><td style="text-align:right">100%</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:right">11</td><td style="text-align:left">사용자·그룹·메뉴 권한</td><td style="text-align:left"><code>api/admin</code></td><td style="text-align:left"><code>UsersPage</code>, <code>PermissionsPage</code>, <code>GroupMenuPermissionsPage</code>, <code>MenusPage</code></td><td style="text-align:right">20</td><td style="text-align:center">PASS</td><td style="text-align:center">37건 PASS</td><td style="text-align:center"><code>admin-flow</code> 27건</td><td style="text-align:right">100%</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:right">12</td><td style="text-align:left">감사 로그·백업</td><td style="text-align:left"><code>api/admin</code></td><td style="text-align:left"><code>AuditPage</code>, <code>BackupPage</code></td><td style="text-align:right">8</td><td style="text-align:center">PASS</td><td style="text-align:center">7건 PASS</td><td style="text-align:center"><code>admin-flow</code></td><td style="text-align:right">100%</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:right">13</td><td style="text-align:left">비동기 큐·SSE·헬스</td><td style="text-align:left"><code>api/jobs</code>, <code>worker/handlers/*</code></td><td style="text-align:left"><code>JobProgress</code></td><td style="text-align:right">4</td><td style="text-align:center">PASS</td><td style="text-align:center">큐 스모크 6건</td><td style="text-align:center"><code>queue-smoke</code> 6건</td><td style="text-align:right">100%</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:right">14</td><td style="text-align:left">공통 UI·마이페이지·도움말</td><td style="text-align:left">-</td><td style="text-align:left"><code>AppShell</code>, <code>DataTable</code>, <code>MyPage</code>, <code>HelpPage</code>, <code>NavSidebar</code>, <code>ToastHost</code></td><td style="text-align:right">-</td><td style="text-align:center">PASS</td><td style="text-align:center">63건 PASS</td><td style="text-align:center">전 화면 확인</td><td style="text-align:right">100%</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:right"><strong>합계</strong></td><td style="text-align:left"><strong>14개 영역</strong></td><td style="text-align:left"><strong>15 API + Worker</strong></td><td style="text-align:left"><strong>23화면 + 24 UI</strong></td><td style="text-align:right"><strong>211</strong></td><td style="text-align:center"><strong>100%</strong></td><td style="text-align:center"><strong>254건 PASS</strong></td><td style="text-align:center"><strong>144건 PASS</strong></td><td style="text-align:right"><strong>100%</strong></td><td style="text-align:center"><strong>완료</strong></td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>DV-05-02 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

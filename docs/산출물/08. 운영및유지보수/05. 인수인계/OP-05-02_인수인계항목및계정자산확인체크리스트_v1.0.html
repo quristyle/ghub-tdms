@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OP-05-02 인수인계 항목 및 계정·자산 확인 체크리스트 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">08. 운영및유지보수 표준 산출물</div>
+      </div>
+      <div class="doc-id">OP-05-02 · v1.0</div>
+    </div>
+    <h1>인수인계 항목 및 계정·자산 확인 체크리스트</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>OP-05-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>08. 운영및유지보수 &gt; 05. 인수인계</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 프로젝트 자산 및 계정 인수인계 체크리스트 (16항목)</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:right">번호</th><th style="text-align:left">구분</th><th style="text-align:left">인계 항목</th><th style="text-align:left">위치 / 상세</th><th style="text-align:left">인계 방법</th><th style="text-align:center">인계자 확인</th><th style="text-align:center">인수자 확인</th></tr></thead><tbody><tr><td style="text-align:right">01</td><td style="text-align:left">소스코드</td><td style="text-align:left"><code>ghub-tdms</code> 전체 저장소 (<code>main</code> 브랜치)</td><td style="text-align:left">222모듈 / 62,690+라인, 전체 Git 커밋 이력</td><td style="text-align:left">Git 권한 이관 / 저장소 사본</td><td style="text-align:center">확인</td><td style="text-align:center">[ ]</td></tr><tr><td style="text-align:right">02</td><td style="text-align:left">DB 자산</td><td style="text-align:left">SQL 마이그레이션 31건(<code>0001~0032</code>), 시드, 도구 13종</td><td style="text-align:left"><code>db/migrations/</code>, <code>db/seed/</code>, <code>db/tools/</code></td><td style="text-align:left">Git 저장소</td><td style="text-align:center">확인</td><td style="text-align:center">[ ]</td></tr><tr><td style="text-align:right">03</td><td style="text-align:left">배포/CI</td><td style="text-align:left">Dockerfiles 3종, <code>docker-compose.yml</code>, Nginx, <code>deploy.yml</code></td><td style="text-align:left"><code>deploy/</code>, <code>.github/workflows/deploy.yml</code></td><td style="text-align:left">Git 저장소 + 서버 <code>/srv/tdms</code></td><td style="text-align:center">확인</td><td style="text-align:center">[ ]</td></tr><tr><td style="text-align:right">04</td><td style="text-align:left">표준 산출물</td><td style="text-align:left">8개 대분류 42개 세부 폴더 <strong>89종 산출물</strong> (MD/HTML/PDF/Excel)</td><td style="text-align:left"><code>docs/산출물/</code> (271파일 + 51 README)</td><td style="text-align:left">Git 저장소 + 납품 매체</td><td style="text-align:center">확인</td><td style="text-align:center">[ ]</td></tr><tr><td style="text-align:right">05</td><td style="text-align:left">테스트 자산</td><td style="text-align:left">Vitest 29스위트(254건) + E2E 6종(144건) 자동화 테스트</td><td style="text-align:left"><code>packages/**/*.test.ts</code>, <code>db/tools/*-check.mjs</code></td><td style="text-align:left">Git 저장소</td><td style="text-align:center">확인</td><td style="text-align:center">[ ]</td></tr><tr><td style="text-align:right">06</td><td style="text-align:left">운영 도구</td><td style="text-align:left"><code>devctl</code> 개발서버 제어판 및 <code>진단-미리보기.sh</code></td><td style="text-align:left"><code>devctl/</code>, <code>dev.sh</code>, <code>deploy/진단-미리보기.sh</code></td><td style="text-align:left">Git 저장소</td><td style="text-align:center">확인</td><td style="text-align:center">[ ]</td></tr><tr><td style="text-align:right">07</td><td style="text-align:left">서버 계정</td><td style="text-align:left">운영 Ubuntu 서버 접근 계정 및 <code>tdms</code> 서비스 계정</td><td style="text-align:left">SSH 접근·sudo 권한 관리(비밀값 별도 봉인 전달)</td><td style="text-align:left">보안 채널 전달 후 비번 변경</td><td style="text-align:center">확인</td><td style="text-align:center">[ ]</td></tr><tr><td style="text-align:right">08</td><td style="text-align:left">DB 계정</td><td style="text-align:left">PostgreSQL 16 <code>ghub_tdms</code> 앱 계정 및 관리자 계정</td><td style="text-align:left"><code>/srv/tdms/.env</code> (<code>0600</code>)</td><td style="text-align:left">보안 채널 전달 후 비번 변경</td><td style="text-align:center">확인</td><td style="text-align:center">[ ]</td></tr><tr><td style="text-align:right">09</td><td style="text-align:left">비밀키</td><td style="text-align:left"><code>SESSION_SECRET</code>, <code>TOTP_ENC_KEY</code> 운영 비밀키</td><td style="text-align:left"><code>/srv/tdms/.env</code> (오프라인 안전 보관)</td><td style="text-align:left">보안 채널 봉인 전달</td><td style="text-align:center">확인</td><td style="text-align:center">[ ]</td></tr><tr><td style="text-align:right">10</td><td style="text-align:left">TDMS 계정</td><td style="text-align:left">초기 <code>ADMIN</code> 계정 및 시드 그룹(설비기술팀/조회전용)</td><td style="text-align:left">시스템 로그인 + TOTP 2FA 등록</td><td style="text-align:left">현업 관리자 비밀번호·OTP 재설정</td><td style="text-align:center">확인</td><td style="text-align:center">[ ]</td></tr><tr><td style="text-align:right">11</td><td style="text-align:left">레지스트리</td><td style="text-align:left">GHCR 이미지 저장소 및 Self-hosted Runner (<code>han</code>) 토큰</td><td style="text-align:left"><code>ghcr.io/quristyle/ghub-tdms-*</code></td><td style="text-align:left">GitHub 조직/저장소 권한 이관</td><td style="text-align:center">확인</td><td style="text-align:center">[ ]</td></tr><tr><td style="text-align:right">12</td><td style="text-align:left">SSL/네트워크</td><td style="text-align:left">TLS 인증서·개인키 경로 및 <code>/etc/nginx/tdms-allow.conf</code></td><td style="text-align:left">호스트 <code>/etc/nginx/</code></td><td style="text-align:left">IT/보안팀 확인</td><td style="text-align:center">확인</td><td style="text-align:center">[ ]</td></tr><tr><td style="text-align:right">13</td><td style="text-align:left">백업 자산</td><td style="text-align:left"><code>pgBackRest</code> / <code>restic</code> 저장소 경로 및 복구 암호화 키</td><td style="text-align:left">백업 스토리지·크론 스케줄</td><td style="text-align:left">보안 채널 봉인 전달</td><td style="text-align:center">확인</td><td style="text-align:center">[ ]</td></tr><tr><td style="text-align:right">14</td><td style="text-align:left">교육 자료</td><td style="text-align:left">관리자·CM·일반사용자 매뉴얼 3종 및 교육 완료</td><td style="text-align:left"><code>OP-01-01</code>, <code>OP-02-01</code>, <code>OP-02-02</code>, <code>OP-05-01</code></td><td style="text-align:left">교육 실시 및 배포</td><td style="text-align:center">확인</td><td style="text-align:center">[ ]</td></tr><tr><td style="text-align:right">15</td><td style="text-align:left">기존 자료</td><td style="text-align:left">고객 전달 As-Is 패키지 및 Kick-off 발표자료 보관</td><td style="text-align:left"><code>docs/고객요청사항/</code>, <code>docs/발표자료/</code></td><td style="text-align:left">Git 저장소</td><td style="text-align:center">확인</td><td style="text-align:center">[ ]</td></tr><tr><td style="text-align:right">16</td><td style="text-align:left">보안 점검</td><td style="text-align:left">운영 전환 시 <code>quick-login</code> 비활성화 및 <code>AUTH_TOTP=required</code> 최종 확인</td><td style="text-align:left">운영 서버 확인</td><td style="text-align:left">컷오버 시 합동 확인</td><td style="text-align:center">예정</td><td style="text-align:center">[ ]</td></tr></tbody></table></div>
+<hr />
+<h2>2. 사용 오픈소스(OSS) 라이선스 목록표 (상용 유료 라이선스 0건)</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">구성 요소</th><th style="text-align:left">버전</th><th style="text-align:left">라이선스</th><th style="text-align:left">상업적/사내 사용</th><th style="text-align:left">비고</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Ubuntu Server LTS</strong></td><td style="text-align:left">24.04 LTS</td><td style="text-align:left">GPL / Apache / MIT 등</td><td style="text-align:left">무료 허용</td><td style="text-align:left">표준 리눅스 배포판</td></tr><tr><td style="text-align:left"><strong>PostgreSQL</strong></td><td style="text-align:left">16.x (<code>ltree</code>, <code>pg_trgm</code>, <code>pgcrypto</code>)</td><td style="text-align:left">PostgreSQL License (BSD 계열)</td><td style="text-align:left">무료 허용</td><td style="text-align:left">소스 공개 의무 없음</td></tr><tr><td style="text-align:left"><strong>Node.js / Fastify 5 / Zod 4</strong></td><td style="text-align:left">Node 22 / Fastify 5.6 / Zod 4.1</td><td style="text-align:left">MIT</td><td style="text-align:left">무료 허용</td><td style="text-align:left">백엔드·계약 런타임</td></tr><tr><td style="text-align:left"><strong>Vue 3 / Vite / Pinia / TanStack</strong></td><td style="text-align:left">Vue 3.5 / Vite 7.1</td><td style="text-align:left">MIT</td><td style="text-align:left">무료 허용</td><td style="text-align:left">프론트엔드 SPA</td></tr><tr><td style="text-align:left"><strong>PDF.js</strong></td><td style="text-align:left">6.x</td><td style="text-align:left">Apache-2.0</td><td style="text-align:left">무료 허용</td><td style="text-align:left">도면 웹 뷰어 (<code>dms-*.js</code> 자체 확장)</td></tr><tr><td style="text-align:left">**SheetJS (<code>xlsx</code>) / <code>openpyxl</code>**</td><td style="text-align:left">0.18.5 / 3.1+</td><td style="text-align:left">Apache-2.0 / MIT</td><td style="text-align:left">무료 허용</td><td style="text-align:left">엑셀 내보내기</td></tr><tr><td style="text-align:left"><strong>Python / psycopg / ezdxf / Pillow</strong></td><td style="text-align:left">Python 3.12+</td><td style="text-align:left">PSF / LGPL-3.0 / MIT</td><td style="text-align:left">무료 허용</td><td style="text-align:left">워커 런타임</td></tr><tr><td style="text-align:left"><strong>PyMuPDF / LibreDWG / LibreOffice</strong></td><td style="text-align:left">최신 컨테이너 내장</td><td style="text-align:left">AGPL-3.0 / GPL-3.0 / MPL-2.0</td><td style="text-align:left">사내 폐쇄망 단독 운영</td><td style="text-align:left">외부 SaaS 배포 없음, 별도 프로세스 격리</td></tr><tr><td style="text-align:left"><strong>Nginx / Docker Engine</strong></td><td style="text-align:left">최신 안정판</td><td style="text-align:left">2-clause BSD / Apache-2.0</td><td style="text-align:left">무료 허용</td><td style="text-align:left">리버스 프록시·컨테이너</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>OP-05-02 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

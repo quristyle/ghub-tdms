@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TS-05-02 사용자 인수 테스트(UAT) 결과 및 확인서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">06. 테스트 표준 산출물</div>
+      </div>
+      <div class="doc-id">TS-05-02 · v1.0</div>
+    </div>
+    <h1>사용자 인수 테스트(UAT) 결과 및 확인서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>TS-05-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>UAT 대상 기간</strong></td><td style="text-align:left">2026-12-25 ~ 2027-01-08 (최종 승인 목표일: 2027-01-08)</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>06. 테스트 &gt; 05. 사용자테스트</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. UAT 인수 합격 기준 (Kick-off 6번 합의 기준)</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:right">번호</th><th style="text-align:left">인수 기준 항목</th><th style="text-align:left">검증 근거 산출물</th><th style="text-align:left">사전 검증 현황 (<code>2026-12-02</code>)</th><th style="text-align:center">최종 UAT 판정</th></tr></thead><tbody><tr><td style="text-align:right">1</td><td style="text-align:left">기능 체크리스트 전수(153건 RTM / 23화면 / 211 API / 36리프+메뉴 CRUD) 동작</td><td style="text-align:left"><code>RQ-06-01</code>, <code>SA-03-02</code>, <code>TS-05-01</code></td><td style="text-align:left">자동 단위 254건 + E2E 144건 PASS</td><td style="text-align:center">[ ] 적합 / [ ] 보완</td></tr><tr><td style="text-align:right">2</td><td style="text-align:left">성능 기준(목록 p95 &lt; 150ms, 폴더 편집 &lt; 50ms, 번들 &lt; 150KB) 통과</td><td style="text-align:left"><code>TS-04-01</code>, <code>TS-04-02</code></td><td style="text-align:left">52k건 실측 0.07ms / 0.89ms / 43KB PASS</td><td style="text-align:center">[ ] 적합 / [ ] 보완</td></tr><tr><td style="text-align:right">3</td><td style="text-align:left">데이터 이관 전수(TDB 10,827 + MDB 1,200) 건수·SHA-256 100% 일치</td><td style="text-align:left"><code>DP-03-02</code>, <code>DP-03-03</code></td><td style="text-align:left">이관 리허설(12/11) 예정</td><td style="text-align:center">[ ] 적합 / [ ] 보완</td></tr><tr><td style="text-align:right">4</td><td style="text-align:left">핵심 업무 흐름(반출→반입→검수→승인/분기병합→MDB→백업) 실환경 1회전 성공</td><td style="text-align:left"><code>TS-03-02</code>, <code>TS-05-01</code></td><td style="text-align:left">E2E 6종 100% PASS, 현업 실연 예정</td><td style="text-align:center">[ ] 적합 / [ ] 보완</td></tr><tr><td style="text-align:right">5</td><td style="text-align:left">Critical/High 미결 결함 0건 및 보안 진단 25건 해소(<code>quick-login</code> 비활성화 포함)</td><td style="text-align:left"><code>TS-06-02</code>, <code>DP-01-02</code></td><td style="text-align:left">개발단계 11건 결함 100% 조치 완료</td><td style="text-align:center">[ ] 적합 / [ ] 보완</td></tr></tbody></table></div>
+<hr />
+<h2>2. 영역별 UAT 결과 집계표</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">영역</th><th style="text-align:left">시나리오 ID</th><th style="text-align:right">시나리오 수</th><th style="text-align:right">통과</th><th style="text-align:right">보완요청</th><th style="text-align:left">비고</th></tr></thead><tbody><tr><td style="text-align:left">인증·TOTP·보안</td><td style="text-align:left"><code>UAT-01</code> ~ <code>UAT-02</code></td><td style="text-align:right">2</td><td style="text-align:right">(실시 후 기입)</td><td style="text-align:right">-</td><td style="text-align:left">운영 전환 시 <code>AUTH_TOTP=required</code> 확인</td></tr><tr><td style="text-align:left">TDB 조회·상세·뷰어</td><td style="text-align:left"><code>UAT-03</code> ~ <code>UAT-09</code></td><td style="text-align:right">7</td><td style="text-align:right">(실시 후 기입)</td><td style="text-align:right">-</td><td style="text-align:left">PDF.js <code>dms-*.js</code> 17종 + DWG 변환 포함</td></tr><tr><td style="text-align:left">TDB 반출·반입·관리</td><td style="text-align:left"><code>UAT-10</code> ~ <code>UAT-19</code></td><td style="text-align:right">10</td><td style="text-align:right">(실시 후 기입)</td><td style="text-align:right">-</td><td style="text-align:left">중복반출 분기·짝폴더·보관함 2종 포함</td></tr><tr><td style="text-align:left">MDB 조회·관리·Tag 이력</td><td style="text-align:left"><code>UAT-20</code> ~ <code>UAT-22</code></td><td style="text-align:right">3</td><td style="text-align:right">(실시 후 기입)</td><td style="text-align:right">-</td><td style="text-align:left">원본+사본 통합 및 Tag 원복 포함</td></tr><tr><td style="text-align:left">운영·권한·감사·백업·공통</td><td style="text-align:left"><code>UAT-23</code> ~ <code>UAT-28</code></td><td style="text-align:right">6</td><td style="text-align:right">(실시 후 기입)</td><td style="text-align:right">-</td><td style="text-align:left">메뉴 CRUD 권한 즉시 반영 포함</td></tr><tr><td style="text-align:left"><strong>합계</strong></td><td style="text-align:left">**<code>UAT-01</code> ~ <code>UAT-28</code>**</td><td style="text-align:right"><strong>28</strong></td><td style="text-align:right"><strong>목표 28/28</strong></td><td style="text-align:right"><strong>0</strong></td><td style="text-align:left"><strong>현업 최종 검수 후 확정</strong></td></tr></tbody></table></div>
+<hr />
+<h2>3. 잔여 보완 사항 및 조건부 승인 기록 (해당 시 기재)</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:right">번호</th><th style="text-align:left">내용</th><th style="text-align:center">심각도</th><th style="text-align:left">조치 예정일</th><th style="text-align:left">담당자</th><th style="text-align:center">확인</th></tr></thead><tbody><tr><td style="text-align:right">1</td><td style="text-align:left">운영 전환 당일 개발용 그룹 빠른로그인(<code>quick-login</code>) 비활성화 확인</td><td style="text-align:center">높음</td><td style="text-align:left">2027-01-11</td><td style="text-align:left">인프라/AA</td><td style="text-align:center">[ ]</td></tr><tr><td style="text-align:right">2</td><td style="text-align:left">(UAT 수행 중 추가 경미 보완 사항 발생 시 기재)</td><td style="text-align:center">-</td><td style="text-align:left">-</td><td style="text-align:left">-</td><td style="text-align:center">[ ]</td></tr></tbody></table></div>
+<hr />
+<h2>4. 사용자 인수 테스트(UAT) 최종 승인 확인 서명</h2>
+<p>상기와 같이 SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 시스템에 대한 사용자 인수 테스트(UAT)를 완료하고 운영 전환 진입을 승인한다.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">구분</th><th style="text-align:left">소속</th><th style="text-align:left">직책 / 역할</th><th style="text-align:left">성명</th><th style="text-align:left">확인 일자</th><th style="text-align:left">서명</th></tr></thead><tbody><tr><td style="text-align:left"><strong>현업 검수자 (정)</strong></td><td style="text-align:left">SK가스 G.Hub 설비기술팀</td><td style="text-align:left">현업 CM 담당자</td><td style="text-align:left">(서명)</td><td style="text-align:left">2027-01-08</td><td style="text-align:left">______________</td></tr><tr><td style="text-align:left"><strong>현업 검수자 (부)</strong></td><td style="text-align:left">SK가스 G.Hub 설비기술팀</td><td style="text-align:left">현업 CM / 실무자</td><td style="text-align:left">(서명)</td><td style="text-align:left">2027-01-08</td><td style="text-align:left">______________</td></tr><tr><td style="text-align:left"><strong>보안·인프라 확인</strong></td><td style="text-align:left">SK가스 G.Hub IT/보안팀</td><td style="text-align:left">인프라·보안 담당자</td><td style="text-align:left">(서명)</td><td style="text-align:left">2027-01-08</td><td style="text-align:left">______________</td></tr><tr><td style="text-align:left"><strong>발주 승인자</strong></td><td style="text-align:left">SK가스 G.Hub 설비기술팀</td><td style="text-align:left">발주 PM</td><td style="text-align:left">(서명)</td><td style="text-align:left">2027-01-08</td><td style="text-align:left">______________</td></tr><tr><td style="text-align:left"><strong>수행 책임자</strong></td><td style="text-align:left">진네트웍스</td><td style="text-align:left">수행 PM</td><td style="text-align:left">(서명)</td><td style="text-align:left">2027-01-08</td><td style="text-align:left">______________</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>TS-05-02 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

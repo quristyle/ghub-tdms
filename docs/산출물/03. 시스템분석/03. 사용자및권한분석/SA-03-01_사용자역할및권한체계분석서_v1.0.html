@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SA-03-01 사용자 역할 및 권한 체계 분석서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">03. 시스템분석 표준 산출물</div>
+      </div>
+      <div class="doc-id">SA-03-01 · v1.0</div>
+    </div>
+    <h1>사용자 역할 및 권한 체계 분석서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>SA-03-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>근거 자료</strong></td><td style="text-align:left"><code>packages/contracts/src/permissions.ts</code>, <code>db/migrations/0016,0028~0031</code>, <code>docs/접속권한_화면별_버튼_및_기능_권한_분석서.md</code></td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>03. 시스템분석 &gt; 03. 사용자및권한분석</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 권한 모델 아키텍처 (3계층 평가 체계)</h2>
+<p>GHub TDMS는 현업 CM이 확정한 **고정 36리프 권한 트리(<code>D-29</code>, <code>D-39</code>)<strong>와 재구축 과정에서 고도화된 </strong>사용자 개인 오버라이드(<code>0016</code>) + 그룹별 메뉴 C/R/U/D 매트릭스(<code>0028</code>~<code>0031</code>)**를 결합하여 서버(API)와 화면(UI 버튼) 양단에서 일관된 인가를 수행한다.</p>
+<div class="diagram-box"><div class="diagram-label">DIAGRAM / FLOW</div><pre><code>[요청 수신 (인증된 세션)]
+   │
+   ├─ 1) role == &#x27;ADMIN&#x27; ? ──────────────────────────► 무조건 허용 (단, 마지막 관리자 강등/중지는 409)
+   │
+   ├─ 2) 트리에 등록되지 않은 공통 기능인가? ─────────► 로그인 전원 허용 (D-29 기본 개방 원칙)
+   │     (예: 마이페이지, 도움말, 참조용 반출, 즐겨찾기, 반출자료 다운로드)
+   │
+   └─ 3) 제한 대상 기능 (36리프 키 / 메뉴 C·R·U·D)
+         ├─ 사용자 개인 권한(user_permissions) 존재? ─► 개인 설정 우선 적용 (ALLOW / DENY)
+         ├─ 소속 그룹 권한(group_permissions) 조회 ───► leaf 키 Y 여부 판정
+         └─ 그룹 메뉴 권한(group_menu_permissions) ───► 화면 접속(R) 및 버튼(C/R/U/D) 제어</code></pre></div>
+<hr />
+<h2>2. 역할(Role) 및 기본 사용자 그룹 정의</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">역할 / 그룹</th><th style="text-align:left"><code>users.role</code></th><th style="text-align:left">기본 허용 범위</th><th style="text-align:left">제한 범위</th><th style="text-align:left">대표 시드 계정</th></tr></thead><tbody><tr><td style="text-align:left"><strong>시스템 관리자</strong></td><td style="text-align:left"><code>ADMIN</code></td><td style="text-align:left">전 화면(23종), 전 기능(36리프 + 메뉴 CRUD), 보관함 완전삭제, 동적 메뉴 관리</td><td style="text-align:left">없음 (단, 마지막 활성 관리자 보호 적용)</td><td style="text-align:left"><code>admin</code> (<code>설비기술팀</code>)</td></tr><tr><td style="text-align:left"><strong>CM 담당자 그룹</strong></td><td style="text-align:left"><code>VIEWER</code></td><td style="text-align:left">TDB/MDB 조회·편집·반입·검수·수정용 반출·Tag 이력·비고 작성 (권한 34개)</td><td style="text-align:left">삭제 보관함 완전삭제(<code>purge</code>), 동적 메뉴 관리 등 ADMIN 전용</td><td style="text-align:left"><code>cm</code> (<code>설비기술팀</code>)</td></tr><tr><td style="text-align:left"><strong>조회전용 그룹</strong></td><td style="text-align:left"><code>VIEWER</code></td><td style="text-align:left">TDB 조회, TDB 상세, MDB 조회, MDB 상세, 참조용/기타 반출, 즐겨찾기, 마이페이지, 도움말</td><td style="text-align:left">반입·검수, TDB/MDB 관리, 수정용 반출, 비고 편집, 운영관리 화면 전체 차단</td><td style="text-align:left"><code>viewer</code> (<code>조회전용</code>)</td></tr><tr><td style="text-align:left"><strong>미소속 / 협력사 계정</strong></td><td style="text-align:left"><code>VIEWER</code></td><td style="text-align:left">그룹 미배정 시 기본 공통 화면만 허용 (관리자 그룹 배정 또는 개인 권한 부여 필요)</td><td style="text-align:left">모든 제한 기능 차단</td><td style="text-align:left">신규 등록자</td></tr></tbody></table></div>
+<hr />
+<h2>3. 핵심 권한 운영 규칙 (기동 검증 및 즉시 반영)</h2>
+<ol><li><strong>트리 구조 코드 고정</strong>: 권한 트리는 <code>packages/contracts/src/permissions.ts</code>에 상수로 고정된다. 화면에서 임의 키를 추가·삭제할 수 없으며, 트리에 없는 키로 저장 요청 시 HTTP <code>422</code>를 반환한다.</li><li><strong>선언형 권한 기동 검증(Fail-Fast)</strong>: Fastify 서버 기동 시 <code>onReady</code> 훅이 전체 211개 라우트를 검사하여 권한 선언(<code>auth</code>/<code>permission</code>)이 빠진 엔드포인트가 1개라도 있으면 기동을 중단한다.</li><li><strong>권한 변경 즉시 반영</strong>: 관리자가 그룹/개인/메뉴 권한을 저장하면 PostgreSQL <code>NOTIFY cache_perm</code> 이벤트가 방송되어 API 인메모리 캐시가 즉시 무효화되며, 사용자가 재로그인하지 않아도 다음 요청부터 메뉴와 버튼이 즉시 반영된다.</li><li><strong>UI 노출 정책 (숨김 vs 흐림)</strong>:</li></ol>
+<ul><li><strong>화면(메뉴) 접속 권한 없음</strong>: 상단/사이드바 메뉴에서 숨기고, URL 직접 입력 시 서버가 403 반환 및 <code>/no-access</code> 안내.</li><li><strong>화면 내 세부 기능·버튼 권한 없음</strong>: <code>v-permission</code> 디렉티브로 버튼을 비활성화(흐리게) 처리하되 내용 조회는 유지(<code>D-39</code> 비고 작성 등)하며, API 레벨에서 동일 권한을 이중 검증한다.</li></ul>
+<ol><li><strong>권한 관리 화면 자가 잠금 방지</strong>: 마지막 활성 <code>ADMIN</code> 계정을 비활성화하거나 <code>VIEWER</code>로 강등하려는 요청은 HTTP <code>409 Conflict</code>로 차단한다.</li></ol>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>SA-03-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DV-04-02 초기 데이터(Seed) 및 인덱스 적용 가이드 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">05. 개발 표준 산출물</div>
+      </div>
+      <div class="doc-id">DV-04-02 · v1.0</div>
+    </div>
+    <h1>초기 데이터(Seed) 및 인덱스 적용 가이드</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>DV-04-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>대상 DB</strong></td><td style="text-align:left">PostgreSQL 16 (<code>ghub_tdms</code>)</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>05. 개발 &gt; 04. 데이터베이스스크립트</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. PostgreSQL 확장 모듈 및 튜닝 적용</h2>
+<h3>1.1 필수 확장 3종 (<code>0001_extensions.sql</code>)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">확장명</th><th style="text-align:left">용도</th><th style="text-align:left">주요 적용 테이블/인덱스</th></tr></thead><tbody><tr><td style="text-align:left"><code>ltree</code></td><td style="text-align:left">EPC 계층 폴더 경로 및 서브트리 고속 조회</td><td style="text-align:left"><code>folders.path</code> + GiST 인덱스(<code>ix_folders_path</code>)</td></tr><tr><td style="text-align:left"><code>pg_trgm</code></td><td style="text-align:left">한글·도면번호 부분일치(<code>ILIKE &#x27;%...%&#x27;</code>) 가속</td><td style="text-align:left"><code>documents.search_text</code>, <code>mdb_files</code> GIN 인덱스</td></tr><tr><td style="text-align:left"><code>pgcrypto</code></td><td style="text-align:left">UUID/난수·암호화 유틸리티 지원</td><td style="text-align:left">인증·토큰·세션 생성</td></tr></tbody></table></div>
+<h3>1.2 PostgreSQL 운영 튜닝 기준 (<code>deploy/postgresql.tuning.conf</code>)</h3>
+<ul><li><code>jit = off</code>: 짧은 OLTP 조회 쿼리에서 JIT 컴파일 오버헤드 제거(필수).</li><li><code>log_min_duration_statement = 200</code>: 200ms 이상 슬로우 쿼리 상시 기록.</li><li><code>shared_preload_libraries = &#x27;pg_stat_statements&#x27;</code>: 주간 Top 20 쿼리 성능 관측.</li></ul>
+<hr />
+<h2>2. 마이그레이션 및 시드 실행 절차</h2>
+<div class="code-box"><div class="code-lang">BASH</div><pre><code># 1. 현재 스키마 적용 상태 및 해시 무결성 확인
+pnpm db:status
+
+# 2. 미적용 마이그레이션 순차 적용 (0001 ~ 0032)
+pnpm db:migrate
+
+# 3. 기본 시드 적재 (그룹·계정·권한·기본 폴더·메뉴·기준정보)
+pnpm db:seed
+
+# 4. 시드 계정 Scrypt 비밀번호 해시 적용 (초기: ghub + 아이디)
+node db/seed/hash.mjs
+
+# 5. (개발/검증 환경 한정) 샘플 TDB/MDB Blob 파일 생성
+node db/tools/seed-files.mjs
+node db/tools/seed-mdb.mjs</code></pre></div>
+<blockquote><strong>주의</strong>: <code>db/migrate.mjs</code>는 <code>schema_migrations</code>에 저장된 파일별 SHA-256 해시를 검증한다. 이미 적용된 마이그레이션 SQL을 수정하면 배포가 즉시 중단되므로, 스키마 변경은 반드시 새 순번 파일(<code>0033_...sql</code>)로 추가한다.</blockquote>
+<hr />
+<h2>3. 핵심 성능 인덱스 및 DB 트리거 요약</h2>
+<h3>3.1 주요 성능 인덱스 전략</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">인덱스명</th><th style="text-align:left">대상 테이블</th><th style="text-align:left">유형</th><th style="text-align:left">설계 목적 및 실측 효과</th></tr></thead><tbody><tr><td style="text-align:left"><code>ix_documents_recent</code> (<code>0008</code>)</td><td style="text-align:left"><code>documents</code></td><td style="text-align:left">Partial B-Tree (<code>updated_at DESC, id DESC</code>)</td><td style="text-align:left">Isometric·보관 제외 1페이지 조기 종료 (<code>51ms → 0.2ms</code>)</td></tr><tr><td style="text-align:left"><code>ix_documents_browse</code></td><td style="text-align:left"><code>documents</code></td><td style="text-align:left">B-Tree (<code>folder_id, updated_at DESC, id DESC</code>)</td><td style="text-align:left">특정 말단 폴더 내 고속 조회 (<code>0.54ms</code>)</td></tr><tr><td style="text-align:left"><code>ix_folders_path</code></td><td style="text-align:left"><code>folders</code></td><td style="text-align:left">GiST (<code>ltree</code>)</td><td style="text-align:left">서브트리 ID 조회 <code>0.64ms</code>, 폴더 이동 <code>8.16ms</code></td></tr><tr><td style="text-align:left"><code>ix_documents_search</code> / <code>ix_mdb_files_search</code></td><td style="text-align:left"><code>documents</code>, <code>mdb_files</code></td><td style="text-align:left">GIN (<code>gin_trgm_ops</code>)</td><td style="text-align:left">한글·도면번호 부분일치 <code>1.57ms ~ 9.44ms</code></td></tr><tr><td style="text-align:left"><code>ix_jobs_pick</code></td><td style="text-align:left"><code>jobs</code></td><td style="text-align:left">Partial B-Tree (<code>state=&#x27;queued&#x27;</code>)</td><td style="text-align:left">워커 <code>SKIP LOCKED</code> 즉각 선점</td></tr><tr><td style="text-align:left"><code>ix_files_current</code> (<code>0021</code>)</td><td style="text-align:left"><code>files</code></td><td style="text-align:left">Partial Unique</td><td style="text-align:left">자료별 현재본 세트(DWG+PDF) 정합성 보장</td></tr><tr><td style="text-align:left"><code>audit_log</code> 월 파티션 + BRIN</td><td style="text-align:left"><code>audit_log</code></td><td style="text-align:left">Partition + BRIN</td><td style="text-align:left">연 50만 건 × 10년 감사 로그 경량 보관</td></tr></tbody></table></div>
+<h3>3.2 핵심 DB 함수·트리거 (<code>0006</code>, <code>0007</code>)</h3>
+<ul><li><code>folder_create</code> / <code>folder_reparent</code>: 폴더 생성·이동 시 순환 참조 차단 및 <code>ltree</code> 경로 일괄 갱신.</li><li><code>trg_document_count</code> / <code>trg_mdb_file_count</code>: 자료 추가·보관·이동 시 폴더별 자료 수 실시간 집계.</li><li><code>notify_job_enqueued</code>: <code>jobs</code> INSERT 시 <code>pg_notify(&#x27;job_enqueued&#x27;, ...)</code> 자동 발행.</li><li><code>trg_audit_immutable</code>: <code>audit_log</code>의 <code>UPDATE</code> / <code>DELETE</code>를 DB 엔진 수준에서 영구 차단.</li></ul>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>DV-04-02 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

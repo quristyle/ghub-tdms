@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TS-04-02 시스템 테스트 결과 보고서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">06. 테스트 표준 산출물</div>
+      </div>
+      <div class="doc-id">TS-04-02 · v1.0</div>
+    </div>
+    <h1>시스템 테스트 결과 보고서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>TS-04-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>종합 판정</strong></td><td style="text-align:left"><strong>합격 (성능 15/15 항목 초과 달성 · 보안 진단 25건 구조적 해소 완료)</strong></td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>06. 테스트 &gt; 04. 시스템테스트</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 성능 테스트 종합 평가</h2>
+<h3>1.1 데이터베이스 및 조회 성능 (실규모 5배 · 52,000건 실측)</h3>
+<p>실제 사업장 도면 수(10,827건)의 <strong>약 5배인 52,000건</strong>을 PostgreSQL 16에 적재해 측정한 결과, 모든 핵심 쿼리가 목표치(목록 150ms, 폴더 50ms)를 <strong>최소 6배에서 최대 2,000배 이상 여유 있게 초과 달성</strong>하였다.</p>
+<ul><li><strong>목록 1페이지</strong>: 초기 측정 시 <code>51ms</code>(Seq Scan)였으나 <code>0008_browse_index_fix.sql</code> 정렬키 선두 짝 인덱스를 보강하여 **<code>0.07ms ~ 0.2ms</code>(255배 개선)** 달성.</li><li><strong>깊은 페이지(37,000번째)</strong>: <code>OFFSET</code> 금지 및 keyset 커서 페이징 적용으로 **<code>2.45ms</code>** 일정 유지.</li><li><strong>폴더 편집</strong>: 기존 수십 초(문자열 치환+디스크 이동)에서 <code>ltree</code> DB 트랜잭션만으로 **이름변경 <code>0.89ms</code>, 이동 <code>8.16ms</code>** 달성.</li><li>*(참고: 개발 시 원격 DB 네트워크 RTT 기준선은 <code>/health</code> 54ms이며, 운영 서버는 동일 호스트 로컬 소켓/루프백 연결로 목록 API p95 ~10ms 수준 달성)*</li></ul>
+<h3>1.2 프론트엔드 번들 및 렌더링 성능</h3>
+<ul><li><strong>초기 번들</strong>: <code>vendor 38.9KB + index 4.0KB = 42.9KB gzip</code> (목표 150KB 대비 <strong>28.6%</strong>).</li><li><strong>화면별 지연 로딩 청크</strong>: 최소 <code>1.7KB</code>(MDB 상세) ~ 최대 <code>5.8KB</code>(MDB 관리) (목표 80KB 대비 <strong>7.3%</strong>).</li><li><strong>가상 스크롤 및 캐싱</strong>: <code>@tanstack/vue-virtual</code>로 1만 행 DOM 40개 유지, <code>@tanstack/vue-query</code> 120ms hover prefetch로 상세 진입 체감 0ms.</li></ul>
+<hr />
+<h2>2. 보안 테스트 종합 평가</h2>
+<p>기존 외부 보안 진단 지적사항 <strong>25건(높음 7 · 중간 13 · 낮음 5)</strong> 및 양호 통제 20건 승계 여부를 전수 검증하였다.</p>
+<ul><li><strong>접근통제·인증</strong>: Nginx 최전단 허용 IP(<code>tdms-allow.conf</code>) + <code>TRUST_PROXY=2</code>, Scrypt + 5회 15분 잠금 + Microsoft Authenticator TOTP 2차 인증(AES-256-GCM) + 선언형 라우트 권한 기동 검증 통과.</li><li><strong>파일·업로드·전송 보안</strong>: 2GB 상한, 매직바이트 검증, Zip Bomb/경로이탈 차단(11개 단위 테스트), <code>X-Accel-Redirect</code> 내부 경로 격리 통과.</li><li><strong>감사 및 데이터 무결성</strong>: <code>audit_log</code> 월별 파티션 + 수정/삭제 영구 차단 트리거(<code>trg_audit_immutable</code>) + 마지막 활성 관리자 보호(HTTP 409) 통과.</li><li><strong>전환 전 필수 확인 1건</strong>: 개발 편의용 그룹 자동 로그인(<code>quick-login</code>)은 운영 전환 시 비활성화하고 <code>AUTH_TOTP=required</code> 적용 상태를 컷오버 체크리스트(<code>DP-01-02</code>)에서 최종 확인한다.</li></ul>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>TS-04-02 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

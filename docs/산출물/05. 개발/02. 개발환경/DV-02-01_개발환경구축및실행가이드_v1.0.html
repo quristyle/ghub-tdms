@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DV-02-01 개발 환경 구축 및 실행 가이드 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">05. 개발 표준 산출물</div>
+      </div>
+      <div class="doc-id">DV-02-01 · v1.0</div>
+    </div>
+    <h1>개발 환경 구축 및 실행 가이드</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>DV-02-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>참고 문서</strong></td><td style="text-align:left"><code>README.md</code>, <code>.env.example</code>, <code>devctl/README.md</code></td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>05. 개발 &gt; 02. 개발환경</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 사전 요구 사항 (Prerequisites)</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">구성 요소</th><th style="text-align:left">권장 버전</th><th style="text-align:left">용도</th><th style="text-align:left">설치 확인 명령</th></tr></thead><tbody><tr><td style="text-align:left"><strong>OS</strong></td><td style="text-align:left">Ubuntu 24.04 LTS (또는 WSL2 / Windows 11)</td><td style="text-align:left">개발 및 운영 동일 환경</td><td style="text-align:left"><code>uname -a</code></td></tr><tr><td style="text-align:left"><strong>Node.js</strong></td><td style="text-align:left"><code>&gt;= 22.x</code> (실사용 <code>v22.20.0</code>)</td><td style="text-align:left"><code>@tdms/api</code>, <code>@tdms/web</code>, <code>@tdms/contracts</code>, <code>db/tools</code></td><td style="text-align:left"><code>node -v</code></td></tr><tr><td style="text-align:left"><strong>pnpm</strong></td><td style="text-align:left"><code>10.33.0</code> (<code>corepack enable</code>)</td><td style="text-align:left">워크스페이스 의존성 및 모노레포 스크립트</td><td style="text-align:left"><code>pnpm -v</code></td></tr><tr><td style="text-align:left"><strong>Python</strong></td><td style="text-align:left"><code>&gt;= 3.12</code> (<code>python3.12-venv</code>)</td><td style="text-align:left"><code>packages/worker</code> (<code>tdms-worker</code>)</td><td style="text-align:left"><code>python3 --version</code></td></tr><tr><td style="text-align:left"><strong>PostgreSQL</strong></td><td style="text-align:left"><code>16.x</code> (<code>ltree</code>, <code>pg_trgm</code>, <code>pgcrypto</code>)</td><td style="text-align:left">업무 DB, 작업 큐, 감사 로그</td><td style="text-align:left"><code>psql --version</code></td></tr><tr><td style="text-align:left"><strong>변환 도구(선택)</strong></td><td style="text-align:left">LibreOffice(<code>soffice</code>), LibreDWG(<code>dwg2dxf</code>)</td><td style="text-align:left">워커 DWG/오피스 PDF 미리보기 변환</td><td style="text-align:left"><code>which soffice dwg2dxf</code></td></tr></tbody></table></div>
+<hr />
+<h2>2. 초기 환경 구성 절차</h2>
+<h3>2.1 저장소 클론 및 의존성 설치</h3>
+<div class="code-box"><div class="code-lang">BASH</div><pre><code>git clone &lt;repository-url&gt; ghub-tdms
+cd ghub-tdms
+pnpm install --frozen-lockfile</code></pre></div>
+<h3>2.2 환경변수(<code>.env</code>) 설정</h3>
+<div class="code-box"><div class="code-lang">BASH</div><pre><code>cp .env.example .env
+# 32자 이상 무작위 세션키 생성 후 .env의 SESSION_SECRET에 반영
+node -e &quot;console.log(require(&#x27;crypto&#x27;).randomBytes(48).toString(&#x27;base64url&#x27;))&quot;</code></pre></div>
+<ul><li>**저장소(<code>STORAGE_ROOT</code>) 선택**:</li><li>로컬 독립 개발: <code>STORAGE_ROOT=&lt;저장소&gt;/.storage</code> (샘플 파일은 <code>db/tools/seed-files.mjs</code>로 생성)</li><li>공용 개발 DB 연동 시: <code>./dev.sh storage mount</code> (sshfs 마운트) 사용하여 DB <code>blobs</code> 테이블과 물리 파일 일치 유지.</li><li><strong>TOTP 개발 옵션</strong>: 기본값 <code>AUTH_TOTP=required</code>. 자동 흐름 검증(<code>db/tools/*-flow-check.mjs</code>) 실행 시에만 로컬 <code>.env</code>에서 <code>AUTH_TOTP=off</code> 사용.</li></ul>
+<h3>2.3 데이터베이스 마이그레이션 및 초기 데이터 적재</h3>
+<div class="code-box"><div class="code-lang">BASH</div><pre><code>pnpm db:status                                   # 마이그레이션 적용 상태 확인
+pnpm db:migrate                                  # 0001~0032 순차 적용 (체크섬 검증)
+pnpm db:seed                                     # 기본 그룹·계정·권한·분류·메뉴 적재
+node db/seed/hash.mjs                            # 시드 계정 초기 비밀번호(ghub+아이디) 해싱
+node db/tools/seed-files.mjs &amp;&amp; node db/tools/seed-mdb.mjs   # 샘플 TDB/MDB Blob 생성</code></pre></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">시드 계정</th><th style="text-align:left">역할 (<code>role</code>)</th><th style="text-align:left">소속 그룹</th><th style="text-align:left">초기 비밀번호</th><th style="text-align:left">비고</th></tr></thead><tbody><tr><td style="text-align:left"><code>admin</code></td><td style="text-align:left"><code>ADMIN</code></td><td style="text-align:left">설비기술팀</td><td style="text-align:left"><code>ghubadmin</code></td><td style="text-align:left">첫 로그인 시 변경 강제</td></tr><tr><td style="text-align:left"><code>cm</code></td><td style="text-align:left"><code>VIEWER</code></td><td style="text-align:left">설비기술팀 (권한 34개)</td><td style="text-align:left"><code>ghubcm</code></td><td style="text-align:left">CM 업무 권한 부여</td></tr><tr><td style="text-align:left"><code>viewer</code></td><td style="text-align:left"><code>VIEWER</code></td><td style="text-align:left">조회전용</td><td style="text-align:left"><code>ghubviewer</code></td><td style="text-align:left">TDB/MDB 조회 및 참조 반출</td></tr></tbody></table></div>
+<h3>2.4 Python 워커 가상환경 구성</h3>
+<div class="code-box"><div class="code-lang">BASH</div><pre><code>cd packages/worker
+python3 -m venv .venv
+.venv/bin/pip install -e &quot;.[dev]&quot;
+.venv/bin/python -m tdms_worker --id 1</code></pre></div>
+<hr />
+<h2>3. 실행 및 검증 명령 (<code>devctl</code> 개발서버 제어판)</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">명령</th><th style="text-align:left">설명</th><th style="text-align:left">접속 주소</th></tr></thead><tbody><tr><td style="text-align:left"><code>./dev.sh</code></td><td style="text-align:left">브라우저 기반 개발서버 제어판 실행 (상태·로그·DB·검증 통합)</td><td style="text-align:left"><code>http://localhost:7070</code></td></tr><tr><td style="text-align:left"><code>./dev.sh tui</code></td><td style="text-align:left">터미널(TUI) 제어판 실행</td><td style="text-align:left">터미널</td></tr><tr><td style="text-align:left"><code>./dev.sh start</code></td><td style="text-align:left"><code>api</code> + <code>web</code> + <code>worker</code> 일괄 기동</td><td style="text-align:left">Web <code>http://localhost:5173</code>, API <code>:8080</code></td></tr><tr><td style="text-align:left"><code>./dev.sh stop</code> / <code>restart</code></td><td style="text-align:left">서비스 전체 또는 개별(<code>api</code>/<code>web</code>/<code>worker</code>) 중지·재시작</td><td style="text-align:left">-</td></tr><tr><td style="text-align:left"><code>pnpm -r typecheck</code></td><td style="text-align:left">전 패키지 TypeScript / Vue 타입 검사</td><td style="text-align:left">-</td></tr><tr><td style="text-align:left"><code>pnpm -r test</code></td><td style="text-align:left">Vitest 자동화 단위 테스트 29스위트(254건) 실행</td><td style="text-align:left">-</td></tr><tr><td style="text-align:left"><code>pnpm -r build</code></td><td style="text-align:left"><code>contracts</code> → <code>api</code> → <code>web</code> 프로덕션 빌드</td><td style="text-align:left">-</td></tr><tr><td style="text-align:left"><code>./dev.sh verify</code></td><td style="text-align:left">6종 E2E 흐름 검증(<code>db/tools/*-flow-check.mjs</code>, <code>queue-smoke.mjs</code>) 일괄 실행</td><td style="text-align:left">(개발 DB 전용)</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>DV-02-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

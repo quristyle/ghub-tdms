@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TS-01-01 마스터 테스트 계획서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">06. 테스트 표준 산출물</div>
+      </div>
+      <div class="doc-id">TS-01-01 · v1.0</div>
+    </div>
+    <h1>마스터 테스트 계획서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>TS-01-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>참고 기준</strong></td><td style="text-align:left"><code>docs/06-성능기준.md</code>, <code>docs/08-이행계획.md</code>, <code>RQ-06-01</code> RTM (153건)</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>06. 테스트 &gt; 01. 테스트계획</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 테스트 목적 및 기본 전략</h2>
+<p>기존 시스템(As-Is)의 <strong>자동화 테스트 0건</strong> 상태에서 탈피하여, 재구축 시스템(To-Be)의 모든 업무 규칙(111건 결정사항)·성능 목표·보안 통제를 <strong>실행 가능한 자동 검증 코드와 기계적 동등성 비교</strong>로 증명한다.</p>
+<div class="diagram-box"><div class="diagram-label">DIAGRAM / FLOW</div><pre><code>[1단계: 단위 테스트]     Vitest 29스위트 · 254건 (CI 매 푸시 자동 실행)
+       ▼
+[2단계: 통합(E2E) 테스트] db/tools/*-flow-check.mjs 6종 · 144건 (실제 API+DB+Blob+Queue)
+       ▼
+[3단계: 시스템·성능·보안] 52,000건 DB 부하 실측 + 번들 예산 + 보안 진단 25건 전수 검증
+       ▼
+[4단계: 섀도 비교 (2주)]  신·구 서버 동일 DB 스냅샷 조회 API 응답 JSON Diff
+       ▼
+[5단계: 사용자 인수(UAT)] 현업 CM·일반사용자 실무 시나리오 28건 검수 및 최종 승인</code></pre></div>
+<hr />
+<h2>2. 테스트 단계별 범위 및 도구</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">단계</th><th style="text-align:left">테스트 대상</th><th style="text-align:left">검증 도구 / 방식</th><th style="text-align:left">정량 목표 (합격 기준)</th><th style="text-align:left">담당</th></tr></thead><tbody><tr><td style="text-align:left"><strong>단위 테스트</strong></td><td style="text-align:left">Zod 계약, 리비전 상태 머신, 파일명·짝폴더 매칭, 비밀번호·TOTP·Zip 보안, 프론트 권한·정렬·트리·UI</td><td style="text-align:left">Vitest 3.2 (<code>pnpm -r test</code>)</td><td style="text-align:left">29스위트 254건 100% PASS</td><td style="text-align:left">개발 리드 / CI</td></tr><tr><td style="text-align:left"><strong>통합 테스트</strong></td><td style="text-align:left">TDB 반입·검수, TDB 관리, 반출이력, MDB/Tag 이력, 운영/권한/감사, 작업 큐(<code>SKIP LOCKED</code>)</td><td style="text-align:left"><code>db/tools/*-flow-check.mjs</code>, <code>queue-smoke.mjs</code></td><td style="text-align:left">6종 144건 100% PASS (멱등성 포함)</td><td style="text-align:left">BE 리드 / QA</td></tr><tr><td style="text-align:left"><strong>시스템·성능</strong></td><td style="text-align:left">52,000건(실규모 5배) DB 쿼리, API p95, 폴더 편집, 초기 번들, 1GB Zip 부하</td><td style="text-align:left">PostgreSQL <code>EXPLAIN ANALYZE</code>, k6, Vite build</td><td style="text-align:left">목록 &lt;150ms, 폴더 &lt;50ms, 번들 &lt;150KB</td><td style="text-align:left">AA / DB / 인프라</td></tr><tr><td style="text-align:left"><strong>보안 테스트</strong></td><td style="text-align:left">보안 진단 25건(높음 7·중간 13·낮음 5), TOTP 2FA, IP 경계, 업로드/Zip Bomb, 감사 불변성</td><td style="text-align:left"><code>SD-06-02</code> 점검표, API 부정 테스트</td><td style="text-align:left">높음 100% 및 전체 25/25건 해소</td><td style="text-align:left">AA / 발주 IT보안</td></tr><tr><td style="text-align:left"><strong>섀도·UAT</strong></td><td style="text-align:left">신·구 조회 응답 동등성(2주), 현업 실무 워크플로(반출→반입→검수→분기병합→MDB→백업)</td><td style="text-align:left">섀도 비교 스크립트 + UAT 체크리스트</td><td style="text-align:left">Critical/High 결함 0건, CM 승인 서명</td><td style="text-align:left">현업 CM / QA</td></tr></tbody></table></div>
+<hr />
+<h2>3. 진입·중단·완료 기준 (Entry / Suspension / Exit Criteria)</h2>
+<ul><li><strong>진입 기준</strong>: <code>pnpm -r typecheck</code> 및 <code>pnpm -r build</code> 오류 0건, 대상 환경 DB 마이그레이션(<code>0001~0032</code>) 적용 완료.</li><li><strong>중단 기준</strong>: Critical(치명) 결함으로 핵심 로그인·DB 연결·파일 저장이 불능인 경우 즉시 테스트 중단 후 긴급 수정·재배포.</li><li><strong>완료 기준</strong>:</li></ul>
+<ol><li>단위 테스트(254건) 및 통합 테스트(144건) <strong>100% 통과</strong>.</li><li>성능 목표(목록 p95 &lt; 150ms, 폴더 편집 &lt; 50ms, 초기 번들 &lt; 150KB) 전 항목 충족.</li><li>보안 진단 25건 조치 완료 및 운영 전환 보안 조건(<code>quick-login</code> 차단, <code>AUTH_TOTP=required</code>) 확인.</li><li>미결 결함 Critical 0건, High 0건, UAT 확인서(<code>TS-05-02</code>) 발주 PM·현업 CM 서명 완료.</li></ol>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>TS-01-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

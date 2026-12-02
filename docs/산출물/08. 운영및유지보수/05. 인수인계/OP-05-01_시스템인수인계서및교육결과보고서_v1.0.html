@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OP-05-01 시스템 인수인계서 및 교육 결과 보고서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">08. 운영및유지보수 표준 산출물</div>
+      </div>
+      <div class="doc-id">OP-05-01 · v1.0</div>
+    </div>
+    <h1>시스템 인수인계서 및 교육 결과 보고서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>OP-05-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>인수인계 및 교육 기간</strong></td><td style="text-align:left">2027-01-04 ~ 2027-01-15</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>08. 운영및유지보수 &gt; 05. 인수인계</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 시스템 인수인계 개요</h2>
+<p>본 문서는 SK가스 G.Hub 사업장 TDMS 재구축 완료에 따라 수행사(진네트웍스)가 발주사(SK가스 G.Hub 설비기술팀 및 IT/보안 운영팀)에 시스템 구성·소스·DB·배포·운영 노하우를 인계하고, 대상별 실무 교육을 실시한 결과를 기록한다.</p>
+<h3>1.1 핵심 운영 노하우 인계 항목 (필수 숙지 6대 포인트)</h3>
+<ol><li>**파일 불변 저장소(<code>/srv/tdms/blobs</code>) 원칙**: 디스크 내 파일을 수동으로 이동·삭제하지 않는다. 모든 경로·파일명·리비전은 DB 메타데이터로만 관리되며, 웹 컨테이너가 읽기전용(<code>:ro</code>)으로 <code>X-Accel-Redirect</code> 직송한다.</li><li>**전진 전용 마이그레이션(<code>db/migrate.mjs</code>)**: 이미 적용된 <code>0001~0032</code> SQL 파일은 체크섬이 기록되어 수정 불가. 스키마 변경은 항상 새 번호로 추가한다.</li><li><strong>자동 배포 및 3분 롤백</strong>: <code>main</code> 푸시만으로 검증→빌드→배포→헬스체크가 자동 실행되며, 이상 시 GitHub Actions <code>workflow_dispatch</code>에 직전 커밋 SHA만 입력하면 3분 내 원복된다.</li><li><strong>권한 변경 즉시 반영 및 마지막 관리자 보호</strong>: 권한(36리프·메뉴 CRUD) 변경은 <code>NOTIFY cache_perm</code>으로 재로그인 없이 즉시 적용되며, 마지막 활성 <code>ADMIN</code>은 시스템이 자동 보호(409)한다.</li><li><strong>TOTP 비상 해제</strong>: 관리자 본인 OTP 분실 시 서버 CLI <code>docker compose exec api node db/tools/reset-totp.mjs &lt;id&gt;</code>로 즉시 초기화할 수 있다.</li><li>**개발 제어판(<code>devctl</code>)**: 개발·검증 환경에서는 <code>./dev.sh</code>(<code>http://localhost:7070</code>)로 서비스·로그·DB·흐름 검증을 원클릭 제어한다.</li></ol>
+<hr />
+<h2>2. 대상별 사용자·관리자 교육 계획 및 결과</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:right">회차</th><th style="text-align:left">교육 과정명</th><th style="text-align:left">대상자</th><th style="text-align:left">일시 / 소요시간</th><th style="text-align:left">주요 커리큘럼</th><th style="text-align:center">교재 산출물</th><th style="text-align:left">참석 / 평가</th></tr></thead><tbody><tr><td style="text-align:right">1차</td><td style="text-align:left"><strong>시스템 관리자·인프라 운영 교육</strong></td><td style="text-align:left">IT/보안팀, 시스템 관리자</td><td style="text-align:left">2027-01-06 (2시간)</td><td style="text-align:left">Docker Compose·Nginx·PG16 구성, CI/CD 배포·롤백, <code>pgBackRest</code>/<code>restic</code> 백업·복구, 장애 런북, TOTP CLI</td><td style="text-align:center"><code>OP-01-01</code>, <code>OP-03-01</code>, <code>DP-02-01</code></td><td style="text-align:left">(실시 후 기입)</td></tr><tr><td style="text-align:right">2차</td><td style="text-align:left"><strong>CM 담당자 실무 심화 교육</strong></td><td style="text-align:left">설비기술팀 CM 담당자</td><td style="text-align:left">2027-01-07 (2시간)</td><td style="text-align:left">수정용 반출·미입고, 반입 11종 진단·확인필요·중복반출 분기병합, TDB/MDB 편집·짝폴더·보관함·Tag 이력, 권한 매트릭스</td><td style="text-align:center"><code>OP-02-02</code>, <code>SA-03-02</code></td><td style="text-align:left">(실시 후 기입)</td></tr><tr><td style="text-align:right">3차</td><td style="text-align:left"><strong>일반 사용자 활용 교육</strong></td><td style="text-align:left">사업장 도면 조회 사용자</td><td style="text-align:left">2027-01-08 (1시간)</td><td style="text-align:left">TOTP 2FA 최초 등록, TDB/MDB 검색·Isometric 토글, PDF.js 마크업·모바일 전체화면, 반출대기함 트리·다운로드, 마이페이지</td><td style="text-align:center"><code>OP-02-01</code></td><td style="text-align:left">(실시 후 기입)</td></tr></tbody></table></div>
+<hr />
+<h2>3. 인수인계 확인 서명</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">구분</th><th style="text-align:left">소속</th><th style="text-align:left">역할</th><th style="text-align:left">성명</th><th style="text-align:left">일자</th><th style="text-align:left">서명</th></tr></thead><tbody><tr><td style="text-align:left"><strong>인계자 (수행사)</strong></td><td style="text-align:left">진네트웍스</td><td style="text-align:left">수행 PM / 아키텍트</td><td style="text-align:left">(서명)</td><td style="text-align:left">2027-01-15</td><td style="text-align:left">______________</td></tr><tr><td style="text-align:left"><strong>인수자 (현업)</strong></td><td style="text-align:left">SK가스 G.Hub 설비기술팀</td><td style="text-align:left">현업 CM 담당자</td><td style="text-align:left">(서명)</td><td style="text-align:left">2027-01-15</td><td style="text-align:left">______________</td></tr><tr><td style="text-align:left"><strong>인수자 (운영/IT)</strong></td><td style="text-align:left">SK가스 G.Hub IT/보안팀</td><td style="text-align:left">시스템 운영 담당자</td><td style="text-align:left">(서명)</td><td style="text-align:left">2027-01-15</td><td style="text-align:left">______________</td></tr><tr><td style="text-align:left"><strong>확인자 (발주)</strong></td><td style="text-align:left">SK가스 G.Hub 설비기술팀</td><td style="text-align:left">발주 PM</td><td style="text-align:left">(서명)</td><td style="text-align:left">2027-01-15</td><td style="text-align:left">______________</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>OP-05-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

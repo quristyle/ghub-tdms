@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OP-01-01 시스템 관리자 운영 매뉴얼 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">08. 운영및유지보수 표준 산출물</div>
+      </div>
+      <div class="doc-id">OP-01-01 · v1.0</div>
+    </div>
+    <h1>시스템 관리자 운영 매뉴얼</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>OP-01-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>대상 독자</strong></td><td style="text-align:left">시스템 관리자 (<code>ADMIN</code>), 사내 IT/인프라 운영 담당자</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>참고 문서</strong></td><td style="text-align:left"><code>docs/07-운영배포.md</code>, <code>deploy/README.md</code>, <code>deploy/docker-compose.yml</code></td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>08. 운영및유지보수 &gt; 01. 운영매뉴얼</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 운영 서비스 구성 및 기동·중지 명령</h2>
+<p>운영 서버(<code>/srv/tdms</code>)는 Docker Compose 기반 3개 컨테이너(<code>api</code>, <code>web</code>, <code>worker</code>)와 호스트 Nginx + PostgreSQL 16으로 구성된다.</p>
+<div class="code-box"><div class="code-lang">BASH</div><pre><code># 전체 상태 확인
+cd /srv/tdms &amp;&amp; docker compose ps
+
+# 전체 기동 / 중지 / 개별 재시작
+docker compose up -d
+docker compose down
+docker compose restart api          # api / web / worker 개별 재시작
+
+# 워커 수평 확장 (대량 변환·Zip 적체 시)
+docker compose up -d --scale worker=2
+
+# 호스트 Nginx 문법 검사 및 무중단 리로드
+sudo nginx -t &amp;&amp; sudo systemctl reload nginx</code></pre></div>
+<hr />
+<h2>2. 로그·헬스·성능 관측</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">관측 대상</th><th style="text-align:left">확인 명령 / 경로</th><th style="text-align:left">정상 기준</th></tr></thead><tbody><tr><td style="text-align:left"><strong>헬스체크</strong></td><td style="text-align:left"><code>curl -s http://127.0.0.1:5570/api/health</code></td><td style="text-align:left"><code>HTTP 200</code> (DB·작업큐 정상)</td></tr><tr><td style="text-align:left"><strong>Prometheus 지표</strong></td><td style="text-align:left"><code>GET /api/metrics</code></td><td style="text-align:left">요청 p95, 커넥션 풀, 메모리 정상</td></tr><tr><td style="text-align:left"><strong>API / Worker 로그</strong></td><td style="text-align:left"><code>docker compose logs -f --tail=200 api worker</code></td><td style="text-align:left"><code>pino</code> JSON, 5xx 오류 0건</td></tr><tr><td style="text-align:left"><strong>PostgreSQL 슬로우 쿼리</strong></td><td style="text-align:left"><code>/var/log/postgresql/</code> (<code>&gt;= 200ms</code>), <code>pg_stat_statements</code></td><td style="text-align:left">상위 쿼리 50ms 이하</td></tr><tr><td style="text-align:left"><strong>작업 큐 상태</strong></td><td style="text-align:left"><code>SELECT state, count(*) FROM ghub_tdms.jobs GROUP BY state;</code></td><td style="text-align:left"><code>queued</code>/<code>running</code> 장기 적체 0건</td></tr><tr><td style="text-align:left"><strong>디스크 용량</strong></td><td style="text-align:left"><code>df -h /srv/tdms &amp;&amp; du -sh /srv/tdms/{blobs,tmp,backup}</code></td><td style="text-align:left">전체 사용률 &lt; 80%</td></tr></tbody></table></div>
+<hr />
+<h2>3. 백업 및 복구 운영</h2>
+<h3>3.1 백업 정책 (이중화)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">대상</th><th style="text-align:left">백업 수단</th><th style="text-align:left">주기</th><th style="text-align:left">보존 기간</th><th style="text-align:left">비고</th></tr></thead><tbody><tr><td style="text-align:left">**DB (<code>ghub_tdms</code>)**</td><td style="text-align:left"><code>pgBackRest</code> (전체+증분+WAL) + UI 백업(<code>pg_dump</code>)</td><td style="text-align:left">전체 주 1회 / 증분 일 1회</td><td style="text-align:left">90일 (PITR 지원)</td><td style="text-align:left">백업 이력(<code>backup_runs</code>) 영구 보존</td></tr><tr><td style="text-align:left">**Blob (<code>/srv/tdms/blobs</code>)**</td><td style="text-align:left"><code>restic</code> (중복제거·암호화)</td><td style="text-align:left">일 1회</td><td style="text-align:left">90일</td><td style="text-align:left">불변 파일 특성상 증분 고속</td></tr><tr><td style="text-align:left"><strong>설정·배포 파일</strong></td><td style="text-align:left">Git 저장소 (<code>deploy/</code>, <code>nginx/</code>)</td><td style="text-align:left">변경 커밋 시</td><td style="text-align:left">영구</td><td style="text-align:left"><code>.env</code>는 서버 오프라인 안전 보관</td></tr></tbody></table></div>
+<h3>3.2 긴급 복구 절차 (분기 1회 리허설 필수)</h3>
+<ol><li>서비스 중지: <code>cd /srv/tdms &amp;&amp; docker compose stop api worker</code></li><li>DB 복원: <code>pgBackRest restore</code> 또는 <code>pg_restore -d ghub_tdms &lt;백업.dump&gt;</code></li><li>Blob 복원: <code>restic restore latest --target /srv/tdms/blobs</code></li><li>정합성 검증(<code>blobs.refcount</code> 대조) 후 서비스 재기동: <code>docker compose up -d</code></li></ol>
+<hr />
+<h2>4. 계정·TOTP·보안 운영 절차</h2>
+<ul><li><strong>사용자 TOTP 분실/기기 교체</strong>: <code>사용자 관리(/users)</code> 화면에서 대상자 <code>[OTP 초기화]</code> 클릭.</li><li><strong>관리자 본인 TOTP 잠김 시 비상 CLI</strong>:</li></ul>
+<div class="code-box"><div class="code-lang">BASH</div><pre><code>cd /srv/tdms
+docker compose exec api node db/tools/reset-totp.mjs --list      # 등록 현황 확인
+docker compose exec api node db/tools/reset-totp.mjs &lt;아이디&gt;    # 특정 계정 초기화</code></pre></div>
+<ul><li><strong>허용 IP 관리</strong>: <code>/etc/nginx/tdms-allow.conf</code> 수정 → <code>sudo nginx -t &amp;&amp; sudo systemctl reload nginx</code> (분기 1회 검토).</li><li><strong>보안 패치·취약점 점검</strong>: OS <code>unattended-upgrades</code> 자동 적용, <code>pnpm audit</code>·<code>pip-audit</code> CI 실행, 월 1회 감사 로그 대량 다운로드 이상 징후 검토, 분기 1회 퇴직자·미사용 계정 비활성화.</li></ul>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>OP-01-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

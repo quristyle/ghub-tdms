@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TS-01-02 테스트 일정·환경 및 범위 관리표 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">06. 테스트 표준 산출물</div>
+      </div>
+      <div class="doc-id">TS-01-02 · v1.0</div>
+    </div>
+    <h1>테스트 일정·환경 및 범위 관리표</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>TS-01-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>06. 테스트 &gt; 01. 테스트계획</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 단계별 테스트 일정 및 범위</h2>
+<div class="table-wrap"><table class="data-table dense"><thead><tr><th style="text-align:left">단계</th><th style="text-align:left">테스트 명칭</th><th style="text-align:left">기간</th><th style="text-align:left">대상 범위</th><th style="text-align:right">테스트 케이스 수</th><th style="text-align:left">환경</th><th style="text-align:left">담당</th><th style="text-align:left">완료 기준</th></tr></thead><tbody><tr><td style="text-align:left">1</td><td style="text-align:left">단위 테스트 (UT)</td><td style="text-align:left">상시 (CI 매 푸시)</td><td style="text-align:left"><code>contracts</code>, <code>api</code>, <code>web</code> 29개 스위트</td><td style="text-align:right">254건</td><td style="text-align:left">로컬 / GitHub Runner</td><td style="text-align:left">개발팀 / CI</td><td style="text-align:left">100% PASS</td></tr><tr><td style="text-align:left">2</td><td style="text-align:left">통합 테스트 (IT)</td><td style="text-align:left">2026-10-25 ~ 12-12</td><td style="text-align:left">반입·관리·반출·MDB·운영·작업큐 6대 흐름</td><td style="text-align:right">144건</td><td style="text-align:left">개발 DB + <code>devctl</code></td><td style="text-align:left">BE / QA</td><td style="text-align:left">100% PASS</td></tr><tr><td style="text-align:left">3</td><td style="text-align:left">성능·부하 테스트</td><td style="text-align:left">2026-10-25 ~ 12-18</td><td style="text-align:left">52,000건 DB 쿼리 12종, API 5종, 번들 14화면</td><td style="text-align:right">24항목</td><td style="text-align:left">PG16 + 운영 컨테이너</td><td style="text-align:left">AA / DB</td><td style="text-align:left">전 항목 목표치 미만</td></tr><tr><td style="text-align:left">4</td><td style="text-align:left">보안 테스트</td><td style="text-align:left">2026-11-26 ~ 12-18</td><td style="text-align:left">보안 진단 25건, OWASP Top 10, TOTP, 권한 격리</td><td style="text-align:right">25항목</td><td style="text-align:left">운영/스테이징 환경</td><td style="text-align:left">AA / 보안팀</td><td style="text-align:left">25/25건 적합</td></tr><tr><td style="text-align:left">5</td><td style="text-align:left">섀도 비교 (Shadow)</td><td style="text-align:left">2026-12-21 ~ 01-03</td><td style="text-align:left">신·구 서버 동일 스냅샷 조회 API JSON Diff</td><td style="text-align:right">주요 조회 25 API</td><td style="text-align:left">섀도 병행 환경</td><td style="text-align:left">현업 CM / QA</td><td style="text-align:left">의도치 않은 Diff 0건</td></tr><tr><td style="text-align:left">6</td><td style="text-align:left">사용자 인수 (UAT)</td><td style="text-align:left">2026-12-25 ~ 01-08</td><td style="text-align:left">TDB/MDB/뷰어/권한/운영 실무 시나리오</td><td style="text-align:right">28시나리오</td><td style="text-align:left">운영 준비 환경</td><td style="text-align:left">현업 CM / 발주 PM</td><td style="text-align:left">100% 통과 및 서명</td></tr></tbody></table></div>
+<hr />
+<h2>2. 테스트 환경 구성표</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">환경 구분</th><th style="text-align:left">용도</th><th style="text-align:left">서버 / 호스트</th><th style="text-align:left">DB 구성</th><th style="text-align:left">테스트 데이터 규모</th><th style="text-align:left">인증 설정</th></tr></thead><tbody><tr><td style="text-align:left"><strong>CI Runner</strong></td><td style="text-align:left">단위 테스트·타입·빌드 자동화</td><td style="text-align:left">GitHub <code>ubuntu-latest</code> (Node 22)</td><td style="text-align:left">Mock / 순수 함수</td><td style="text-align:left">단위 픽스처</td><td style="text-align:left">N/A</td></tr><tr><td style="text-align:left"><strong>개발·통합 환경</strong></td><td style="text-align:left">E2E 흐름 검증(<code>devctl</code>)</td><td style="text-align:left">로컬 Ubuntu + <code>devctl</code> (<code>:5173</code>, <code>:8080</code>)</td><td style="text-align:left">PostgreSQL 16 (<code>ghub_tdms</code>)</td><td style="text-align:left">샘플 + 시드 Blob</td><td style="text-align:left"><code>AUTH_TOTP=off</code> (흐름 검증 시 한정)</td></tr><tr><td style="text-align:left"><strong>부하·성능 환경</strong></td><td style="text-align:left">대용량 쿼리·인덱스 검증</td><td style="text-align:left">PG16 (<code>127.0.0.1:31015</code>)</td><td style="text-align:left"><code>ghub_tdms</code></td><td style="text-align:left"><strong>52,000건</strong> (실규모 5배)</td><td style="text-align:left">실측 쿼리 / k6</td></tr><tr><td style="text-align:left"><strong>스테이징·UAT 환경</strong></td><td style="text-align:left">섀도 비교·보안·현업 UAT</td><td style="text-align:left"><code>han</code> (<code>tdms.jsini.co.kr</code>, Docker Compose)</td><td style="text-align:left">PG16 + 실이관 스냅샷</td><td style="text-align:left">TDB 10,827 + MDB 1,200</td><td style="text-align:left"><code>AUTH_TOTP=required</code>, <code>TRUST_PROXY=2</code></td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>TS-01-02 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DP-02-02 배포 결과 검증 항목표 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">07. 배포및전환 표준 산출물</div>
+      </div>
+      <div class="doc-id">DP-02-02 · v1.0</div>
+    </div>
+    <h1>배포 결과 검증 항목표</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>DP-02-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>07. 배포및전환 &gt; 02. 배포절차</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 운영 배포 결과 검증 항목표 (16항목)</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">검증 ID</th><th style="text-align:left">영역</th><th style="text-align:left">검증 항목</th><th style="text-align:left">검증 명령 / 절차</th><th style="text-align:left">기대 결과</th><th style="text-align:center">판정</th></tr></thead><tbody><tr><td style="text-align:left"><code>VER-01</code></td><td style="text-align:left">컨테이너</td><td style="text-align:left"><code>api</code>, <code>web</code>, <code>worker</code> 3개 컨테이너 기동 및 healthy</td><td style="text-align:left"><code>cd /srv/tdms &amp;&amp; docker compose ps</code></td><td style="text-align:left">3개 모두 <code>Up (healthy)</code></td><td style="text-align:center">확인대기</td></tr><tr><td style="text-align:left"><code>VER-02</code></td><td style="text-align:left">헬스체크</td><td style="text-align:left">API·DB·작업큐 헬스 엔드포인트</td><td style="text-align:left"><code>curl -i http://127.0.0.1:5570/api/health</code></td><td style="text-align:left"><code>HTTP 200</code>, <code>db: ok</code></td><td style="text-align:center">확인대기</td></tr><tr><td style="text-align:left"><code>VER-03</code></td><td style="text-align:left">TLS/도메인</td><td style="text-align:left">HTTPS 인증서·TLS 1.2/1.3 및 HSTS 헤더</td><td style="text-align:left"><code>curl -I https://tdms.jsini.co.kr</code></td><td style="text-align:left"><code>200 OK</code>, <code>Strict-Transport-Security</code></td><td style="text-align:center">확인대기</td></tr><tr><td style="text-align:left"><code>VER-04</code></td><td style="text-align:left">접근통제</td><td style="text-align:left">허용 IP 외 접속 차단(<code>tdms-allow.conf</code>)</td><td style="text-align:left">미허용 대역에서 접속 테스트</td><td style="text-align:left"><code>HTTP 403 Forbidden</code></td><td style="text-align:center">확인대기</td></tr><tr><td style="text-align:left"><code>VER-05</code></td><td style="text-align:left">보안헤더</td><td style="text-align:left"><code>nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy</code></td><td style="text-align:left">응답 헤더 전수 확인</td><td style="text-align:left">4종 보안 헤더 모두 존재</td><td style="text-align:center">확인대기</td></tr><tr><td style="text-align:left"><code>VER-06</code></td><td style="text-align:left">인증/MFA</td><td style="text-align:left">TOTP 2차 인증 강제 및 <code>quick-login</code> 차단</td><td style="text-align:left">로그인 화면 확인 및 API 직접 호출</td><td style="text-align:left">TOTP 필수, <code>quick-login</code> 비활성</td><td style="text-align:center">확인대기</td></tr><tr><td style="text-align:left"><code>VER-07</code></td><td style="text-align:left">DB 스키마</td><td style="text-align:left">마이그레이션 <code>0001~0032</code> 적용 및 체크섬 일치</td><td style="text-align:left"><code>docker compose exec api node db/migrate.mjs status</code></td><td style="text-align:left">미적용 0건, 체크섬 100% 일치</td><td style="text-align:center">확인대기</td></tr><tr><td style="text-align:left"><code>VER-08</code></td><td style="text-align:left">파일직송</td><td style="text-align:left">Nginx <code>X-Accel-Redirect</code> + <code>/_blob</code> 직접 접근 차단</td><td style="text-align:left">정상 다운로드 + <code>/_blob/...</code> 직접 URL 호출</td><td style="text-align:left">정상 다운 200, 직접 접근 404</td><td style="text-align:center">확인대기</td></tr><tr><td style="text-align:left"><code>VER-09</code></td><td style="text-align:left">업로드보안</td><td style="text-align:left">2GB 상한 및 매직바이트 불일치 파일 차단</td><td style="text-align:left">위장 확장자 업로드 테스트</td><td style="text-align:left"><code>HTTP 400/415</code> 거부</td><td style="text-align:center">확인대기</td></tr><tr><td style="text-align:left"><code>VER-10</code></td><td style="text-align:left">워커변환</td><td style="text-align:left">DWG/DXF/오피스 PDF 미리보기 변환</td><td style="text-align:left"><code>deploy/진단-미리보기.sh</code> + 샘플 DWG 열람</td><td style="text-align:left">PDF 생성 및 PDF.js 정상 표시</td><td style="text-align:center">확인대기</td></tr><tr><td style="text-align:left"><code>VER-11</code></td><td style="text-align:left">SSE스트림</td><td style="text-align:left">비동기 Zip/엑셀 실시간 진행률 스트리밍</td><td style="text-align:left">대량 반출 Zip 실행 후 진행률 바 확인</td><td style="text-align:left">버퍼링 없이 실시간 % 갱신</td><td style="text-align:center">확인대기</td></tr><tr><td style="text-align:left"><code>VER-12</code></td><td style="text-align:left">캐시방송</td><td style="text-align:left">권한 변경 시 <code>NOTIFY cache_perm</code> 즉시 반영</td><td style="text-align:left">권한 변경 후 타 세션 화면 새로고침</td><td style="text-align:left">재로그인 없이 메뉴 즉시 변경</td><td style="text-align:center">확인대기</td></tr><tr><td style="text-align:left"><code>VER-13</code></td><td style="text-align:left">감사로그</td><td style="text-align:left">주요 행위 기록 및 DB 수정/삭제 차단</td><td style="text-align:left">시스템 로그 조회 + <code>DELETE audit_log</code> 시도</td><td style="text-align:left">기록 정상, 삭제 트리거 거부</td><td style="text-align:center">확인대기</td></tr><tr><td style="text-align:left"><code>VER-14</code></td><td style="text-align:left">백업</td><td style="text-align:left">백업 관리 화면에서 전체/증분 백업 생성·다운로드</td><td style="text-align:left">UI 백업 실행 후 <code>.dump</code>/<code>.tar.gz</code> 확인</td><td style="text-align:left">파일 정상 생성·수신</td><td style="text-align:center">확인대기</td></tr><tr><td style="text-align:left"><code>VER-15</code></td><td style="text-align:left">로그로테이션</td><td style="text-align:left">Docker json-file(10m×3) 및 journald 보존 설정</td><td style="text-align:left"><code>docker inspect</code> 로그 옵션 확인</td><td style="text-align:left"><code>max-size=10m</code>, <code>max-file=3</code></td><td style="text-align:center">확인대기</td></tr><tr><td style="text-align:left"><code>VER-16</code></td><td style="text-align:left">자동롤백</td><td style="text-align:left">잘못된 TAG 테스트 또는 롤백 절차 드라이런</td><td style="text-align:left"><code>workflow_dispatch</code> 직전 SHA 지정 확인</td><td style="text-align:left">3분 이내 직전 버전 복원</td><td style="text-align:center">확인대기</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>DP-02-02 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DP-03-03 데이터 이관 완료 보고서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">07. 배포및전환 표준 산출물</div>
+      </div>
+      <div class="doc-id">DP-03-03 · v1.0</div>
+    </div>
+    <h1>데이터 이관 완료 보고서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>DP-03-03</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>이관 일정</strong></td><td style="text-align:left">리허설 <code>2026-12-11</code> / 본 이행 <code>2027-01-11</code> (업무 외 시간)</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>07. 배포및전환 &gt; 03. 데이터이관</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 데이터 이관 수행 개요</h2>
+<p>본 보고서는 SK가스 G.Hub 사업장 현행 TDMS(As-Is)의 전체 도면·설비 데이터북·업무 이력·물리 파일을 재구축 TDMS(To-Be)의 정규화 스키마(<code>folders ltree</code> + <code>blobs SHA-256</code>)로 이관하고 자동 검증을 완료한 결과를 정리한다.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">구분</th><th style="text-align:left">대상 규모</th><th style="text-align:left">이관 전략</th><th style="text-align:left">목표 소요 시간</th><th style="text-align:left">최종 검증 기준</th></tr></thead><tbody><tr><td style="text-align:left"><strong>TDB 도면 및 이력</strong></td><td style="text-align:left">10,827건 / ~16,400파일</td><td style="text-align:left"><code>source_path</code> → <code>folders</code> 트리 분해 + Blob 적재</td><td style="text-align:left">~20분</td><td style="text-align:left">건수·경로·SHA-256 100%</td></tr><tr><td style="text-align:left"><strong>MDB 데이터북·Tag</strong></td><td style="text-align:left">1,232파일 (1,190자료)</td><td style="text-align:left">원본+사본 그룹 유지 + Tag 다대다·이력 이관</td><td style="text-align:left">~3분</td><td style="text-align:left">그룹 1,190건·Tag 100%</td></tr><tr><td style="text-align:left"><strong>운영·감사·마크업</strong></td><td style="text-align:left">사용자·권한·감사·즐겨찾기</td><td style="text-align:left">월 파티션 분배, 마크업 파일 → <code>jsonb</code> 변환</td><td style="text-align:left">~5분</td><td style="text-align:left">36리프+메뉴 CRUD 100%</td></tr><tr><td style="text-align:left"><strong>전수 자동 검증</strong></td><td style="text-align:left">전 테이블 + 6.5GB 파일</td><td style="text-align:left"><code>DP-03-02</code> 검증 스크립트 6종 실행</td><td style="text-align:left">~10분</td><td style="text-align:left">불일치·누락 0건</td></tr></tbody></table></div>
+<hr />
+<h2>2. 예외 데이터 처리 정책 및 결과 기록</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">예외 유형</th><th style="text-align:left">발생 배경</th><th style="text-align:left">처리 정책 (현업 CM 합의)</th><th style="text-align:left">처리 결과 / 확인</th></tr></thead><tbody><tr><td style="text-align:left"><strong>DWG-PDF 쌍 불일치 (48.8%)</strong></td><td style="text-align:left">과거 준공 도면 초기 적재분 특성(<code>D-10</code>)</td><td style="text-align:left">인위적 보정 없이 원본 상태 그대로 이관, 운영 중 점진 보완</td><td style="text-align:left">원형 100% 보존</td></tr><tr><td style="text-align:left">**과거 <code>CAD</code> 짝폴더 (약 1,334파일)**</td><td style="text-align:left">2026-08-18 이전 병합분(<code>D-46</code>)</td><td style="text-align:left"><code>files.pairing_folder=&#x27;CAD&#x27;</code> 유지, 신규 반입만 <code>DWG</code> 적용</td><td style="text-align:left">원형 100% 보존</td></tr><tr><td style="text-align:left"><strong>Windows 대소문자 상이 파일</strong></td><td style="text-align:left">Windows NTFS 대소문자 미구분 특성</td><td style="text-align:left">SHA-256 내용 해시 기반 저장으로 물리 충돌 원천 제거, 파일명은 DB 원문 유지</td><td style="text-align:left">충돌 0건</td></tr><tr><td style="text-align:left"><strong>파일 없는 과거 고아 레코드(발견 시)</strong></td><td style="text-align:left">과거 수동 파일 이동으로 인한 누락 가능성</td><td style="text-align:left">별도 예외 리포트 추출 후 CM 확인 거쳐 <code>archive</code> 또는 보정 처리</td><td style="text-align:left">리허설 시 확정</td></tr><tr><td style="text-align:left"><strong>마크업 파일 JSON 인코딩 예외</strong></td><td style="text-align:left">UTF-8 BOM 또는 특수문자 포함 가능성</td><td style="text-align:left">UTF-8 정규화 후 <code>user_favorites.markup(jsonb)</code> 적재, 원본 파일 아카이브 보관</td><td style="text-align:left">파싱 실패 0건</td></tr></tbody></table></div>
+<hr />
+<h2>3. 데이터 이관 완료 확인</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">구분</th><th style="text-align:left">소속</th><th style="text-align:left">역할</th><th style="text-align:left">성명</th><th style="text-align:left">확인 일자</th><th style="text-align:left">서명</th></tr></thead><tbody><tr><td style="text-align:left"><strong>이관 수행</strong></td><td style="text-align:left">진네트웍스</td><td style="text-align:left">데이터 이관 담당</td><td style="text-align:left">(서명)</td><td style="text-align:left">2027-01-11</td><td style="text-align:left">______________</td></tr><tr><td style="text-align:left"><strong>정합성 검증</strong></td><td style="text-align:left">진네트웍스</td><td style="text-align:left">QA / DB 리드</td><td style="text-align:left">(서명)</td><td style="text-align:left">2027-01-11</td><td style="text-align:left">______________</td></tr><tr><td style="text-align:left"><strong>현업 확인</strong></td><td style="text-align:left">SK가스 G.Hub 설비기술팀</td><td style="text-align:left">현업 CM 담당자</td><td style="text-align:left">(서명)</td><td style="text-align:left">2027-01-11</td><td style="text-align:left">______________</td></tr><tr><td style="text-align:left"><strong>최종 승인</strong></td><td style="text-align:left">SK가스 G.Hub 설비기술팀</td><td style="text-align:left">발주 PM</td><td style="text-align:left">(서명)</td><td style="text-align:left">2027-01-11</td><td style="text-align:left">______________</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>DP-03-03 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

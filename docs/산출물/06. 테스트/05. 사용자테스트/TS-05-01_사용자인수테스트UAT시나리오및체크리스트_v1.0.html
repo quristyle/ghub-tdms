@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TS-05-01 사용자 인수 테스트(UAT) 시나리오 및 체크리스트 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">06. 테스트 표준 산출물</div>
+      </div>
+      <div class="doc-id">TS-05-01 · v1.0</div>
+    </div>
+    <h1>사용자 인수 테스트(UAT) 시나리오 및 체크리스트</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>TS-05-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>수행 기간 / 대상</strong></td><td style="text-align:left">2026-12-25 ~ 2027-01-08 / 현업 CM 담당자, 일반 사용자, IT/보안 담당자</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>06. 테스트 &gt; 05. 사용자테스트</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 현업 실무 UAT 시나리오 및 체크리스트 (28건)</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">UAT ID</th><th style="text-align:left">업무 영역</th><th style="text-align:left">테스트 역할</th><th style="text-align:left">실무 시나리오</th><th style="text-align:left">기대 결과 (인수 기준)</th><th style="text-align:center">검증 상태</th></tr></thead><tbody><tr><td style="text-align:left"><code>UAT-01</code></td><td style="text-align:left">인증·보안</td><td style="text-align:left">일반/CM</td><td style="text-align:left">최초 로그인 → 비밀번호 강제 변경 → Microsoft Authenticator QR 등록 및 6자리 로그인</td><td style="text-align:left">QR 1회 등록 후 정상 로그인, 코드 재사용 거부</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-02</code></td><td style="text-align:left">인증·보안</td><td style="text-align:left">관리자</td><td style="text-align:left">휴대폰 분실 가정 → 사용자 관리 <code>[OTP 초기화]</code> 실행 후 재등록 로그인</td><td style="text-align:left">기존 OTP 무효화 및 재등록 정상 동작</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-03</code></td><td style="text-align:left">TDB 조회</td><td style="text-align:left">일반</td><td style="text-align:left">좌측 EPC 트리 탐색 및 Isometric 숨김/표시 토글 전환</td><td style="text-align:left">기본 Isometric 숨김, 토글 시 즉시 포함(약 63% 차이 확인)</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-04</code></td><td style="text-align:left">TDB 조회</td><td style="text-align:left">일반</td><td style="text-align:left">자료명·도면번호·수정일(30일/90일) 검색 및 그리드 3단계 정렬·열 너비 저장</td><td style="text-align:left">1초 이내 응답, 새로고침 후 열 너비 유지</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-05</code></td><td style="text-align:left">TDB 조회</td><td style="text-align:left">일반</td><td style="text-align:left">상단 <code>최근수정본</code>·<code>반출</code> 공통 배지 클릭 → 팝업 목록 확인</td><td style="text-align:left">권한과 무관하게 전 사용자 동일 건수 표시(<code>D-26</code>)</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-06</code></td><td style="text-align:left">TDB 상세</td><td style="text-align:left">일반</td><td style="text-align:left">도면 상세 4탭(자료내용·미리보기·Rev이력·반출이력) 및 이전/다음 이동</td><td style="text-align:left">캐시 적중 즉시 전환, 조회전용은 비고 편집 버튼 비활성화</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-07</code></td><td style="text-align:left">도면 뷰어</td><td style="text-align:left">일반</td><td style="text-align:left">PDF.js 미리보기에서 회전·도형·텍스트·스탬프 마크업 작성 → 즐겨찾기 저장 → 재열람</td><td style="text-align:left">기존 <code>dms-*.js</code> 17종 도구 동일 동작, 마크업 무손실 복원</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-08</code></td><td style="text-align:left">도면 뷰어</td><td style="text-align:left">일반</td><td style="text-align:left">모바일 브라우저에서 도면 전체화면 보기·확대/축소·뒤로가기 닫기</td><td style="text-align:left">모바일 화면 깨짐 없이 전체화면 제어 정상</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-09</code></td><td style="text-align:left">도면 뷰어</td><td style="text-align:left">일반/CM</td><td style="text-align:left">PDF 없는 DWG 원본 파일 미리보기 요청 → 워커 비동기 변환 완료 후 PDF 열람</td><td style="text-align:left">SSE 진행률 표시 후 변환된 PDF 정상 열람</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-10</code></td><td style="text-align:left">반출대기함</td><td style="text-align:left">일반</td><td style="text-align:left">도면 선택/폴더 반출 → 개인 하위 폴더 트리 생성 및 드래그앤드롭 정리 → 참조용 반출</td><td style="text-align:left">수정용 선택 비활성화(조회전용), 타 사용자 대기함과 완전 격리</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-11</code></td><td style="text-align:left">반출다운로드</td><td style="text-align:left">CM</td><td style="text-align:left">대량 도면 수정용 반출 실행 → <code>/export-downloads</code> 진행률 확인 및 Zip 다운로드</td><td style="text-align:left">5,000건 이상도 제한 없이 비동기 Zip 생성 및 한글 파일명 정상</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-12</code></td><td style="text-align:left">반출이력</td><td style="text-align:left">CM</td><td style="text-align:left">자료별/Zip별 토글, 미입고 현황 확인, 수정없이 반납 처리</td><td style="text-align:left">수정없이 반납 권한 없을 시 차단, 처리 시 미입고에서 즉시 제외</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-13</code></td><td style="text-align:left">반입·검수</td><td style="text-align:left">CM</td><td style="text-align:left">협력사 반납 Zip 업로드 → 정상 건 검수대기 승인 → Rev 정수 +1 및 현재본 승격</td><td style="text-align:left">파일 이동 오류 없이 즉시 Rev 상승 및 이력 타임라인 반영</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-14</code></td><td style="text-align:left">반입·검수</td><td style="text-align:left">CM</td><td style="text-align:left">검수대기 건 반려 → Rev 정수 유지 + 글자(<code>a</code>) 기록 및 해당 반출 미반납 재개방</td><td style="text-align:left">정수 미소모, 반출이력 상태 미반납 복귀</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-15</code></td><td style="text-align:left">반입·검수</td><td style="text-align:left">CM</td><td style="text-align:left">업체 표기 불일치/오타 파일 반입 → <code>확인 필요</code> 분기 → 비교·재첨부·재검수 통과</td><td style="text-align:left">검수대기 빨간 줄 없이 확인필요에서 처리(<code>D-42</code>, <code>D-44</code>)</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-16</code></td><td style="text-align:left">반입·검수</td><td style="text-align:left">CM</td><td style="text-align:left">동일 도면 A·B 두 업체 중복 수정용 반출 → 양쪽 반입(분기 a/b) → CAD 통합 병합본 승인</td><td style="text-align:left">한쪽만 도착 시 분기 승인 차단, 통합본 승인 후 정식 Rev 상승</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-17</code></td><td style="text-align:left">TDB 관리</td><td style="text-align:left">CM</td><td style="text-align:left">대량 하위 자료 보유 폴더 이름변경 및 위치 이동</td><td style="text-align:left">1초 이내 즉시 완료, 하위 자료 링크 정상</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-18</code></td><td style="text-align:left">TDB 관리</td><td style="text-align:left">CM</td><td style="text-align:left"><code>DWG</code>/<code>PDF</code> 짝 폴더 Zip 등록, <code>[숨김 폴더 보기]</code> 전환 및 <code>[DWG·PDF 폴더 병합]</code> 실행</td><td style="text-align:left">둘 다 있을 때만 자동 병합, 대소문자 불일치 건 별도 안내(<code>D-47</code>)</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-19</code></td><td style="text-align:left">TDB 관리</td><td style="text-align:left">CM/Admin</td><td style="text-align:left">삭제 보관함 폴더 복구, 폐기 보관함 조회, ADMIN 2단계(&quot;완전삭제&quot;) 실행</td><td style="text-align:left">복구 정상, 폐기 보관함 완전삭제 불가, 완전삭제 후 반출 스냅샷 보존</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-20</code></td><td style="text-align:left">MDB 조회</td><td style="text-align:left">일반</td><td style="text-align:left">원본+사본 통합 1건 표시 확인, Tag No 자동완성 검색, 다운대기함 Zip 다운로드</td><td style="text-align:left">원본/사본 Y 표시 일치, Zip 다운로드 정상</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-21</code></td><td style="text-align:left">MDB 관리</td><td style="text-align:left">CM</td><td style="text-align:left">설비유형 일괄변경, 3종 기준목록 관리(<code>equipment_types</code> 삭제 예외)</td><td style="text-align:left">일괄 변경 즉시 반영, 기존 자료 문자열 유지(<code>D-31</code>)</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-22</code></td><td style="text-align:left">MDB Tag이력</td><td style="text-align:left">CM</td><td style="text-align:left">Tag 변경 이력 등록(DRAFT) → 대상 미리보기 → 적용(APPLIED) → 원복(REVERTED)</td><td style="text-align:left">변경 대상 100% 정확 반영 및 원복 시 원래 Tag 복귀</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-23</code></td><td style="text-align:left">사용자·권한</td><td style="text-align:left">관리자</td><td style="text-align:left">사용자 등록(임시비번), 그룹/소속 탭 드래그앤드롭 이동, 마지막 관리자 중지 차단</td><td style="text-align:left">마지막 ADMIN 중지 시 경고(409), 비번 초기화 시 기존 세션 종료</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-24</code></td><td style="text-align:left">권한 매트릭스</td><td style="text-align:left">관리자</td><td style="text-align:left">접속권한(36리프) 및 그룹 메뉴 C/R/U/D 변경 후 대상 사용자 화면 즉시 확인</td><td style="text-align:left">재로그인 없이 다음 요청부터 메뉴·버튼 활성 상태 즉시 변경</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-25</code></td><td style="text-align:left">기준정보·메뉴</td><td style="text-align:left">관리자</td><td style="text-align:left">공사·업체·스탬프 추가 및 메뉴 관리 순서/카테고리 변경</td><td style="text-align:left">반출 팝업·PDF 스탬프·상단 메뉴에 즉시 반영</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-26</code></td><td style="text-align:left">감사 로그</td><td style="text-align:left">관리자</td><td style="text-align:left">로그인·열람·다운로드·승인·권한변경 이력 6필드 검색 및 엑셀 내보내기</td><td style="text-align:left">전 행위 누락 없이 기록, 한글 엑셀 정상</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-27</code></td><td style="text-align:left">백업 관리</td><td style="text-align:left">관리자</td><td style="text-align:left">전체/증분 백업 생성(SSE 진행률) → 다운로드 → 파일 삭제(이력 행 <code>FILE_DELETED</code> 유지)</td><td style="text-align:left">백업 파일 정상 수신, 이력 행 삭제 불가 확인</td><td style="text-align:center">준비완료</td></tr><tr><td style="text-align:left"><code>UAT-28</code></td><td style="text-align:left">개인화·도움말</td><td style="text-align:left">일반</td><td style="text-align:left">마이페이지 레이아웃·사이드바 고정·다크모드·로그아웃 및 도움말 확인</td><td style="text-align:left">설정 저장 후 재접속 유지, 로그아웃 시 재인증 팝업 미노출</td><td style="text-align:center">준비완료</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>TS-05-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

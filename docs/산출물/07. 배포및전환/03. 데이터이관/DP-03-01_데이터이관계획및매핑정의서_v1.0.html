@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DP-03-01 데이터 이관 계획 및 매핑 정의서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">07. 배포및전환 표준 산출물</div>
+      </div>
+      <div class="doc-id">DP-03-01 · v1.0</div>
+    </div>
+    <h1>데이터 이관 계획 및 매핑 정의서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>DP-03-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>이관 대상 규모</strong></td><td style="text-align:left">TDB 도면 <strong>10,827건</strong> (물리 파일 16,400개, 6.5GB) · MDB 자료 <strong>1,200건</strong>(1,232파일) · 전체 업무/이력 테이블</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>07. 배포및전환 &gt; 03. 데이터이관</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 이관 기본 원칙</h2>
+<ol><li><strong>무손실·전수 이관</strong>: 기존 10,827건 TDB 도면, 1,200건 MDB 자료, 전체 리비전·반출·감사·사용자·권한·즐겨찾기 마크업을 단 1건의 손실 없이 이관한다.</li><li>**예외 데이터 수용 (<code>D-10</code>, <code>D-46</code>)**: 기존 DWG-PDF 쌍 불일치(48.8%) 및 과거 <code>CAD</code> 짝폴더(<code>pairing_folder=&#x27;CAD&#x27;</code>)는 임의 가공하지 않고 원형 보존한다.</li><li><strong>기계적 전수 검증</strong>: 육안 검사를 금지하고, 모든 이관 결과는 **① 테이블별 행 건수 ② 물리 파일 SHA-256 해시 합계 ③ <code>folders.path</code> 재구성 경로 문자열 100% 일치**를 자동 쿼리로 검증한다.</li></ol>
+<hr />
+<h2>2. As-Is ↔ To-Be 핵심 데이터 구조 매핑</h2>
+<h3>2.1 물리 파일 → Content-Addressed Blob 변환 매핑</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">구분</th><th style="text-align:left">As-Is (현행 Windows 파일시스템)</th><th style="text-align:left">To-Be (Linux 불변 Blob 저장소)</th><th style="text-align:left">변환 규칙</th></tr></thead><tbody><tr><td style="text-align:left"><strong>저장 경로</strong></td><td style="text-align:left">`STORAGE_ROOT/{최신</td><td style="text-align:left">이력</td><td style="text-align:left">검수대기</td></tr><tr><td style="text-align:left"><strong>원본 파일명</strong></td><td style="text-align:left">디스크 파일명 자체가 메타데이터</td><td style="text-align:left"><code>files.original_name</code> / <code>mdb_files.original_name</code> 컬럼 저장</td><td style="text-align:left">다운로드 시점 <code>Content-Disposition</code> 동적 조합</td></tr><tr><td style="text-align:left">**짝 폴더(<code>CAD</code>/<code>DWG</code>/<code>PDF</code>)**</td><td style="text-align:left">물리 하위 폴더 + <code>files.pairing_folder</code></td><td style="text-align:left"><code>files.pairing_folder</code> 그대로 승계</td><td style="text-align:left">물리 경로 불필요, 반출 Zip 생성 시 자동 재현</td></tr><tr><td style="text-align:left"><strong>마크업 즐겨찾기</strong></td><td style="text-align:left"><code>즐겨찾기/</code> 디스크 JSON 파일</td><td style="text-align:left"><code>user_favorites.markup</code> (<code>jsonb</code>) 컬럼 적재</td><td style="text-align:left">JSON 파싱 후 DB 이관, 파일 I/O 제거</td></tr></tbody></table></div>
+<h3>2.2 테이블별 매핑 정의표 (21 As-Is → 36 To-Be)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">As-Is 테이블</th><th style="text-align:left">To-Be 테이블</th><th style="text-align:left">변환·매핑 규칙</th></tr></thead><tbody><tr><td style="text-align:left"><code>documents.source_path</code> (문자열)</td><td style="text-align:left"><code>folders</code> (<code>ltree</code> 계층) + <code>documents.folder_id</code></td><td style="text-align:left"><code>/</code> 구분자 분해 → 중복 없는 트리 노드 생성 → <code>folder_create</code> 함수로 <code>ltree</code> 부여</td></tr><tr><td style="text-align:left"><code>documents</code></td><td style="text-align:left"><code>documents</code></td><td style="text-align:left"><code>doc_no</code>(원본 유지, 파싱 금지), <code>is_isometric</code>, <code>current_rev</code>, <code>status</code>, <code>is_archived</code>, <code>updated_at</code> 1:1 매핑 + <code>search_text</code> 자동 생성</td></tr><tr><td style="text-align:left"><code>files</code></td><td style="text-align:left"><code>files</code> + <code>blobs</code></td><td style="text-align:left">물리 경로 → <code>blob_sha256</code> FK 변환, <code>rev</code>, <code>branch</code>, <code>reject_letter</code>, <code>vendor_name</code>, <code>pairing_folder</code>, <code>is_current</code> 보존</td></tr><tr><td style="text-align:left"><code>distributions</code></td><td style="text-align:left"><code>distributions</code></td><td style="text-align:left"><code>purpose</code>, <code>project_id</code>, <code>vendor_name</code>, <code>document_label</code>(스냅샷 보강), <code>status</code>, <code>returned_file_id</code> 이관</td></tr><tr><td style="text-align:left"><code>import_issues</code></td><td style="text-align:left"><code>import_issues</code></td><td style="text-align:left">사유 8~11종 코드 정규화, 다중 파일/사유(<code>0023</code>) 호환 매핑</td></tr><tr><td style="text-align:left"><code>archive_batches</code></td><td style="text-align:left"><code>archive_batches</code></td><td style="text-align:left"><code>kind</code>(<code>TRASH</code>/<code>RETIRED</code>), <code>doc_class</code>(<code>TDB</code>/<code>MDB</code>), <code>note</code>, <code>archived_at</code> 1:1 매핑</td></tr><tr><td style="text-align:left"><code>mdb_files</code> / <code>mdb_file_tags</code></td><td style="text-align:left"><code>mdb_files</code> / <code>mdb_file_tags</code> + <code>blobs</code></td><td style="text-align:left"><code>source_path</code> → <code>folders(doc_class=&#x27;MDB&#x27;)</code>, 물리 파일 → <code>blob_sha256</code> 매핑, Tag 관계 보존</td></tr><tr><td style="text-align:left"><code>mdb_tag_history</code></td><td style="text-align:left"><code>mdb_tag_history</code> + <code>mdb_tag_history_items</code></td><td style="text-align:left">변경 이력 및 항목별 이전/이후 Tag 1:1 이관</td></tr><tr><td style="text-align:left"><code>equipment_types</code> / <code>doc_types</code> / <code>projects</code> / <code>vendors</code></td><td style="text-align:left">동일 카탈로그 테이블 + <code>partner_companies</code></td><td style="text-align:left">마스터 코드 1:1 이관 및 대소문자 무시 유니크 인덱스 검증</td></tr><tr><td style="text-align:left"><code>users</code> / <code>groups</code> / <code>group_permissions</code></td><td style="text-align:left">동일 + <code>user_permissions</code> + <code>group_menu_permissions</code></td><td style="text-align:left">비밀번호 재해싱/전환 정책 적용, 기존 36리프 권한 100% 승계 + <code>0031</code> 메뉴 CRUD 매트릭스 동기화</td></tr><tr><td style="text-align:left"><code>audit_log</code></td><td style="text-align:left"><code>audit_log</code> (월별 파티션)</td><td style="text-align:left">기존 감사 이력을 <code>created_at</code> 월별 파티션으로 분배 적재 후 불변 트리거 활성화</td></tr><tr><td style="text-align:left"><code>backup_runs</code></td><td style="text-align:left"><code>backup_runs</code></td><td style="text-align:left">기존 백업 이력 행 보존 (<code>FILE_DELETED</code> 상태 표기)</td></tr></tbody></table></div>
+<hr />
+<h2>3. ETL 이관 실행 6단계 절차</h2>
+<ol><li><strong>1단계 (스냅샷 확보)</strong>: As-Is DB <code>pg_dump -Fc</code> 및 <code>STORAGE_ROOT</code> 6.5GB 전체 복사본 수령.</li><li><strong>2단계 (사전 정제·분석)</strong>: 깨진 파일 경로(고아 파일), Windows 대소문자 중복 파일명, 인코딩(NFC/NFD) 사전 진단 리포트 생성.</li><li><strong>3단계 (폴더 트리·마스터 적재)</strong>: <code>groups</code>, <code>users</code>, <code>projects</code>, <code>vendors</code>, <code>equipment_types</code>, <code>folders(TDB/MDB)</code> 선행 적재.</li><li><strong>4단계 (Blob 해싱·파일 적재)</strong>: 16,400+ 파일 병렬 SHA-256 계산 및 <code>/srv/tdms/blobs</code> 배치 → <code>blobs</code>, <code>documents</code>, <code>files</code>, <code>mdb_files</code> 적재.</li><li><strong>5단계 (이력·권한·트리거 동기화)</strong>: <code>distributions</code>, <code>import_issues</code>, <code>archive_batches</code>, <code>audit_log</code>, <code>user_favorites</code> 적재 후 폴더 자료 수 집계 갱신 및 시퀀스(<code>setval</code>) 동기화.</li><li><strong>6단계 (자동 전수 검증)</strong>: 건수·SHA-256·경로 재구성·샘플 50건 PDF 열람 검증 완료 후 리포트(<code>DP-03-02</code>) 생성.</li></ol>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>DP-03-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

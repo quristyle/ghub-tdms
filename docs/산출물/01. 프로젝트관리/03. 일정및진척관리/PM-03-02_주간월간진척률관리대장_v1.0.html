@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PM-03-02 주간/월간 진척률 관리대장 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">01. 프로젝트관리 표준 산출물</div>
+      </div>
+      <div class="doc-id">PM-03-02 · v1.0</div>
+    </div>
+    <h1>주간/월간 진척률 관리대장</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>PM-03-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>기준일</strong></td><td style="text-align:left">2026-12-02 (3주차 기준)</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>01. 프로젝트관리 &gt; 03. 일정및진척관리</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 영역별 계획 대비 실적 진척 현황</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">대분류</th><th style="text-align:right">가중치(%)</th><th style="text-align:right">기준일 계획(%)</th><th style="text-align:right">기준일 실적(%)</th><th style="text-align:right">달성률(SPI)</th><th style="text-align:left">상태</th><th style="text-align:left">비고</th></tr></thead><tbody><tr><td style="text-align:left"><strong>01. 프로젝트관리</strong></td><td style="text-align:right">12%</td><td style="text-align:right">65%</td><td style="text-align:right">90%</td><td style="text-align:right">1.38</td><td style="text-align:left">정상(선행)</td><td style="text-align:left">관리 산출물 15종 완비, 전환·종료 실적 업데이트 예정</td></tr><tr><td style="text-align:left"><strong>02. 요구사항정의</strong></td><td style="text-align:right">10%</td><td style="text-align:right">100%</td><td style="text-align:right">100%</td><td style="text-align:right">1.00</td><td style="text-align:left">완료</td><td style="text-align:left">11종 산출물(153건 RTM) 완료</td></tr><tr><td style="text-align:left"><strong>03. 시스템분석</strong></td><td style="text-align:right">8%</td><td style="text-align:right">100%</td><td style="text-align:right">100%</td><td style="text-align:right">1.00</td><td style="text-align:left">완료</td><td style="text-align:left">8종 산출물(업무·기능·권한·I/F) 완료</td></tr><tr><td style="text-align:left"><strong>04. 시스템설계</strong></td><td style="text-align:right">12%</td><td style="text-align:right">90%</td><td style="text-align:right">100%</td><td style="text-align:right">1.11</td><td style="text-align:left">완료</td><td style="text-align:left">14종 산출물(222모듈·36테이블·211 API) 완료</td></tr><tr><td style="text-align:left"><strong>05. 개발</strong></td><td style="text-align:right">46%</td><td style="text-align:right">85%</td><td style="text-align:right">100%</td><td style="text-align:right">1.18</td><td style="text-align:left">완료</td><td style="text-align:left">전 23화면·API·워커·CI/CD 구현 및 10종 산출물 완료</td></tr><tr><td style="text-align:left"><strong>06. 테스트</strong></td><td style="text-align:right">12%</td><td style="text-align:right">55%</td><td style="text-align:right">75%</td><td style="text-align:right">1.36</td><td style="text-align:left">정상(선행)</td><td style="text-align:left">단위(254)·통합(144)·시스템 완료, 섀도/UAT 대기</td></tr><tr><td style="text-align:left"><strong>07. 배포및전환</strong></td><td style="text-align:right">(전환 별도 집계 포함)</td><td style="text-align:right">-</td><td style="text-align:right">-</td><td style="text-align:right">-</td><td style="text-align:left">계획완료</td><td style="text-align:left">9종 계획·절차·이관·전환 기준 수립 완료</td></tr><tr><td style="text-align:left"><strong>08. 운영및유지보수</strong></td><td style="text-align:right">(전환 별도 집계 포함)</td><td style="text-align:right">-</td><td style="text-align:right">-</td><td style="text-align:right">-</td><td style="text-align:left">계획완료</td><td style="text-align:left">10종 매뉴얼·장애·유지보수·인계 기준 수립 완료</td></tr><tr><td style="text-align:left"><strong>종합 (가중 합계)</strong></td><td style="text-align:right"><strong>100%</strong></td><td style="text-align:right"><strong>84.4%</strong></td><td style="text-align:right"><strong>95.8%</strong></td><td style="text-align:right"><strong>1.14</strong></td><td style="text-align:left"><strong>정상(선행)</strong></td><td style="text-align:left"><strong>선행 구축 효과로 일정 대비 +11.4%p 선행</strong></td></tr></tbody></table></div>
+<hr />
+<h2>2. 주차별 누적 진척률 추이 (W1 ~ W9)</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">주차</th><th style="text-align:left">기간</th><th style="text-align:left">주간 핵심 목표</th><th style="text-align:right">계획 누적(%)</th><th style="text-align:right">실적 누적(%)</th><th style="text-align:right">편차(%p)</th><th style="text-align:left">상태</th></tr></thead><tbody><tr><td style="text-align:left"><strong>W1</strong></td><td style="text-align:left">2026-11-17 ~ 11-22</td><td style="text-align:left">착수, 현행 분석, 선행 코드베이스 인수 점검</td><td style="text-align:right">45.0%</td><td style="text-align:right">68.0%</td><td style="text-align:right">+23.0%p</td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><strong>W2</strong></td><td style="text-align:left">2026-11-23 ~ 11-29</td><td style="text-align:left">Kick-off(11/24), 메뉴 CRUD 권한·반출대기함 트리 완성</td><td style="text-align:right">68.0%</td><td style="text-align:right">84.0%</td><td style="text-align:right">+16.0%p</td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><strong>W3</strong></td><td style="text-align:left">2026-11-30 ~ 12-06</td><td style="text-align:left">전 8개 대분류 89종 산출물 완비, 설계·환경 확정(12/04)</td><td style="text-align:right">84.4%</td><td style="text-align:right">95.8%</td><td style="text-align:right">+11.4%p</td><td style="text-align:left">진행중</td></tr><tr><td style="text-align:left"><strong>W4</strong></td><td style="text-align:left">2026-12-07 ~ 12-13</td><td style="text-align:left">데이터 이관 ETL 실행 및 리허설(12/11)</td><td style="text-align:right">88.5%</td><td style="text-align:right">-</td><td style="text-align:right">-</td><td style="text-align:left">예정</td></tr><tr><td style="text-align:left"><strong>W5</strong></td><td style="text-align:left">2026-12-14 ~ 12-20</td><td style="text-align:left">통합 기능 시연(12/18), 워커 실환경 검증</td><td style="text-align:right">91.5%</td><td style="text-align:right">-</td><td style="text-align:right">-</td><td style="text-align:left">예정</td></tr><tr><td style="text-align:left"><strong>W6</strong></td><td style="text-align:left">2026-12-21 ~ 12-27</td><td style="text-align:left">섀도 비교 1주차, UAT 진입(12/25)</td><td style="text-align:right">94.0%</td><td style="text-align:right">-</td><td style="text-align:right">-</td><td style="text-align:left">예정</td></tr><tr><td style="text-align:left"><strong>W7</strong></td><td style="text-align:left">2026-12-28 ~ 01-03</td><td style="text-align:left">섀도 비교 2주차, UAT 수행·보완</td><td style="text-align:right">96.5%</td><td style="text-align:right">-</td><td style="text-align:right">-</td><td style="text-align:left">예정</td></tr><tr><td style="text-align:left"><strong>W8</strong></td><td style="text-align:left">2027-01-04 ~ 01-10</td><td style="text-align:left">UAT 최종 승인(01/08), 관리자·사용자 교육</td><td style="text-align:right">98.5%</td><td style="text-align:right">-</td><td style="text-align:right">-</td><td style="text-align:left">예정</td></tr><tr><td style="text-align:left"><strong>W9</strong></td><td style="text-align:left">2027-01-11 ~ 01-15</td><td style="text-align:left">본 이행, 운영 전환, 안정화, 최종 인계(01/15)</td><td style="text-align:right">100.0%</td><td style="text-align:right">-</td><td style="text-align:right">-</td><td style="text-align:left">예정</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>PM-03-02 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

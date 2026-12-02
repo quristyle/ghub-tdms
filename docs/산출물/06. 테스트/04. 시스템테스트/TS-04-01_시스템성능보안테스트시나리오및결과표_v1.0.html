@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TS-04-01 시스템·성능·보안 테스트 시나리오 및 결과표 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">06. 테스트 표준 산출물</div>
+      </div>
+      <div class="doc-id">TS-04-01 · v1.0</div>
+    </div>
+    <h1>시스템·성능·보안 테스트 시나리오 및 결과표</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>TS-04-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>측정 환경</strong></td><td style="text-align:left">PostgreSQL 16.15 (<code>ghub_tdms</code>), <strong>실규모 5배(52,000건)</strong> 적재, Vite 프로덕션 빌드</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>06. 테스트 &gt; 04. 시스템테스트</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 성능 테스트 실측 결과표 (52,000건 적재 기준)</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">ID</th><th style="text-align:left">테스트 항목</th><th style="text-align:left">As-Is (현행)</th><th style="text-align:left">목표 기준</th><th style="text-align:left">To-Be 실측</th><th style="text-align:left">개선 배수 / 여유율</th><th style="text-align:center">판정</th></tr></thead><tbody><tr><td style="text-align:left"><code>PF-01</code></td><td style="text-align:left">TDB 목록 1페이지 (전체 범위)</td><td style="text-align:left">~2,000ms</td><td style="text-align:left">&lt; 150ms</td><td style="text-align:left"><strong>0.07ms</strong></td><td style="text-align:left">2,142배 여유 (인덱스 보강 전 51ms→0.2ms)</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>PF-02</code></td><td style="text-align:left">TDB 목록 1페이지 (말단 폴더 1개)</td><td style="text-align:left">~1,500ms</td><td style="text-align:left">&lt; 150ms</td><td style="text-align:left"><strong>0.54ms</strong></td><td style="text-align:left">277배 여유</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>PF-03</code></td><td style="text-align:left">TDB 목록 (Isometric 포함)</td><td style="text-align:left">~2,500ms</td><td style="text-align:left">&lt; 150ms</td><td style="text-align:left"><strong>0.37ms</strong></td><td style="text-align:left">405배 여유</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>PF-04</code></td><td style="text-align:left">깊은 페이지 점프 (37,000번째, keyset)</td><td style="text-align:left">선형 저하</td><td style="text-align:left">동일 속도</td><td style="text-align:left"><strong>2.45ms</strong></td><td style="text-align:left">O(log N) 유지</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>PF-05</code></td><td style="text-align:left">한글 부분일치 검색 (<code>pg_trgm</code> GIN)</td><td style="text-align:left">풀스캔 지연</td><td style="text-align:left">&lt; 150ms</td><td style="text-align:left"><strong>1.57ms</strong></td><td style="text-align:left">95배 여유</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>PF-06</code></td><td style="text-align:left">도면번호 부분일치 검색</td><td style="text-align:left">풀스캔 지연</td><td style="text-align:left">&lt; 150ms</td><td style="text-align:left"><strong>9.44ms</strong></td><td style="text-align:left">15.8배 여유</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>PF-07</code></td><td style="text-align:left">폴더 서브트리 ID 조회 (<code>ltree</code> GiST)</td><td style="text-align:left">문자열 LIKE</td><td style="text-align:left">&lt; 30ms</td><td style="text-align:left"><strong>0.64ms</strong></td><td style="text-align:left">46배 여유</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>PF-08</code></td><td style="text-align:left">폴더 직계 자식 조회</td><td style="text-align:left">문자열 파싱</td><td style="text-align:left">&lt; 30ms</td><td style="text-align:left"><strong>0.35ms</strong></td><td style="text-align:left">85배 여유</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>PF-09</code></td><td style="text-align:left">TDB 상세 단건 조회</td><td style="text-align:left">-</td><td style="text-align:left">&lt; 100ms</td><td style="text-align:left"><strong>0.12ms</strong></td><td style="text-align:left">833배 여유</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>PF-10</code></td><td style="text-align:left">미입고 현황 조회 (partial index)</td><td style="text-align:left">-</td><td style="text-align:left">&lt; 100ms</td><td style="text-align:left"><strong>0.06ms</strong></td><td style="text-align:left">1,666배 여유</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>PF-11</code></td><td style="text-align:left">폴더 이름 변경 (하위 38,000건)</td><td style="text-align:left">수십 초</td><td style="text-align:left">&lt; 50ms</td><td style="text-align:left"><strong>0.89ms</strong></td><td style="text-align:left">56배 여유 (파일 이동 0건)</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>PF-12</code></td><td style="text-align:left">폴더 이동 (<code>ltree</code> path 접두어 교체)</td><td style="text-align:left">수십 초</td><td style="text-align:left">&lt; 50ms</td><td style="text-align:left"><strong>8.16ms</strong></td><td style="text-align:left">6.1배 여유</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>PF-13</code></td><td style="text-align:left">초기 진입 번들 (vendor + index, gzip)</td><td style="text-align:left">-</td><td style="text-align:left">&lt; 150KB</td><td style="text-align:left"><strong>42.9KB</strong></td><td style="text-align:left">목표 대비 28.6% (107KB 여유)</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>PF-14</code></td><td style="text-align:left">최대 화면 청크 (MDB 관리, gzip)</td><td style="text-align:left">-</td><td style="text-align:left">&lt; 80KB</td><td style="text-align:left"><strong>5.8KB</strong></td><td style="text-align:left">목표 대비 7.3%</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>PF-15</code></td><td style="text-align:left">엑셀 1만 행 / Zip 반출 1GB</td><td style="text-align:left">화면 정지</td><td style="text-align:left">즉시응답+SSE</td><td style="text-align:left">비동기 큐+직송</td><td style="text-align:left">웹 스레드 CPU 영향 0</td><td style="text-align:center">PASS</td></tr></tbody></table></div>
+<hr />
+<h2>2. 보안 테스트 점검 결과표 (보안 진단 25건 + 핵심 통제)</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">점검 ID</th><th style="text-align:center">심각도</th><th style="text-align:left">보안 점검 항목</th><th style="text-align:left">검증 방법</th><th style="text-align:left">조치 구현 위치</th><th style="text-align:center">결과</th></tr></thead><tbody><tr><td style="text-align:left"><code>SEC-01</code></td><td style="text-align:center">높음</td><td style="text-align:left">프록시 뒤 허용 IP 통제 우회(<code>S-08</code>)</td><td style="text-align:left"><code>X-Forwarded-For</code> 위조 헤더 전송</td><td style="text-align:left">Nginx <code>tdms-allow.conf</code> + <code>TRUST_PROXY=2</code></td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>SEC-02</code></td><td style="text-align:center">높음</td><td style="text-align:left">무제한 파일 업로드 및 위장 확장자</td><td style="text-align:left">2GB 초과 업로드, 매직바이트 불일치 파일 전송</td><td style="text-align:left">Nginx <code>client_max_body_size 2g</code> + <code>core/blob.ts</code></td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>SEC-03</code></td><td style="text-align:center">높음</td><td style="text-align:left">Zip Bomb 및 경로 이탈(<code>..</code>) 공격</td><td style="text-align:left">고압축 Zip 및 <code>../../etc/passwd</code> 엔트리 업로드</td><td style="text-align:left"><code>imports/__tests__/zip.test.ts</code> (11건 통과)</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>SEC-04</code></td><td style="text-align:center">높음</td><td style="text-align:left">감사 로그·반출이력 타인 조회 권한 우회</td><td style="text-align:left">권한 없는 계정으로 <code>?user_id=&lt;타인&gt;</code> 직접 호출</td><td style="text-align:left"><code>admin-flow-check</code>, <code>distribution-flow-check</code> 403 확인</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>SEC-05</code></td><td style="text-align:center">높음</td><td style="text-align:left">인증 우회 및 라우트 권한 누락</td><td style="text-align:left">기동 시 선언 누락 라우트 주입 테스트</td><td style="text-align:left">Fastify <code>onReady</code> Fail-Fast 기동 거부 확인</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>SEC-06</code></td><td style="text-align:center">높음</td><td style="text-align:left">취약한 비밀번호 저장 및 무차별 대입</td><td style="text-align:left">Scrypt 해시 검증, 5회 오입력 잠금(15분)</td><td style="text-align:left"><code>password.test.ts</code>, HTTP 423 잠금 확인</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>SEC-07</code></td><td style="text-align:center">높음</td><td style="text-align:left">단일 비밀번호 탈취 위험 (2차 인증)</td><td style="text-align:left">TOTP 등록·6자리 검증·동일 코드 재사용 거부</td><td style="text-align:left"><code>totp.test.ts</code> (5건), AES-256-GCM 암호화</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>SEC-08</code></td><td style="text-align:center">중간</td><td style="text-align:left">감사 로그 위변조 방지</td><td style="text-align:left">DB 직접 <code>UPDATE</code>/<code>DELETE audit_log</code> 시도</td><td style="text-align:left"><code>trg_audit_immutable</code> 트리거 예외 발생 확인</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>SEC-09</code></td><td style="text-align:center">중간</td><td style="text-align:left">보안 응답 헤더 4종 및 쿠키 속성</td><td style="text-align:left">응답 헤더 검사 (<code>nosniff</code>, <code>DENY</code>, <code>HSTS</code>, <code>HttpOnly</code>)</td><td style="text-align:left"><code>deploy/docker/security-headers.conf</code>, <code>@fastify/cookie</code></td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>SEC-10</code></td><td style="text-align:center">중간</td><td style="text-align:left">비밀값 하드코딩 및 <code>.env</code> 노출 방지</td><td style="text-align:left">저장소 전체 비밀값 스캔 및 <code>.gitignore</code> 확인</td><td style="text-align:left"><code>.env</code> 미추적, <code>LoadCredential</code> 분리 설계</td><td style="text-align:center">PASS</td></tr><tr><td style="text-align:left"><code>SEC-11</code></td><td style="text-align:center">높음</td><td style="text-align:left">운영 전환 시 개발용 빠른로그인 차단</td><td style="text-align:left"><code>NODE_ENV=production</code> / 컷오버 점검 항목 확인</td><td style="text-align:left">전환 체크리스트 <code>DP-01-02</code> 필수 게이트</td><td style="text-align:center">전환시 확인</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>TS-04-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

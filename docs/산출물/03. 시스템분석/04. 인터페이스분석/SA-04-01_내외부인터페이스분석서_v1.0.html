@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SA-04-01 내·외부 인터페이스 분석서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">03. 시스템분석 표준 산출물</div>
+      </div>
+      <div class="doc-id">SA-04-01 · v1.0</div>
+    </div>
+    <h1>내·외부 인터페이스 분석서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>SA-04-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분석 기준</strong></td><td style="text-align:left"><code>docs/01-아키텍처.md</code>, <code>docs/03-백엔드설계.md</code>, <code>deploy/docker-compose.yml</code></td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>03. 시스템분석 &gt; 04. 인터페이스분석</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 전체 인터페이스 구성도</h2>
+<p>GHub TDMS는 사내 폐쇄망 정책(<code>D-3</code>, <code>D-13</code>)에 따라 <strong>외부 클라우드·상용 SaaS API 연동이 0건</strong>이며, 시스템 내부 5개 경계 인터페이스(IF-01 ~ IF-08)로 구성된다.</p>
+<div class="diagram-box"><div class="diagram-label">DIAGRAM / FLOW</div><pre><code>[브라우저 (Vue 3 SPA + PDF.js)]
+   │  IF-01: HTTPS JSON REST (/api/*, Zod 계약, HttpOnly Cookie)
+   │  IF-02: HTTPS SSE (/api/jobs/:id/stream, 실시간 진행률)
+   │  IF-03: HTTPS Multipart Upload (최대 2GB, 스트림 해싱)
+   ▼
+[호스트 Nginx TLS ──► 웹 컨테이너 Nginx (127.0.0.1:5570)]
+   │  IF-04: X-Accel-Redirect (/_blob/{ab}/{cd}/{sha256}, 커널 sendfile 직송)
+   │  IF-05: Reverse Proxy (/api/* → api:8080 또는 unix:/run/tdms/api.sock)
+   ▼
+[Fastify 5 API (Node 22)] ◄─── IF-06: PostgreSQL SQL + LISTEN/NOTIFY (4채널 캐시) ───► [PostgreSQL 16]
+                                                                                           ▲
+                                             IF-07: jobs 큐 (SKIP LOCKED + NOTIFY)         │
+                                                                                           ▼
+                                                                             [Python 3.12 Worker]
+                                                                               │ IF-08: 로컬 CLI 격리 실행
+                                                                               ▼
+                                                                     [dwg2dxf / LibreOffice / pg_dump]</code></pre></div>
+<hr />
+<h2>2. 내부 인터페이스 상세 분석</h2>
+<h3>2.1 브라우저 ↔ API 계약 인터페이스 (IF-01 ~ IF-03)</h3>
+<ul><li><strong>단일 스키마 검증</strong>: <code>@tdms/contracts</code>의 Zod 4 스키마가 Fastify <code>fastify-type-provider-zod</code>에 바인딩되어 요청 파라미터·바디를 자동 검증하고 응답 직렬화를 사전 컴파일한다.</li><li><strong>표준 오류 포맷</strong>: 73종 오류 코드(<code>SD-05-01</code>)를 <code>{ error: { code, message, details } }</code> JSON 형식으로 반환하며, 세션 만료(401) 시 프론트 <code>api.ts</code>가 재인증 모달(<code>ReauthenticationModal.vue</code>)을 자동 호출한다.</li><li><strong>SSE 진행률 스트리밍 (IF-02)</strong>: Nginx에서 <code>proxy_buffering off</code> 및 <code>proxy_read_timeout 300s</code>를 적용하여 엑셀·Zip·변환·백업 진행률(%)을 실시간 푸시한다.</li><li><strong>멀티파트 스트림 업로드 (IF-03)</strong>: <code>core/blob.ts</code> 단일 Transform 스트림으로 크기 측정·매직바이트 검증·SHA-256 해싱·임시파일 기록을 1-pass로 수행하고 원자적 <code>rename</code>으로 Blob 저장소에 확정한다(0바이트 파일 및 Zip Bomb 차단).</li></ul>
+<h3>2.2 Nginx ↔ API 파일 제로-카피 인터페이스 (IF-04)</h3>
+<ul><li>운영 환경(<code>USE_X_ACCEL=true</code>)에서 다운로드·미리보기 API는 권한 검증과 <code>audit_log</code> 기록만 수행한 뒤 <code>X-Accel-Redirect: /_blob/{ab}/{cd}/{sha256}</code> 및 RFC 5987 한글 <code>Content-Disposition</code> 헤더만 반환한다.</li><li>실제 파일 바이트는 웹 Nginx 컨테이너가 읽기 전용 마운트(<code>/srv/tdms/blobs:ro</code>)에서 커널 <code>sendfile</code> + <code>aio threads</code>로 직송하므로, 대용량 1GB Zip 다운로드 중에도 API CPU/메모리에 영향이 없다.</li></ul>
+<h3>2.3 API ↔ PostgreSQL ↔ Worker 비동기 큐 및 캐시 인터페이스 (IF-06, IF-07)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">채널 / 계약</th><th style="text-align:left">방향</th><th style="text-align:left">페이로드</th><th style="text-align:left">동작 및 장애 복구</th></tr></thead><tbody><tr><td style="text-align:left"><code>cache_perm</code></td><td style="text-align:left">API → DB → API</td><td style="text-align:left">그룹/사용자 ID</td><td style="text-align:left">권한 변경 시 인메모리 권한 캐시 즉시 무효화</td></tr><tr><td style="text-align:left"><code>cache_folders</code></td><td style="text-align:left">API → DB → API</td><td style="text-align:left"><code>doc_class</code></td><td style="text-align:left">폴더 트리 변경 시 트리 캐시 즉시 무효화</td></tr><tr><td style="text-align:left"><code>cache_types</code></td><td style="text-align:left">API → DB → API</td><td style="text-align:left">카탈로그명</td><td style="text-align:left">설비유형/자료유형/공사/업체 변경 시 캐시 무효화</td></tr><tr><td style="text-align:left"><code>job_enqueued</code></td><td style="text-align:left">DB 트리거 → Worker</td><td style="text-align:left"><code>job_id</code></td><td style="text-align:left">작업 적재 즉시 워커 기상, <code>FOR UPDATE SKIP LOCKED</code>로 중복 실행 방지</td></tr><tr><td style="text-align:left">하트비트 / 좀비 회수</td><td style="text-align:left">Worker ↔ DB</td><td style="text-align:left"><code>heartbeat_at</code></td><td style="text-align:left">30초 간격 갱신, 5분 무응답 작업 자동 재할당</td></tr></tbody></table></div>
+<h3>2.4 외부 연동 여부 및 인증 앱 인터페이스 (IF-09)</h3>
+<ul><li><strong>외부 네트워크 호출</strong>: <strong>없음</strong> (사내 폐쇄망 단독 구동, 폰트·아이콘·PDF.js 자산 전량 내장).</li><li><strong>TOTP 2차 인증 (오프라인 표준)</strong>: RFC 6238 표준(HMAC-SHA1, 30초 주기, 6자리)을 사용하므로 Microsoft Authenticator 등 인증 앱과 <strong>인터넷 연결 없이 시간 동기화만으로</strong> 동작한다.</li></ul>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>SA-04-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

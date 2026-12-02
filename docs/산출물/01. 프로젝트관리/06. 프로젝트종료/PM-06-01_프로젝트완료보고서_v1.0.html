@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PM-06-01 프로젝트 완료보고서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">01. 프로젝트관리 표준 산출물</div>
+      </div>
+      <div class="doc-id">PM-06-01 · v1.0</div>
+    </div>
+    <h1>프로젝트 완료보고서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>PM-06-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>발주사 / 수행사</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 설비기술팀 (지허브) / 진네트웍스</td></tr><tr><td style="text-align:left"><strong>수행 기간</strong></td><td style="text-align:left">2026-11-17 ~ 2027-01-15 (9주)</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>01. 프로젝트관리 &gt; 06. 프로젝트종료</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 사업 수행 요약</h2>
+<p>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트는 기존 자체 구축 시스템(FastAPI + 순수 HTML/JS, Windows)이 보유한 **111건의 현업 업무 규칙(<code>D-1</code>~<code>D-111</code>)과 TDB 10,827건·MDB 1,200건 관리 기능을 100% 계승**하면서, 구조적 병목·보안 취약점(25건)·운영 가용성 공백·자동화 테스트 부재를 전면 해소하기 위해 수행되었다.</p>
+<h3>1.1 핵심 구축 성과 (As-Is 대비 To-Be)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">영역</th><th style="text-align:left">As-Is (현행)</th><th style="text-align:left">To-Be (재구축 완료)</th><th style="text-align:left">개선 효과</th></tr></thead><tbody><tr><td style="text-align:left"><strong>아키텍처</strong></td><td style="text-align:left">단일 FastAPI + 정적 HTML(Windows VBS)</td><td style="text-align:left">Ubuntu 24.04 + PostgreSQL 16 + Fastify 5 + Vue 3.5 + Python 3.12 Worker</td><td style="text-align:left">OS 독립, 3프로세스 단순 구조, 미들웨어 0개</td></tr><tr><td style="text-align:left"><strong>폴더 구조</strong></td><td style="text-align:left"><code>source_path</code> 문자열 접두어 + 디스크 이동</td><td style="text-align:left"><code>folders</code> 정규화 + PostgreSQL <code>ltree</code></td><td style="text-align:left">폴더명 변경 수십 초 → <strong>0.89ms</strong> (원자적 트랜잭션)</td></tr><tr><td style="text-align:left"><strong>파일 저장/전송</strong></td><td style="text-align:left">경로=메타데이터 파일명, 앱 직접 스트리밍</td><td style="text-align:left">SHA-256 Content-Addressed Blob + Nginx <code>X-Accel-Redirect</code></td><td style="text-align:left">디스크 이동 0건, 중복제거, 제로-카피 직송</td></tr><tr><td style="text-align:left"><strong>장시간 작업</strong></td><td style="text-align:left">웹 스레드 동기 실행(타임아웃·정지)</td><td style="text-align:left">PostgreSQL <code>SKIP LOCKED</code> 큐 + Python 워커 + SSE 진행률</td><td style="text-align:left">화면 정지 0건, 실시간 진행률 및 다운로드</td></tr><tr><td style="text-align:left"><strong>조회 성능</strong></td><td style="text-align:left">목록·검색 ~2초, 깊은 페이지 저하</td><td style="text-align:left">keyset 커서 + <code>pg_trgm</code> GIN + <code>0008</code> 인덱스</td><td style="text-align:left">52,000건 기준 목록 <strong>0.07ms</strong>, 37k번째 <strong>2.45ms</strong></td></tr><tr><td style="text-align:left"><strong>화면·기능</strong></td><td style="text-align:left">메뉴 9 / 화면 14 / API 201</td><td style="text-align:left">메뉴 15+(DB 동적) / 화면 <strong>23</strong>·모달 <strong>11</strong> / API <strong>211</strong></td><td style="text-align:left">기존 100% 보존 + 6대 신규 고도화(MFA·메뉴CRUD·반출트리 등)</td></tr><tr><td style="text-align:left"><strong>보안·권한</strong></td><td style="text-align:left">취약점 25건, 단일 비밀번호, 프록시 IP 우회</td><td style="text-align:left">보안 25건 전수 해소 + TOTP 2FA + 36리프+메뉴 CRUD + 불변 감사</td><td style="text-align:left">사내 보안 기준 완전 충족</td></tr><tr><td style="text-align:left"><strong>품질·배포</strong></td><td style="text-align:left">자동화 테스트 0건, 수동 복사 배포</td><td style="text-align:left">Vitest <strong>254건</strong> + E2E <strong>144건</strong> + GitHub Actions 자동 롤백 배포</td><td style="text-align:left">회귀 결함 방지, 5분 이내 자동 롤백</td></tr></tbody></table></div>
+<hr />
+<h2>2. 목표 달성도 평가</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">평가 항목</th><th style="text-align:left">목표 기준</th><th style="text-align:left">달성 결과</th><th style="text-align:center">달성 여부</th><th style="text-align:left">증빙 산출물</th></tr></thead><tbody><tr><td style="text-align:left"><strong>요구사항 충족률</strong></td><td style="text-align:left">153건 (BR 32 · FR 85 · NFR 36) 100%</td><td style="text-align:left">153 / 153건 (100%)</td><td style="text-align:center">달성</td><td style="text-align:left"><code>RQ-06-01</code> RTM</td></tr><tr><td style="text-align:left"><strong>표준 산출물 완성도</strong></td><td style="text-align:left">8개 대분류 42개 세부폴더 89종</td><td style="text-align:left">89 / 89종 (100%, MD/HTML/PDF/Excel)</td><td style="text-align:center">달성</td><td style="text-align:left"><code>PM-06-02</code> 검수 확인서</td></tr><tr><td style="text-align:left"><strong>자동화 테스트</strong></td><td style="text-align:left">단위 + 통합 테스트 100% 통과</td><td style="text-align:left">Vitest 254/254 + E2E 144/144 (100%)</td><td style="text-align:center">달성</td><td style="text-align:left"><code>TS-02-02</code>, <code>TS-03-02</code></td></tr><tr><td style="text-align:left"><strong>성능 기준</strong></td><td style="text-align:left">목록 p95 &lt; 150ms, 폴더 변경 &lt; 50ms, 번들 &lt; 150KB</td><td style="text-align:left">목록 0.07ms, 폴더 0.89ms, 번들 43KB</td><td style="text-align:center">초과 달성</td><td style="text-align:left"><code>TS-04-02</code></td></tr><tr><td style="text-align:left"><strong>보안 진단 조치</strong></td><td style="text-align:left">25건(높음 7 · 중간 13 · 낮음 5) 전수 해소</td><td style="text-align:left">25 / 25건 구조적 해소 완료</td><td style="text-align:center">달성</td><td style="text-align:left"><code>SD-06-02</code>, <code>TS-04-02</code></td></tr><tr><td style="text-align:left"><strong>운영 전환 준비</strong></td><td style="text-align:left">배포·이관·매뉴얼·장애·유지보수·인계 체계</td><td style="text-align:left">Docker/CI 자동화 및 운영 문서 19종 완비</td><td style="text-align:center">달성</td><td style="text-align:left"><code>DP-01~04</code>, <code>OP-01~05</code></td></tr></tbody></table></div>
+<hr />
+<h2>3. 산출물 및 자산 납품 현황 요약</h2>
+<ul><li><strong>소스 코드 자산</strong>: <code>ghub-tdms</code> 모노레포 <code>main</code> 브랜치 — 총 222개 모듈(핵심 소스 62,690라인: <code>contracts</code> 26파일 4,481L, <code>api</code> 75파일 17,140L, <code>web</code> 93파일 30,489L + <code>dms-*.js</code> 17파일 8,943L, <code>worker</code> 9파일 1,461L, <code>db</code> 48파일 3,691L, <code>deploy</code> 16파일 1,083L, <code>devctl</code> 12파일 2,634L).</li><li><strong>데이터베이스 자산</strong>: 전진 전용 SQL 마이그레이션 31건(<code>0001</code>~<code>0032</code>), 시드 스크립트 3건, 운영·검증 도구 13건.</li><li><strong>표준 문서 자산</strong>: 8개 대분류 89종 산출물(원천 MD 89 + HTML 89 + 최종 PDF 52 + Excel 41 = 총 271개 산출물 파일 및 51개 관리 README).</li></ul>
+<hr />
+<h2>4. 향후 운영 및 고도화 제언</h2>
+<ol><li><strong>분기 1회 백업 복구 리허설 정례화</strong>: <code>pgBackRest</code>(DB PITR)와 <code>restic</code>(Blob)의 실제 복원 리허설을 분기 1회 수행하고 이력을 기록하여 무결성을 유지한다.</li><li><strong>운영 보안 점검 정례화</strong>: 분기별 퇴직자·미사용 계정 점검, 허용 IP 목록(<code>tdms-allow.conf</code>) 검토, 월별 감사 로그 대량 다운로드 이상 징후 모니터링을 지속한다.</li><li><strong>2단계 확장 검토 (선택 과제)</strong>: 사내 운영 안정화(6개월) 후 필요 시 ① AWS 클라우드 이관(RDS + S3/EFS, 월 약 66만 원 수준), ② PDF 다운로드 시 사용자 ID·일시 동적 워터마크 삽입, ③ SSO(사내 Active Directory / OIDC) 연동을 후속 과제로 추진할 수 있다.</li></ol>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>PM-06-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

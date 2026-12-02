@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PM-03-01 WBS 및 마스터 일정표 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">01. 프로젝트관리 표준 산출물</div>
+      </div>
+      <div class="doc-id">PM-03-01 · v1.0</div>
+    </div>
+    <h1>WBS 및 마스터 일정표</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>PM-03-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>전체 기간</strong></td><td style="text-align:left">2026-11-17 ~ 2027-01-15 (9주, 선행 구축분 2026-10-25~11-16 포함)</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>01. 프로젝트관리 &gt; 03. 일정및진척관리</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 마스터 WBS 및 세부 일정표</h2>
+<div class="table-wrap"><table class="data-table dense"><thead><tr><th style="text-align:left">WBS 코드</th><th style="text-align:left">단계</th><th style="text-align:left">작업명</th><th style="text-align:left">세부 내용</th><th style="text-align:left">시작일</th><th style="text-align:left">종료일</th><th style="text-align:left">담당</th><th style="text-align:left">관련 산출물</th><th style="text-align:right">가중치(%)</th><th style="text-align:left">상태</th></tr></thead><tbody><tr><td style="text-align:left"><code>1.0</code></td><td style="text-align:left">프로젝트관리</td><td style="text-align:left">착수 및 수행계획</td><td style="text-align:left">착수보고, 조직/R&amp;R, 수행/품질/형상/의사소통 계획</td><td style="text-align:left">2026-11-17</td><td style="text-align:left">2026-11-27</td><td style="text-align:left">수행 PM</td><td style="text-align:left"><code>PM-01~02</code></td><td style="text-align:right">6%</td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>1.1</code></td><td style="text-align:left">프로젝트관리</td><td style="text-align:left">Kick-off 회의 및 6대 안건 협의</td><td style="text-align:left">정비동 회의실 착수보고(11/24), 결정안건 확정</td><td style="text-align:left">2026-11-24</td><td style="text-align:left">2026-11-27</td><td style="text-align:left">수행 PM / 발주 PM</td><td style="text-align:left"><code>PM-01-01</code>, <code>PM-04-02</code></td><td style="text-align:right">2%</td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>1.2</code></td><td style="text-align:left">프로젝트관리</td><td style="text-align:left">주간보고·위험·이슈 관리</td><td style="text-align:left">매주 진척률 집계, 위험/이슈/CR 지속 추적</td><td style="text-align:left">2026-11-17</td><td style="text-align:left">2027-01-15</td><td style="text-align:left">수행 PM</td><td style="text-align:left"><code>PM-03~05</code></td><td style="text-align:right">4%</td><td style="text-align:left">진행중</td></tr><tr><td style="text-align:left"><code>2.0</code></td><td style="text-align:left">요구사항정의</td><td style="text-align:left">현행(As-Is) 분석 및 요구사항 확정</td><td style="text-align:left">10,827 TDB / 1,200 MDB / 보안 25건 / BR 32·FR 85·NFR 36·RTM 153</td><td style="text-align:left">2026-11-17</td><td style="text-align:left">2026-11-27</td><td style="text-align:left">QA / AA</td><td style="text-align:left"><code>RQ-01~06</code></td><td style="text-align:right">10%</td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>3.0</code></td><td style="text-align:left">시스템분석</td><td style="text-align:left">업무·기능·권한·인터페이스 분석</td><td style="text-align:left">TDB/MDB 도메인, Use Case, 기능분해, 36리프+메뉴 CRUD 권한, I/F 분석</td><td style="text-align:left">2026-11-23</td><td style="text-align:left">2026-12-02</td><td style="text-align:left">AA / FE</td><td style="text-align:left"><code>SA-01~04</code></td><td style="text-align:right">8%</td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>4.0</code></td><td style="text-align:left">시스템설계</td><td style="text-align:left">아키텍처·프로그램·화면·DB·API·보안 설계</td><td style="text-align:left">222모듈·23화면·36테이블·211 API·OWASP 보안 설계 14종 확정</td><td style="text-align:left">2026-11-23</td><td style="text-align:left">2026-12-04</td><td style="text-align:left">AA / BE / FE</td><td style="text-align:left"><code>SD-01~06</code></td><td style="text-align:right">12%</td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>5.1</code></td><td style="text-align:left">개발</td><td style="text-align:left">모노레포·DB 스키마·계약·인증 골격</td><td style="text-align:left"><code>0001~0032</code> 마이그레이션 31건, Zod 계약, TOTP 2FA, 권한/감사 가드</td><td style="text-align:left">2026-10-25</td><td style="text-align:left">2026-11-20</td><td style="text-align:left">BE / DB</td><td style="text-align:left"><code>DV-01~04</code></td><td style="text-align:right">10%</td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>5.2</code></td><td style="text-align:left">개발</td><td style="text-align:left">TDB 조회·상세·PDF 마크업 이식</td><td style="text-align:left">가상 스크롤, 4탭 상세, <code>dms-*.js</code> 17종 이식, 마크업 DB 보관함</td><td style="text-align:left">2026-10-25</td><td style="text-align:left">2026-11-24</td><td style="text-align:left">FE / BE</td><td style="text-align:left"><code>DV-03</code>, <code>DV-05</code></td><td style="text-align:right">8%</td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>5.3</code></td><td style="text-align:left">개발</td><td style="text-align:left">TDB 반입·검수·관리·반출 워크플로</td><td style="text-align:left">리비전 상태 머신, 11종 진단, 짝 폴더 병합, 계층 반출대기함, 비동기 Zip</td><td style="text-align:left">2026-10-25</td><td style="text-align:left">2026-11-26</td><td style="text-align:left">BE / FE</td><td style="text-align:left"><code>DV-05</code></td><td style="text-align:right">12%</td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>5.4</code></td><td style="text-align:left">개발</td><td style="text-align:left">MDB 조회·관리·Tag 이력 및 운영 화면</td><td style="text-align:left">MDB 통합 조회, Tag 변경 이력, 사용자/그룹·메뉴 CRUD 권한, 백업, 마이페이지</td><td style="text-align:left">2026-10-25</td><td style="text-align:left">2026-11-26</td><td style="text-align:left">BE / FE</td><td style="text-align:left"><code>DV-05</code></td><td style="text-align:right">10%</td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>5.5</code></td><td style="text-align:left">개발</td><td style="text-align:left">Python 변환 워커 및 CI/CD 배포 구성</td><td style="text-align:left">DWG/오피스 변환, Zip/엑셀/백업 핸들러, Docker Compose + GitHub Actions</td><td style="text-align:left">2026-11-20</td><td style="text-align:left">2026-12-06</td><td style="text-align:left">인프라 / 워커</td><td style="text-align:left"><code>DV-02</code>, <code>DP-02</code></td><td style="text-align:right">6%</td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>6.1</code></td><td style="text-align:left">테스트</td><td style="text-align:left">단위·통합 테스트 수행</td><td style="text-align:left">Vitest 29스위트(254건), E2E 흐름 검증 6종(144건) 전수 수행</td><td style="text-align:left">2026-11-25</td><td style="text-align:left">2026-12-12</td><td style="text-align:left">QA / 개발</td><td style="text-align:left"><code>TS-01~03</code></td><td style="text-align:right">5%</td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>6.2</code></td><td style="text-align:left">테스트</td><td style="text-align:left">시스템·성능·보안 테스트 및 기능 시연</td><td style="text-align:left">52,000건 성능 실측, 보안 25건 검증, 12/18 현업 시연</td><td style="text-align:left">2026-12-07</td><td style="text-align:left">2026-12-18</td><td style="text-align:left">QA / AA / 보안</td><td style="text-align:left"><code>TS-04</code>, <code>TS-06</code></td><td style="text-align:right">3%</td><td style="text-align:left">완료</td></tr><tr><td style="text-align:left"><code>6.3</code></td><td style="text-align:left">테스트</td><td style="text-align:left">섀도 비교 운영(2주) 및 UAT 검수</td><td style="text-align:left">신·구 응답 Diff 비교(12/21~01/03), 현업 UAT 검수·승인(01/08)</td><td style="text-align:left">2026-12-21</td><td style="text-align:left">2027-01-08</td><td style="text-align:left">현업 CM / QA</td><td style="text-align:left"><code>TS-05</code></td><td style="text-align:right">4%</td><td style="text-align:left">계획/진행</td></tr><tr><td style="text-align:left"><code>7.0</code></td><td style="text-align:left">배포및전환</td><td style="text-align:left">데이터 이관 리허설·본 이행·운영 전환</td><td style="text-align:left">12/11 리허설(SHA-256), 업무 외 시간 본 이행, 컷오버 및 초기 안정화</td><td style="text-align:left">2026-12-07</td><td style="text-align:left">2027-01-13</td><td style="text-align:left">인프라 / DB</td><td style="text-align:left"><code>DP-01~04</code></td><td style="text-align:right">3%</td><td style="text-align:left">계획/진행</td></tr><tr><td style="text-align:left"><code>8.0</code></td><td style="text-align:left">운영및유지보수</td><td style="text-align:left">매뉴얼·교육·인수인계 및 프로젝트 종료</td><td style="text-align:left">운영/사용자/CM 매뉴얼, 교육 실시, 89종 산출물 검수 및 최종 인계(01/15)</td><td style="text-align:left">2027-01-04</td><td style="text-align:left">2027-01-15</td><td style="text-align:left">수행 PM / 전원</td><td style="text-align:left"><code>OP-01~05</code>, <code>PM-06</code></td><td style="text-align:right">3%</td><td style="text-align:left">계획/진행</td></tr></tbody></table></div>
+<hr />
+<h2>2. 주요 마일스톤 관리표</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">ID</th><th style="text-align:left">마일스톤</th><th style="text-align:left">계획일</th><th style="text-align:left">실적/예정일</th><th style="text-align:left">달성 상태</th><th style="text-align:left">승인자</th><th style="text-align:left">비고</th></tr></thead><tbody><tr><td style="text-align:left"><code>MS-01</code></td><td style="text-align:left">프로젝트 공식 착수</td><td style="text-align:left">2026-11-17</td><td style="text-align:left">2026-11-17</td><td style="text-align:left">달성</td><td style="text-align:left">발주 PM</td><td style="text-align:left">선행 구축 자산 연계 착수</td></tr><tr><td style="text-align:left"><code>MS-02</code></td><td style="text-align:left">Kick-off 발표 및 6대 안건 상정</td><td style="text-align:left">2026-11-24</td><td style="text-align:left">2026-11-24</td><td style="text-align:left">달성</td><td style="text-align:left">발주 PM / CM</td><td style="text-align:left">정비동 회의실 11:00~11:40</td></tr><tr><td style="text-align:left"><code>MS-03</code></td><td style="text-align:left">요구사항 및 기준선 승인</td><td style="text-align:left">2026-11-27</td><td style="text-align:left">2026-12-01</td><td style="text-align:left">달성</td><td style="text-align:left">현업 CM</td><td style="text-align:left">153건 RTM 확정</td></tr><tr><td style="text-align:left"><code>MS-04</code></td><td style="text-align:left">설계서 14종 및 운영 환경 확정</td><td style="text-align:left">2026-12-04</td><td style="text-align:left">2026-12-02</td><td style="text-align:left">달성</td><td style="text-align:left">발주 PM / IT</td><td style="text-align:left">8개 대분류 전 산출물 기준선 완비</td></tr><tr><td style="text-align:left"><code>MS-05</code></td><td style="text-align:left">데이터 이관 리허설 완료</td><td style="text-align:left">2026-12-11</td><td style="text-align:left">2026-12-11(예정)</td><td style="text-align:left">진행중</td><td style="text-align:left">현업 CM / DB</td><td style="text-align:left">10,827 TDB + 1,200 MDB SHA-256 대조</td></tr><tr><td style="text-align:left"><code>MS-06</code></td><td style="text-align:left">통합 기능 시연 및 시스템 점검</td><td style="text-align:left">2026-12-18</td><td style="text-align:left">2026-12-18(예정)</td><td style="text-align:left">예정</td><td style="text-align:left">발주 PM</td><td style="text-align:left">성능·보안·워커 실환경 시연</td></tr><tr><td style="text-align:left"><code>MS-07</code></td><td style="text-align:left">UAT 진입 (섀도 비교 병행)</td><td style="text-align:left">2026-12-25</td><td style="text-align:left">2026-12-25(예정)</td><td style="text-align:left">예정</td><td style="text-align:left">현업 CM</td><td style="text-align:left">2주 섀도 비교 연동</td></tr><tr><td style="text-align:left"><code>MS-08</code></td><td style="text-align:left">UAT 최종 승인</td><td style="text-align:left">2027-01-08</td><td style="text-align:left">2027-01-08(예정)</td><td style="text-align:left">예정</td><td style="text-align:left">발주 PM / CM</td><td style="text-align:left">Critical/High 결함 0건 조건</td></tr><tr><td style="text-align:left"><code>MS-09</code></td><td style="text-align:left">본 이행·전환 및 최종 인수인계</td><td style="text-align:left">2027-01-15</td><td style="text-align:left">2027-01-15(예정)</td><td style="text-align:left">예정</td><td style="text-align:left">사업 책임자</td><td style="text-align:left">89종 산출물·운영 자산 인계 완료</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>PM-03-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

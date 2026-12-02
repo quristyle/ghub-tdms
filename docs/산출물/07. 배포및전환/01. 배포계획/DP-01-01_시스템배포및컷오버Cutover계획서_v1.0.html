@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DP-01-01 시스템 배포 및 컷오버(Cut-over) 계획서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">07. 배포및전환 표준 산출물</div>
+      </div>
+      <div class="doc-id">DP-01-01 · v1.0</div>
+    </div>
+    <h1>시스템 배포 및 컷오버(Cut-over) 계획서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>DP-01-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>전환 목표 일정</strong></td><td style="text-align:left">리허설 <code>2026-12-11</code> → 섀도 비교 <code>12/21~01/03</code> → UAT 승인 <code>2027-01-08</code> → 본 전환 <code>2027-01-11~13</code></td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>참고 기준</strong></td><td style="text-align:left"><code>docs/07-운영배포.md</code>, <code>docs/08-이행계획.md</code>, <code>deploy/docker-compose.yml</code>, <code>.github/workflows/deploy.yml</code></td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>07. 배포및전환 &gt; 01. 배포계획</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 배포 대상 및 아키텍처 범위</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">구성 요소</th><th style="text-align:left">배포 형태 / 이미지</th><th style="text-align:left">호스트 / 포트</th><th style="text-align:left">마운트 / 영속 저장소</th></tr></thead><tbody><tr><td style="text-align:left"><strong>호스트 리버스 프록시</strong></td><td style="text-align:left">Nginx TLS (<code>tdms.jsini.co.kr.conf</code>)</td><td style="text-align:left"><code>443 (HTTPS)</code> → <code>127.0.0.1:5570</code></td><td style="text-align:left"><code>/etc/nginx/tdms-allow.conf</code>, SSL 인증서</td></tr><tr><td style="text-align:left">**웹 컨테이너 (<code>web</code>)**</td><td style="text-align:left"><code>ghcr.io/quristyle/ghub-tdms-web:&lt;SHA&gt;</code></td><td style="text-align:left"><code>127.0.0.1:5570 → 8080</code></td><td style="text-align:left"><code>/srv/tdms/blobs:ro</code> (<code>X-Accel-Redirect</code> 직송)</td></tr><tr><td style="text-align:left">**API 컨테이너 (<code>api</code>)**</td><td style="text-align:left"><code>ghcr.io/quristyle/ghub-tdms-api:&lt;SHA&gt;</code></td><td style="text-align:left">내부망 <code>:8080</code> (외부 미노출)</td><td style="text-align:left"><code>/srv/tdms/{blobs,tmp,backup}</code>, <code>/srv/tdms/.env</code></td></tr><tr><td style="text-align:left">**변환 워커 (<code>worker</code>)**</td><td style="text-align:left"><code>ghcr.io/quristyle/ghub-tdms-worker:&lt;SHA&gt;</code></td><td style="text-align:left">포트 미노출 (<code>SKIP LOCKED</code> 큐)</td><td style="text-align:left"><code>/srv/tdms/{blobs,tmp,backup}</code>, LibreDWG/LibreOffice 내장</td></tr><tr><td style="text-align:left">**데이터베이스 (<code>PG16</code>)**</td><td style="text-align:left">PostgreSQL 16 (<code>ghub_tdms</code>)</td><td style="text-align:left"><code>127.0.0.1:31015</code> (컨테이너 <code>host.docker.internal</code>)</td><td style="text-align:left">NVMe 로컬 + pgBackRest/restic 이중 백업</td></tr></tbody></table></div>
+<hr />
+<h2>2. 컷오버(Cut-over) 단계별 시나리오 (업무 외 시간 수행)</h2>
+<p>전환은 현업 도면 조회·반출 업무에 지장이 없도록 <strong>업무 외 시간(금요일 18:00 이후 또는 주말)</strong>에 수행하며, 목표 서비스 중단 시간(Downtime)은 <strong>2시간 이내</strong>로 통제한다.</p>
+<div class="diagram-box"><div class="diagram-label">DIAGRAM / FLOW</div><pre><code>[T-2일] Go/No-Go 회의: UAT 승인(TS-05-02), 보안 체크(quick-login 차단, TOTP required) 확정
+   ▼
+[T-0 18:00] 구 시스템(As-Is) 쓰기 동결(Read-Only 안내) 및 최종 증분 백업(pg_dump + 파일 rsync)
+   ▼
+[T+0:30] To-Be 최종 증분 ETL 적재 + 건수·SHA-256·폴더경로 전수 자동 검증(DP-03-02)
+   ▼
+[T+1:15] GitHub Actions 배포(또는 TAG 기반 docker compose up) + DB 마이그레이션 확인
+   ▼
+[T+1:30] 스모크 검증 12항목 (헬스체크, TOTP 로그인, 조회, PDF 열람, DWG 변환, 반출 Zip)
+   ▼
+[T+1:45] Nginx 라우팅 전환(신규 TDMS 오픈) — 구 시스템은 1주일간 읽기전용 비상 대기 유지
+   ▼
+[T+2:00 ~ D+5] 초기 안정화 집중 모니터링(일일 점검표 DP-04-02 수행)</code></pre></div>
+<hr />
+<h2>3. Go / No-Go 판정 및 롤백 기준</h2>
+<h3>3.1 Go(전환 진행) 필수 조건</h3>
+<ul><li>UAT 최종 승인서(<code>TS-05-02</code>) 서명 완료 및 Critical/High 미결 결함 <strong>0건</strong>.</li><li>최종 증분 이관 데이터 건수 및 <strong>SHA-256 해시 100.0% 일치</strong>.</li><li>운영 <code>.env</code>에서 <code>NODE_ENV=production</code>, <code>AUTH_TOTP=required</code>, <code>TRUST_PROXY=2</code>, <code>USE_X_ACCEL=true</code>, 개발용 <code>quick-login</code> 비활성화 확인.</li></ul>
+<h3>3.2 No-Go / 즉시 롤백 발동 기준</h3>
+<ul><li>이관 검증에서 1건이라도 SHA-256 불일치 또는 누락 발생 시 전환 보류.</li><li>오픈 후 90초 내 <code>/api/health</code> 200 미응답 → GitHub Actions 자동 롤백(직전 <code>TAG</code> 복원).</li><li>오픈 당일 치명 장애(로그인 불가, DB 오류, 파일 다운로드 실패)가 30분 내 복구 불가 시 호스트 Nginx를 구 시스템(As-Is)으로 5분 내 원복.</li></ul>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>DP-01-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

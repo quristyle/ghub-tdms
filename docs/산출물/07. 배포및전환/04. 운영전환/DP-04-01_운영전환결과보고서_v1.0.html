@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DP-04-01 운영 전환 결과 보고서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">07. 배포및전환 표준 산출물</div>
+      </div>
+      <div class="doc-id">DP-04-01 · v1.0</div>
+    </div>
+    <h1>운영 전환 결과 보고서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>DP-04-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>운영 전환 목표일 / 안정화 기간</strong></td><td style="text-align:left"><code>2027-01-11</code> 오픈 / <code>2027-01-11 ~ 2027-01-15</code> (집중 안정화)</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>07. 배포및전환 &gt; 04. 운영전환</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 운영 전환 수행 결과 요약</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">전환 단계</th><th style="text-align:left">계획 시간</th><th style="text-align:left">핵심 수행 내용</th><th style="text-align:left">검증 결과 기준</th></tr></thead><tbody><tr><td style="text-align:left"><strong>1. 구 시스템 동결 및 최종 백업</strong></td><td style="text-align:left">T-0 (18:00)</td><td style="text-align:left">As-Is 쓰기 차단, 최종 <code>pg_dump</code> 및 6.5GB 증분 동기화</td><td style="text-align:left">무결성 확인 완료</td></tr><tr><td style="text-align:left"><strong>2. 최종 이관 및 전수 검증</strong></td><td style="text-align:left">T+0:30 ~ T+1:15</td><td style="text-align:left">ETL 최종 적재 및 건수·SHA-256·경로 100% 대조(<code>DP-03-02</code>)</td><td style="text-align:left">오차 0건</td></tr><tr><td style="text-align:left"><strong>3. 운영 컨테이너 배포</strong></td><td style="text-align:left">T+1:15 ~ T+1:30</td><td style="text-align:left">GHCR 이미지 배포, <code>0001~0032</code> 확인, <code>AUTH_TOTP=required</code> 적용</td><td style="text-align:left">3컨테이너 healthy</td></tr><tr><td style="text-align:left"><strong>4. 스모크 테스트 및 도메인 전환</strong></td><td style="text-align:left">T+1:30 ~ T+1:50</td><td style="text-align:left">16개 배포 검증 항목(<code>DP-02-02</code>) 통과 후 Nginx 운영 도메인 전환</td><td style="text-align:left">HTTPS 200 OK</td></tr><tr><td style="text-align:left"><strong>5. 오픈 공지 및 초기 지원</strong></td><td style="text-align:left">T+2:00 ~ D+5</td><td style="text-align:left">사내 오픈 공지, TOTP 첫 등록 현장 지원, 일일 모니터링</td><td style="text-align:left">치명 장애 0건</td></tr></tbody></table></div>
+<hr />
+<h2>2. 초기 안정화 모니터링 지표 기준</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">관측 영역</th><th style="text-align:left">모니터링 항목</th><th style="text-align:left">정상 목표 기준</th><th style="text-align:left">확인 수단</th></tr></thead><tbody><tr><td style="text-align:left"><strong>서비스 가용성</strong></td><td style="text-align:left"><code>/api/health</code> 200 응답률</td><td style="text-align:left"><strong>99.9%+</strong> (중단 0건)</td><td style="text-align:left">Nginx/Docker healthcheck</td></tr><tr><td style="text-align:left"><strong>API 응답 성능</strong></td><td style="text-align:left">TDB 목록/검색 p95, 폴더 편집</td><td style="text-align:left"><strong>&lt; 150ms</strong> (로컬 DB ~10ms), <strong>&lt; 50ms</strong></td><td style="text-align:left"><code>/api/metrics</code>, 슬로우 로그</td></tr><tr><td style="text-align:left"><strong>오류율</strong></td><td style="text-align:left">HTTP 5xx 응답 비율</td><td style="text-align:left"><strong>0.0%</strong> (발생 시 즉시 알림·분석)</td><td style="text-align:left"><code>docker compose logs api</code> (<code>pino</code> JSON)</td></tr><tr><td style="text-align:left"><strong>자원 사용률</strong></td><td style="text-align:left">API 메모리 / 서버 CPU / 디스크</td><td style="text-align:left">API &lt; 250MB, CPU &lt; 70%, 디스크 &lt; 70%</td><td style="text-align:left"><code>docker stats</code>, <code>df -h</code></td></tr><tr><td style="text-align:left">**작업 큐 (<code>jobs</code>)**</td><td style="text-align:left">대기(<code>queued</code>) 적체 및 실패(<code>failed</code>) 건수</td><td style="text-align:left">대기 30분 이상 적체 0건, 좀비 0건</td><td style="text-align:left"><code>SELECT state, count(*) FROM jobs</code></td></tr><tr><td style="text-align:left"><strong>보안·인증</strong></td><td style="text-align:left">TOTP 등록 완료율, 잠금(423) 발생, 허용 IP 차단 로그</td><td style="text-align:left">운영 계정 TOTP 100%, 비인가 접근 차단</td><td style="text-align:left"><code>audit_log</code>, Nginx access log</td></tr><tr><td style="text-align:left"><strong>백업</strong></td><td style="text-align:left">일일 증분 DB(<code>pgBackRest</code>) 및 Blob(<code>restic</code>) 백업</td><td style="text-align:left">100% 성공</td><td style="text-align:left">백업 이력 화면·크론 로그</td></tr></tbody></table></div>
+<hr />
+<h2>3. 구 시스템(As-Is) 폐기 및 보관 정책</h2>
+<ul><li>운영 전환 후 <strong>7일간(D+1 ~ D+7)</strong> 구 시스템(As-Is)은 읽기전용(Read-Only) 비상 롤백 대기 상태를 유지한다.</li><li>초기 안정화 기간 종료 및 운영 전환 승인(<code>DP-04-02</code>) 완료 후 구 시스템 서비스를 중지하고, 최종 백업 스냅샷은 사내 보안 아카이브에 1년간 보관한다.</li></ul>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>DP-04-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

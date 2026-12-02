@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OP-04-02 유지보수 작업 요청 및 처리 이력대장 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">08. 운영및유지보수 표준 산출물</div>
+      </div>
+      <div class="doc-id">OP-04-02 · v1.0</div>
+    </div>
+    <h1>유지보수 작업 요청 및 처리 이력대장</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>OP-04-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>08. 운영및유지보수 &gt; 04. 유지보수</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 유지보수 작업 요청(SR) 및 처리 이력대장</h2>
+<div class="table-wrap"><table class="data-table dense"><thead><tr><th style="text-align:left">요청 ID</th><th style="text-align:left">접수일</th><th style="text-align:left">요청자</th><th style="text-align:left">유형</th><th style="text-align:left">요청 내용</th><th style="text-align:left">영향 범위</th><th style="text-align:left">승인자</th><th style="text-align:left">반영 커밋 / TAG</th><th style="text-align:left">완료일</th><th style="text-align:center">검수 결과</th><th style="text-align:center">상태</th></tr></thead><tbody><tr><td style="text-align:left"><code>SR-2026-001</code></td><td style="text-align:left">2026-11-23</td><td style="text-align:left">현업 CM</td><td style="text-align:left">기능개선</td><td style="text-align:left">마이페이지 화면 신설 및 사이드바 고정 핀·레이아웃 옵션 추가</td><td style="text-align:left">DB(<code>0026~27</code>), API, Web</td><td style="text-align:left">발주 PM</td><td style="text-align:left"><code>8300cc0</code>, <code>751db9d</code></td><td style="text-align:left">2026-11-24</td><td style="text-align:center">적합</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>SR-2026-002</code></td><td style="text-align:left">2026-11-24</td><td style="text-align:left">현업 CM</td><td style="text-align:left">기능개선</td><td style="text-align:left">모바일 도면 전체화면 보기 및 확대/축소/뒤로가기 닫기</td><td style="text-align:left">Web (<code>TdbDetailPage</code>)</td><td style="text-align:left">발주 PM</td><td style="text-align:left"><code>000b6e3</code></td><td style="text-align:left">2026-11-24</td><td style="text-align:center">적합</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>SR-2026-003</code></td><td style="text-align:left">2026-11-24</td><td style="text-align:left">현업 CM</td><td style="text-align:left">기능개선</td><td style="text-align:left">그룹별 메뉴 C/R/U/D 권한 매트릭스 및 화면별 버튼 제어 동기화</td><td style="text-align:left">DB(<code>0028,30,31</code>), API, Web</td><td style="text-align:left">발주 PM</td><td style="text-align:left"><code>9a019a1</code>, <code>0c3edda</code></td><td style="text-align:left">2026-11-26</td><td style="text-align:center">적합</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>SR-2026-004</code></td><td style="text-align:left">2026-11-25</td><td style="text-align:left">현업 CM</td><td style="text-align:left">기능개선</td><td style="text-align:left">반출대기함 사용자 격리, 개인 하위 폴더 트리 D&amp;D, 5,000건 제한 해제 및 다운로드 화면</td><td style="text-align:left">DB(<code>0029,32</code>), API, Web, Worker</td><td style="text-align:left">발주 PM</td><td style="text-align:left"><code>46ff422</code>, <code>1a27634</code></td><td style="text-align:left">2026-11-26</td><td style="text-align:center">적합</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>SR-2026-005</code></td><td style="text-align:left">2026-11-25</td><td style="text-align:left">현업 CM</td><td style="text-align:left">UI개선</td><td style="text-align:left">전 화면 그리드 3단계 정렬 아이콘 및 전역 토스트 알림 전환</td><td style="text-align:left">Web (<code>DataTable</code>, <code>ToastHost</code>)</td><td style="text-align:left">발주 PM</td><td style="text-align:left"><code>e13b7a3</code>, <code>7f6b220</code></td><td style="text-align:left">2026-11-25</td><td style="text-align:center">적합</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>SR-2026-006</code></td><td style="text-align:left">2026-12-02</td><td style="text-align:left">발주 PM</td><td style="text-align:left">문서/형상</td><td style="text-align:left">전체 8개 대분류 89종 프로젝트 표준 산출물 완비 및 링크 전수 검증</td><td style="text-align:left"><code>docs/산출물/</code></td><td style="text-align:left">발주 PM</td><td style="text-align:left"><code>main</code> 최신 커밋</td><td style="text-align:left">2026-12-02</td><td style="text-align:center">적합</td><td style="text-align:center">완료</td></tr><tr><td style="text-align:left"><code>SR-2027-001</code></td><td style="text-align:left">(운영 후 접수)</td><td style="text-align:left">-</td><td style="text-align:left">-</td><td style="text-align:left">(운영 전환 이후 유지보수 요청 순차 기록)</td><td style="text-align:left">-</td><td style="text-align:left">-</td><td style="text-align:left">-</td><td style="text-align:left">-</td><td style="text-align:center">-</td><td style="text-align:center">대기</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>OP-04-02 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

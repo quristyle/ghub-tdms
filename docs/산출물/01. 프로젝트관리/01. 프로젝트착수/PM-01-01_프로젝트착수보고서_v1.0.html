@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PM-01-01 프로젝트 착수보고서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">01. 프로젝트관리 표준 산출물</div>
+      </div>
+      <div class="doc-id">PM-01-01 · v1.0</div>
+    </div>
+    <h1>프로젝트 착수보고서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>PM-01-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>발주사 / 수행사</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 설비기술팀 (지허브) / 진네트웍스</td></tr><tr><td style="text-align:left"><strong>수행 기간</strong></td><td style="text-align:left">2026-11-17 ~ 2027-01-15 (총 9주)</td></tr><tr><td style="text-align:left"><strong>착수보고 일시·장소</strong></td><td style="text-align:left">2026-11-24(화) 11:00~11:40 / G.Hub 정비동 회의실</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>01. 프로젝트관리 &gt; 01. 프로젝트착수</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 사업 개요 및 추진 배경</h2>
+<h3>1.1 추진 배경</h3>
+<p>SK가스 G.Hub 사업장은 준공 도면(TDB: Technical Data Base) <strong>10,827건(16,400파일, 6.5GB)</strong>과 설비 데이터북(MDB: Mechanical Data Book) <strong>1,200건(1,232파일→1,190자료)</strong>을 보유하고 있다. 현행 시스템(As-Is)은 설비기술팀 CM이 자체 구축·운영한 Python FastAPI + 순수 HTML/JS 기반 시스템으로, 111건의 현업 확정 업무 규칙(<code>D-1</code>~<code>D-111</code>)이 축적된 자산이나 정식 운영 전환과 전문 유지관리 이관을 앞두고 다음 구조적 한계가 진단되었다.</p>
+<ul><li><strong>가상 문자열 폴더 구조</strong>: 폴더 테이블 없이 <code>documents.source_path</code> 문자열 접두어로 계층을 표현하여, 폴더명 변경·이동 시 수천 행 UPDATE와 디스크 이동이 동시 발생(수십 초 소요, 부분 실패 시 DB-디스크 불일치).</li><li><strong>파일명-메타데이터-디스크 결합</strong>: <code>최신/{경로}/{도면번호}_Rev00.pdf</code> 구조로 리비전 승인·자료 이동마다 디스크 rename/move가 동반되고 동일 파일 중복 저장 발생.</li><li><strong>장시간 작업의 동기 실행</strong>: 엑셀 내보내기(17종), 대용량 Zip 반출, 백업, DWG→PDF 변환이 웹 요청 스레드에서 동기 실행되어 화면 정지 및 타임아웃 유발.</li><li><strong>보안 및 운영 가용성 공백</strong>: 보안 진단 25건(높음 7, 중간 13, 낮음 5), Windows VBS 수동 기동, 자동화 테스트 0건, CI/CD 부재.</li></ul>
+<h3>1.2 사업 목표 및 3대 추진 원칙</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">원칙</th><th style="text-align:left">핵심 내용</th><th style="text-align:left">검증 방법</th></tr></thead><tbody><tr><td style="text-align:left"><strong>원칙 1. 기능 100% 보존</strong></td><td style="text-align:left">현행 메뉴 9개·화면 14개(+신규 9개=23개)·권한 리프 36개·API 201개(→211개)를 전수 계승하며 용어·화면 구성을 유지해 재교육 부담 최소화</td><td style="text-align:left">기능 체크리스트 및 RTM(153건) 전수 대조</td></tr><tr><td style="text-align:left"><strong>원칙 2. 관리성과 성능 1순위</strong></td><td style="text-align:left">단일 타입 계약(<code>@tdms/contracts</code> Zod), 선언형 권한·감사 기동 검증, Content-Addressed Blob + Nginx <code>X-Accel-Redirect</code> 제로-카피, PostgreSQL <code>ltree</code>/<code>pg_trgm</code>/<code>SKIP LOCKED</code> 큐 적용</td><td style="text-align:left">52,000건 부하 실측(p95 &lt; 150ms), 자동 테스트 254건 + E2E 144건</td></tr><tr><td style="text-align:left"><strong>원칙 3. 동등성의 기계적 증명</strong></td><td style="text-align:left">OpenAPI 스냅샷 대조, 화면 요소 검증, 2주 섀도(Shadow) 비교 운영, SHA-256 해시 전수 일치로 전환 안전성 확보</td><td style="text-align:left">데이터 이관 정합성 100% + 섀도 Diff 0건</td></tr></tbody></table></div>
+<hr />
+<h2>2. 사업 범위</h2>
+<h3>2.1 기능 및 기술 범위</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">구분</th><th style="text-align:left">세부 구축 범위</th><th style="text-align:left">정량 지표</th></tr></thead><tbody><tr><td style="text-align:left"><strong>TDB 도면 관리</strong></td><td style="text-align:left">EPC 폴더 트리 조회(Isometric 분리), 상세 4탭, 반출대기함 계층폴더·비동기 Zip·다운로드, 반출이력·미입고·수정없이 반납, 반입·검수 11종 진단·분기 병합, 폴더·자료 편집, DWG·PDF 짝 폴더 병합, 삭제/폐기 보관함</td><td style="text-align:left">TDB 10,827건 → 20,000건 대비</td></tr><tr><td style="text-align:left"><strong>MDB 설비 데이터북</strong></td><td style="text-align:left">원본+사본 1건 통합 조회, 다조건·Tag No 자동완성 검색, 다운대기함, MDB 편집·미분류 정리·설비유형 일괄변경, Tag 변경 이력(등록·적용·원복), 3종 기준목록</td><td style="text-align:left">MDB 1,200건</td></tr><tr><td style="text-align:left"><strong>도면 뷰어 및 마크업</strong></td><td style="text-align:left">PDF.js + 비침습 마크업 자산(<code>dms-*.js</code> 17종, 8,943줄) 이식, 마크업 DB(<code>jsonb</code>) 보관함, 스탬프 관리, DWG/DXF/오피스 비동기 PDF 미리보기 변환</td><td style="text-align:left">PDF 첫 페이지 &lt; 1초</td></tr><tr><td style="text-align:left"><strong>인증·권한·운영</strong></td><td style="text-align:left">Scrypt 비밀번호, TOTP 2차 인증(Microsoft Authenticator), 그룹·개인 36리프 권한 + 메뉴 C/R/U/D 매트릭스, DB 동적 메뉴, 월별 파티션 불변 감사 로그, 전체/증분 백업, 마이페이지</td><td style="text-align:left">보안 진단 25건 전수 해소</td></tr><tr><td style="text-align:left"><strong>인프라·CI/CD</strong></td><td style="text-align:left">Ubuntu 24.04 LTS, PostgreSQL 16, Node 22/Fastify 5, Vue 3.5/Vite, Python 3.12 Worker, Docker Compose + Nginx TLS, GitHub Actions 검증·빌드·자동 롤백 배포</td><td style="text-align:left">프로세스 3종(API·Web·Worker), 미들웨어 0개</td></tr></tbody></table></div>
+<h3>2.2 제외 및 별도 협의 범위</h3>
+<ul><li>협력사 외부 직접 접속 포털 구축 제외(사내망 폐쇄 운영, CM 이메일 중계 원칙 <code>D-13</code> 유지).</li><li>도면 자동 CAD 병합 기능 제외(중복 반출 분기 시 사내 CAD 수동 통합 후 승인 <code>D-14</code>).</li><li>AWS 클라우드 이관은 사내 Linux 서버 안정화 완료 후 별도 2차 단계로 검토(Kick-off 협의 항목 1).</li></ul>
+<hr />
+<h2>3. 추진 일정 및 마일스톤 (9주)</h2>
+<div class="diagram-box"><div class="diagram-label">DIAGRAM / FLOW</div><pre><code>[W1: 11/17~11/22] 착수 · 현행 분석 · 기준선 확정
+[W2: 11/23~11/29] Kick-off(11/24) · 기준선 승인(11/27) · 설계 확정
+[W3: 11/30~12/06] 설계·운영 환경 확정(12/04) · 차이분 구현 · 변환 워커 구성
+[W4: 12/07~12/13] 데이터 이행 설계 · 이행 리허설(12/11)
+[W5: 12/14~12/20] 통합·성능·보안 점검 · 기능 시연(12/18)
+[W6: 12/21~12/27] 섀도 비교 운영 1주차 · UAT 진입(12/25)
+[W7: 12/28~01/03] 섀도 비교 운영 2주차 · UAT 수행 및 결함 조치
+[W8: 01/04~01/10] UAT 완료 및 승인(01/08) · 사용자/관리자 교육
+[W9: 01/11~01/15] 본 이행 · 운영 전환 · 초기 안정화 · 최종 인계(01/15)</code></pre></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">마일스톤 ID</th><th style="text-align:left">마일스톤명</th><th style="text-align:left">목표 일자</th><th style="text-align:left">주요 산출물 / 통과 기준</th></tr></thead><tbody><tr><td style="text-align:left"><code>M1</code></td><td style="text-align:left">프로젝트 착수 및 Kick-off</td><td style="text-align:left">2026-11-24</td><td style="text-align:left">착수보고서(<code>PM-01-01</code>), 수행계획서(<code>PM-02-01</code>)</td></tr><tr><td style="text-align:left"><code>M2</code></td><td style="text-align:left">현행 분석 및 기준선 승인</td><td style="text-align:left">2026-11-27</td><td style="text-align:left">요구사항 정의서(<code>RQ-01~06</code>), 기능 인벤토리(<code>SA-02-02</code>)</td></tr><tr><td style="text-align:left"><code>M3</code></td><td style="text-align:left">설계 및 운영 환경 확정</td><td style="text-align:left">2026-12-04</td><td style="text-align:left">시스템 설계서 14종(<code>SD-01~06</code>), 운영 서버 환경 확정</td></tr><tr><td style="text-align:left"><code>M4</code></td><td style="text-align:left">데이터 이행 리허설 완료</td><td style="text-align:left">2026-12-11</td><td style="text-align:left">ETL 스크립트 검증, SHA-256 전수 일치 확인</td></tr><tr><td style="text-align:left"><code>M5</code></td><td style="text-align:left">통합 기능 시연 및 시스템 점검</td><td style="text-align:left">2026-12-18</td><td style="text-align:left">단위·통합·성능·보안 테스트 결과서(<code>TS-02~04</code>)</td></tr><tr><td style="text-align:left"><code>M6</code></td><td style="text-align:left">UAT 진입 및 섀도 비교 완료</td><td style="text-align:left">2026-12-25</td><td style="text-align:left">UAT 시나리오(<code>TS-05-01</code>), 섀도 비교 리포트</td></tr><tr><td style="text-align:left"><code>M7</code></td><td style="text-align:left">UAT 최종 승인 및 교육 완료</td><td style="text-align:left">2027-01-08</td><td style="text-align:left">UAT 결과 확인서(<code>TS-05-02</code>), 사용자/운영 매뉴얼(<code>OP-01~02</code>)</td></tr><tr><td style="text-align:left"><code>M8</code></td><td style="text-align:left">운영 전환 및 프로젝트 종료</td><td style="text-align:left">2027-01-15</td><td style="text-align:left">운영 전환 보고서(<code>DP-04-01</code>), 완료보고서(<code>PM-06-01</code>), 인계 확인서(<code>PM-06-02</code>)</td></tr></tbody></table></div>
+<hr />
+<h2>4. 착수 시점 선행 구축 성과 및 주요 협의 사항</h2>
+<h3>4.1 선행 구축 현황 (8단계 중 7단계 완료)</h3>
+<p>착수 보고 시점(2026-11-24) 기준, 기존 시스템 분석 및 핵심 아키텍처 선행 구축을 통해 <strong>전체 8단계 중 0~7단계 구현을 완료</strong>하였으며 주요 지표는 다음과 같다.</p>
+<ul><li><strong>화면 및 모듈</strong>: Vue 3 화면 23종(기존 14 + 신규 9) · 공용 UI 24종 · API 211개 · DB 36테이블 구현 완료(미완성 플레이스홀더 0건).</li><li><strong>성능 실측(52,000건 적재)</strong>: 목록 1페이지 <code>0.07ms</code>, 깊은 페이지(37,000번째) <code>2.45ms</code>, 한글 부분검색 <code>1.57ms</code>, 폴더 이름변경(하위 38,000건) <code>0.89ms</code>, 초기 번들 <code>43KB gzip</code>.</li><li><strong>품질 자동화</strong>: Vitest 단위 테스트 29개 스위트(254건) 및 업무 흐름 E2E 검증 6종(144건) 구축 완료, GitHub Actions 자동 검증·빌드·롤백 배포 파이프라인 구축 완료.</li></ul>
+<h3>4.2 착수 협의 요청 6건 (Kick-off 의사결정 안건)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">번호</th><th style="text-align:left">안건</th><th style="text-align:left">수행사 권고안</th><th style="text-align:left">확정 목표일</th></tr></thead><tbody><tr><td style="text-align:left">1</td><td style="text-align:left">운영 환경 (사내 Linux vs AWS)</td><td style="text-align:left">1차 사내 Linux 서버 전환 후 안정화 뒤 AWS 이관 별도 검토(AWS 예상 월 66만 원)</td><td style="text-align:left">2026-11-24</td></tr><tr><td style="text-align:left">2</td><td style="text-align:left">DB 구성 (사내 PG16 vs RDS)</td><td style="text-align:left">1번 결정 연계, 사내 전환 시 PostgreSQL 16 유지 + pgBackRest/restic 이중 백업</td><td style="text-align:left">2026-12-04</td></tr><tr><td style="text-align:left">3</td><td style="text-align:left">도면 유출 방지 범위</td><td style="text-align:left">1차 우선 적용: 열람·다운로드 감사 이력 + 다운로드 상한 + IP 경계 통제</td><td style="text-align:left">2026-12-04</td></tr><tr><td style="text-align:left">4</td><td style="text-align:left">기존 데이터 제공 창구·시점</td><td style="text-align:left">11월 말 1차 DB 스냅샷 및 파일 원본(6.5GB) 수령, 본 이행은 업무 외 시간 수행</td><td style="text-align:left">2026-11-27</td></tr><tr><td style="text-align:left">5</td><td style="text-align:left">검증 참여 (CM 인원·기간)</td><td style="text-align:left">담당 CM 1~2명 참여, 섀도 비교 2주간 주 2회 각 1시간 검수</td><td style="text-align:left">2026-12-04</td></tr><tr><td style="text-align:left">6</td><td style="text-align:left">최종 인수 기준 합의</td><td style="text-align:left">기능 체크리스트 전수 + 성능 p95 목표 + SHA-256 100% 일치 + 업무 흐름 1회전</td><td style="text-align:left">2026-12-04</td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>PM-01-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

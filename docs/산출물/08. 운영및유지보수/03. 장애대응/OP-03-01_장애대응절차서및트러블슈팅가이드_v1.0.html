@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OP-03-01 장애 대응 절차서 및 트러블슈팅 가이드 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">08. 운영및유지보수 표준 산출물</div>
+      </div>
+      <div class="doc-id">OP-03-01 · v1.0</div>
+    </div>
+    <h1>장애 대응 절차서 및 트러블슈팅 가이드</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>OP-03-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>08. 운영및유지보수 &gt; 03. 장애대응</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 장애 등급 분류 및 대응 SLA</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">등급</th><th style="text-align:left">정의 및 예시</th><th style="text-align:right">초동 대응</th><th style="text-align:right">복구 목표(RTO)</th><th style="text-align:left">보고·에스컬레이션</th></tr></thead><tbody><tr><td style="text-align:left"><strong>P1 (긴급)</strong></td><td style="text-align:left">전 서비스 접속 불가, DB 다운, 로그인 전면 장애, 데이터 유실 위험</td><td style="text-align:right">15분 이내</td><td style="text-align:right">1시간 (롤백 5분)</td><td style="text-align:left">발주 PM·현업 CM·IT보안 즉시 통보</td></tr><tr><td style="text-align:left"><strong>P2 (높음)</strong></td><td style="text-align:left">반입·검수·반출·PDF 열람 불가, 워커 큐 30분 이상 전면 적체</td><td style="text-align:right">30분 이내</td><td style="text-align:right">4시간</td><td style="text-align:left">발주 PM·현업 CM 통보</td></tr><tr><td style="text-align:left"><strong>P3 (보통)</strong></td><td style="text-align:left">특정 화면 UI 오류, 개별 DWG 변환 실패, 엑셀 출력 지연</td><td style="text-align:right">2시간 이내</td><td style="text-align:right">1영업일</td><td style="text-align:left">현업 CM 공유</td></tr><tr><td style="text-align:left"><strong>P4 (낮음)</strong></td><td style="text-align:left">문구 오류, 단순 사용 문의, 비긴급 개선 요청</td><td style="text-align:right">4시간 이내</td><td style="text-align:right">정기 패치</td><td style="text-align:left">유지보수 대장 등록</td></tr></tbody></table></div>
+<hr />
+<h2>2. 표준 장애 대응 5단계 프로세스</h2>
+<div class="diagram-box"><div class="diagram-label">DIAGRAM / FLOW</div><pre><code>[1. 인지·접수] ──► [2. 초동 진단·격리] ──► [3. 긴급 복구 / 롤백] ──► [4. 정상화 검증] ──► [5. 사후 분석(RCA)·대장 기록]
+ (헬스/사용자)      (ps/logs/health)       (restart / TAG 롤백)       (스모크 점검)       (OP-03-02 등록·회귀테스트)</code></pre></div>
+<hr />
+<h2>3. 유형별 트러블슈팅 런북 (8대 시나리오)</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:right">번호</th><th style="text-align:left">장애 증상</th><th style="text-align:left">진단 명령 / 확인 포인트</th><th style="text-align:left">긴급 조치 및 영구 해결</th></tr></thead><tbody><tr><td style="text-align:right"><strong>1</strong></td><td style="text-align:left"><strong>웹 접속 시 502 Bad Gateway / 점검 페이지 노출</strong></td><td style="text-align:left"><code>docker compose ps</code>, <code>curl http://127.0.0.1:5570/api/health</code>, <code>docker compose logs --tail=100 api</code></td><td style="text-align:left"><code>api</code> 컨테이너 비정상 시 <code>docker compose restart api</code>. 최근 배포 직후면 GitHub Actions <code>workflow_dispatch</code>로 직전 <code>TAG</code> 3분 롤백</td></tr><tr><td style="text-align:right"><strong>2</strong></td><td style="text-align:left"><strong>사내 PC에서 403 Forbidden 차단</strong></td><td style="text-align:left">호스트 <code>/var/log/nginx/error.log</code>, <code>/etc/nginx/tdms-allow.conf</code>, <code>TRUST_PROXY=2</code></td><td style="text-align:left">신규 사내 IP 대역을 <code>tdms-allow.conf</code>에 추가 후 <code>sudo nginx -t &amp;&amp; sudo systemctl reload nginx</code></td></tr><tr><td style="text-align:right"><strong>3</strong></td><td style="text-align:left"><strong>권한 변경이 사용자 화면에 반영 안 됨</strong></td><td style="text-align:left"><code>docker compose logs api</code> (<code>cache</code>/<code>LISTEN</code> 재연결 로그 확인)</td><td style="text-align:left">자동 재연결(7초) 여부 확인, 미복구 시 <code>docker compose restart api</code></td></tr><tr><td style="text-align:right"><strong>4</strong></td><td style="text-align:left"><strong>DWG/오피스 미리보기 변환 실패 또는 지연</strong></td><td style="text-align:left"><code>deploy/진단-미리보기.sh</code>, <code>docker compose logs worker</code>, <code>preview_renditions</code> 상태</td><td style="text-align:left">타임아웃(180초) 초과 대용량 도면 여부 확인, <code>worker</code> 재기동 또는 <code>--scale worker=2</code> 증설</td></tr><tr><td style="text-align:right"><strong>5</strong></td><td style="text-align:left">**비동기 Zip 반출·엑셀·백업 작업이 <code>queued</code>에 멈춤**</td><td style="text-align:left"><code>SELECT id, kind, state, heartbeat_at FROM jobs WHERE state IN (&#x27;queued&#x27;,&#x27;running&#x27;)</code></td><td style="text-align:left"><code>worker</code> 컨테이너 상태 확인 및 재기동(5분 무응답 좀비는 자동 회수됨)</td></tr><tr><td style="text-align:right"><strong>6</strong></td><td style="text-align:left"><strong>파일 다운로드 시 404 또는 0바이트</strong></td><td style="text-align:left"><code>/srv/tdms/blobs</code> 마운트 및 권한(<code>web:ro</code>, <code>api:rw</code>), <code>blobs</code> 테이블 해시 존재 여부</td><td style="text-align:left">스토리지 마운트 확인, 손실 시 <code>restic</code> 백업에서 해당 SHA-256 파일 단건 복원</td></tr><tr><td style="text-align:right"><strong>7</strong></td><td style="text-align:left"><strong>사용자 로그인 5회 실패 잠금(423) / OTP 분실</strong></td><td style="text-align:left"><code>audit_log</code> 로그인 실패 사유 확인</td><td style="text-align:left">15분 자동 해제 대기 또는 관리자 <code>[OTP 초기화]</code> / <code>node db/tools/reset-totp.mjs &lt;id&gt;</code> 실행</td></tr><tr><td style="text-align:right"><strong>8</strong></td><td style="text-align:left"><strong>디스크 용량 90% 초과로 업로드·백업 실패</strong></td><td style="text-align:left"><code>df -h /srv/tdms</code>, <code>du -sh /srv/tdms/{tmp,backup,blobs}</code></td><td style="text-align:left"><code>/srv/tdms/tmp</code> 만료 임시파일 삭제, 불필요 구 백업 파일 UI에서 삭제(<code>FILE_DELETED</code>), <code>docker image prune</code></td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>OP-03-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

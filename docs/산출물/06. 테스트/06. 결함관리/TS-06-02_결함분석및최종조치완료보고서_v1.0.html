@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TS-06-02 결함 분석 및 최종 조치 완료 보고서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">06. 테스트 표준 산출물</div>
+      </div>
+      <div class="doc-id">TS-06-02 · v1.0</div>
+    </div>
+    <h1>결함 분석 및 최종 조치 완료 보고서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>TS-06-02</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>집계 기준일</strong></td><td style="text-align:left">2026-12-02</td></tr><tr><td style="text-align:left"><strong>최종 조치율</strong></td><td style="text-align:left"><strong>총 16건 중 16건 완료 (100.0%) · 잔여 미결 0건</strong></td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>06. 테스트 &gt; 06. 결함관리</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 심각도별 및 영역별 결함 분포 분석</h2>
+<h3>1.1 심각도별 현황</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">심각도</th><th style="text-align:right">등록 건수</th><th style="text-align:right">조치 완료</th><th style="text-align:right">미결</th><th style="text-align:right">조치율</th><th style="text-align:left">주요 사례</th></tr></thead><tbody><tr><td style="text-align:left"><strong>치명 (Critical)</strong></td><td style="text-align:right">1</td><td style="text-align:right">1</td><td style="text-align:right">0</td><td style="text-align:right">100%</td><td style="text-align:left">스트림 0바이트 업로드 (<code>DEF-004</code>)</td></tr><tr><td style="text-align:left"><strong>높음 (High)</strong></td><td style="text-align:right">8</td><td style="text-align:right">8</td><td style="text-align:right">0</td><td style="text-align:right">100%</td><td style="text-align:left">인덱스 51ms(<code>DEF-001</code>), Isometric <code>BoolParam</code>(<code>DEF-002</code>), <code>LISTEN</code> 단절(<code>DEF-011</code>), 대기함 격리(<code>DEF-014</code>) 등</td></tr><tr><td style="text-align:left"><strong>중간 (Medium)</strong></td><td style="text-align:right">4</td><td style="text-align:right">4</td><td style="text-align:right">0</td><td style="text-align:right">100%</td><td style="text-align:left">비번 미루기 세션(<code>DEF-003</code>), 업체명 컬럼(<code>DEF-005</code>), 번들 34.8KB(<code>DEF-009</code>), MDB 정렬(<code>DEF-013</code>)</td></tr><tr><td style="text-align:left"><strong>낮음 (Low)</strong></td><td style="text-align:right">3</td><td style="text-align:right">3</td><td style="text-align:right">0</td><td style="text-align:right">100%</td><td style="text-align:left">날짜/모바일 UI(<code>DEF-012</code>), 로그아웃 팝업(<code>DEF-015</code>), 다크모드/슬롯(<code>DEF-016</code>)</td></tr><tr><td style="text-align:left"><strong>합계</strong></td><td style="text-align:right"><strong>16</strong></td><td style="text-align:right"><strong>16</strong></td><td style="text-align:right"><strong>0</strong></td><td style="text-align:right"><strong>100%</strong></td><td style="text-align:left"><strong>Critical/High 미결 0건 달성</strong></td></tr></tbody></table></div>
+<h3>1.2 발견 단계별 분포</h3>
+<ul><li><strong>통합·성능 실측 단계</strong>: 11건(68.8%) — 52,000건 실데이터 적재 및 E2E 흐름 검증(<code>db/tools/*-flow-check.mjs</code>)을 조기 도입하여 운영 장애로 번질 수 있던 치명/높음 결함 9건 전량을 전환 전에 적발.</li><li><strong>UI·사용성 고도화 단계</strong>: 5건(31.2%) — 현업 시연 및 다크모드·모바일·권한 고도화 과정에서 발견 후 당일 수정.</li></ul>
+<hr />
+<h2>2. 재발 방지 체계 (결함 → 영구 규약·자동 테스트 전환)</h2>
+<p>모든 주요 결함은 단순 패치에 그치지 않고 **코딩 표준(<code>DV-01-01</code>)과 자동 회귀 테스트(Vitest)**로 영구 고정하였다.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">결함 유형</th><th style="text-align:left">영구 재발 방지 조치</th><th style="text-align:left">검증 위치</th></tr></thead><tbody><tr><td style="text-align:left">스트림 청크 유실 (<code>DEF-004</code>)</td><td style="text-align:left">업로드 스트림에 곁다리 <code>data</code> 리스너 금지 규약 + 0바이트 거부 테스트</td><td style="text-align:left"><code>core/blob.ts</code>, <code>zip.test.ts</code></td></tr><tr><td style="text-align:left">쿼리 불리언 오파싱 (<code>DEF-002</code>)</td><td style="text-align:left"><code>z.coerce.boolean()</code> 전면 금지, <code>BoolParam</code> 전용 파서 강제</td><td style="text-align:left"><code>contracts.test.ts</code> (4건)</td></tr><tr><td style="text-align:left">번들 비대화 (<code>DEF-009</code>)</td><td style="text-align:left"><code>web</code>에서 <code>@tdms/contracts</code>는 <code>import type</code>만 허용 규약 제정</td><td style="text-align:left">Vite build + 리뷰</td></tr><tr><td style="text-align:left">SQL 매개변수 추론 (<code>DEF-010</code>)</td><td style="text-align:left"><code>SELECT</code>/<code>unnest</code> 매개변수 명시적 캐스트(<code>$1::bigint</code>) 필수화</td><td style="text-align:left"><code>DV-01-01</code>, <code>mdb-flow-check</code></td></tr><tr><td style="text-align:left">1페이지 인덱스 누락 (<code>DEF-001</code>)</td><td style="text-align:left">목록 쿼리 인덱스는 커서 없는 1페이지 기준 <code>EXPLAIN ANALYZE</code> 필수</td><td style="text-align:left"><code>0008_browse_index_fix.sql</code></td></tr><tr><td style="text-align:left">사용자 세션/캐시 격리 (<code>DEF-014</code>, <code>DEF-015</code>)</td><td style="text-align:left">로그아웃·사용자 전환 시 캐시 초기화 + 회귀 단위 테스트 고정</td><td style="text-align:left"><code>cartUserIsolation.test.ts</code>, <code>logout.test.ts</code></td></tr></tbody></table></div>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>TS-06-02 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

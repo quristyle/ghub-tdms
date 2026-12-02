@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OP-02-01 일반 사용자 매뉴얼 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">08. 운영및유지보수 표준 산출물</div>
+      </div>
+      <div class="doc-id">OP-02-01 · v1.0</div>
+    </div>
+    <h1>일반 사용자 매뉴얼</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>OP-02-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>대상 독자</strong></td><td style="text-align:left">G.Hub 사업장 사내 조회 사용자 (<code>조회전용</code> 그룹 및 일반 임직원)</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>08. 운영및유지보수 &gt; 02. 사용자매뉴얼</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 시작하기 — 로그인 및 2차 인증(TOTP) 등록</h2>
+<ol><li>사내 PC 또는 모바일 브라우저로 TDMS 주소(<code>https://tdms.jsini.co.kr</code>)에 접속한다.</li><li>발급받은 아이디와 초기 비밀번호(<code>ghub</code> + 아이디 또는 관리자가 전달한 임시 비밀번호)를 입력한다.</li><li><strong>최초 2차 인증(Microsoft Authenticator) 등록</strong>:</li></ol>
+<ul><li>스마트폰에서 <strong>Microsoft Authenticator</strong> 앱 실행 → <code>[＋]</code> → <code>[기타 계정]</code> → 화면의 <strong>QR 코드 스캔</strong>.</li><li>앱에 표시되는 6자리 숫자를 입력하면 등록과 로그인이 동시에 완료된다.</li></ul>
+<ol><li><strong>비밀번호 변경</strong>: 최초 로그인 시 비밀번호 변경 화면이 열리며, 새 비밀번호로 변경한 뒤 업무 화면으로 진입한다.</li></ol>
+<ul><li>*(주의: 비밀번호 또는 6자리 코드를 5회 연속 틀리면 15분간 계정이 자동 잠금되며, 휴대폰 분실 시 관리자에게 <code>[OTP 초기화]</code>를 요청한다.)*</li></ul>
+<hr />
+<h2>2. TDB 도면 조회 및 상세 열람</h2>
+<h3>2.1 폴더 탐색 및 검색 (<code>/</code>)</h3>
+<ul><li><strong>좌측 EPC 폴더 트리</strong>: 폴더를 클릭하면 해당 폴더(또는 <code>하위폴더 전체보기</code> 체크 시 하위 전체) 도면이 즉시 표시된다.</li><li><strong>Isometric 토글</strong>: 전체 도면의 약 63%를 차지하는 Isometric 도면은 기본 숨김 상태이며, 필요 시 상단 토글을 켜서 함께 검색할 수 있다.</li><li><strong>최근 수정 확인</strong>: 최종수정일 색 강조(30일 이내 진하게 / 31~90일 옅게) 및 상단 공통 <code>최근수정본</code>·<code>반출</code> 버튼으로 최근 변경 도면을 한눈에 확인할 수 있다.</li><li><strong>표(그리드) 편의 기능</strong>: 컬럼 헤더 클릭 시 <strong>오름차순 → 내림차순 → 초기화</strong> 3단계 정렬이 동작하며, 열 경계를 드래그해 조절한 너비는 브라우저에 자동 기억된다(더블클릭 시 원복).</li></ul>
+<h3>2.2 도면 상세 4탭 및 PDF 마크업 뷰어 (<code>/detail/:id</code>)</h3>
+<ul><li><strong>4개 탭</strong>: <code>자료내용</code>(메타데이터·원본/PDF 다운로드) · <code>미리보기</code>(PDF.js 웹 뷰어) · <code>Revision 이력</code> · <code>반출 이력</code>.</li><li>**PDF.js 마크업 도구 (<code>dms-*.js</code> 17종)<strong>: 회전, 도형, 선, 텍스트, 스탬프, 선택/손 도구를 사용해 도면 위에 개인 메모를 작성하고 </strong>즐겨찾기**로 저장할 수 있다(원본 도면에는 영향 없음).</li><li><strong>모바일 전체화면</strong>: 스마트폰·태블릿에서 미리보기 <code>[전체화면]</code> 버튼을 누르면 확대/축소 및 뒤로가기 닫기를 편리하게 사용할 수 있다.</li><li><strong>DWG 원본 미리보기</strong>: PDF가 없는 DWG 파일도 미리보기를 누르면 서버가 자동으로 PDF 변환을 수행한 뒤 표시한다.</li></ul>
+<hr />
+<h2>3. 반출대기함 구성 및 반출자료 다운로드</h2>
+<ol><li>TDB 조회 목록에서 원하는 도면을 체크해 <code>[선택 반출]</code> 또는 폴더 단위 <code>[폴더 반출]</code>을 클릭한다.</li><li>상단 <code>[반출대기함]</code> 모달에서 <strong>개인 하위 폴더</strong>를 만들고 도면을 드래그앤드롭으로 정리할 수 있다(내 대기함은 다른 사용자와 완전히 격리됨).</li><li><code>[반출 실행]</code>에서 목적(<code>참조용</code> 또는 <code>기타</code> — <code>수정용</code>은 CM 권한자 전용)을 선택하고 제출하면 비동기 Zip 압축이 시작된다.</li><li>좌측/상단 메뉴 **<code>반출자료 다운로드(/export-downloads)</code>**에서 압축 진행률을 실시간으로 확인하고 완료된 Zip을 내려받는다.</li></ol>
+<hr />
+<h2>4. MDB 설비 데이터북 조회 및 마이페이지</h2>
+<ul><li>**MDB 조회 (<code>/mdb</code>)<strong>: 같은 폴더·같은 이름의 원본과 PDF 사본이 1건으로 묶여 표시된다. 자료명·폴더명·</strong>Tag No 자동완성**과 설비유형/자료유형/공사 필터로 검색하고, 여러 건은 다운대기함으로 Zip 다운로드한다.</li><li>**마이페이지 (<code>/mypage</code>)**: 내 프로필 확인, 비밀번호 변경, 내비게이션 레이아웃(상단/사이드바) 및 사이드바 고정 핀 설정, 다크/라이트 테마 전환, 로그아웃을 수행한다.</li></ul>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>OP-02-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

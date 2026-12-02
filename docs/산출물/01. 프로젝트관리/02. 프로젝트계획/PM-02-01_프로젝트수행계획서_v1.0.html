@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PM-02-01 프로젝트 수행계획서 — GHub TDMS</title>
+  <style>
+@page {
+  size: A4;
+  margin: 15mm 13mm 15mm 13mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  color: #1c1c1b;
+  background: #ffffff;
+  margin: 0;
+  padding: 20px 28px;
+}
+@media print {
+  body { padding: 0; font-size: 8.6pt; }
+  .doc-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table th, .diagram-box, .code-box, blockquote, .kpi-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 { page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .diagram-box, .code-box { page-break-inside: avoid; break-inside: avoid; }
+}
+.container { max-width: 1120px; margin: 0 auto; }
+.doc-banner {
+  background: #1B365D;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.doc-banner .proj { font-size: 8.5pt; opacity: 0.88; letter-spacing: 0.3px; }
+.doc-banner .doc-id {
+  font-family: "Noto Sans Mono CJK KR", monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  background: rgba(255,255,255,0.16);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+h1 { font-size: 17.5pt; color: #1B365D; border-bottom: 2.5px solid #1B365D; padding-bottom: 6px; margin: 0 0 14px 0; }
+h2 { font-size: 12.5pt; color: #1B365D; border-left: 4px solid #1B365D; padding-left: 9px; margin: 20px 0 9px 0; }
+h3 { font-size: 10.3pt; color: #2c4a75; margin: 14px 0 6px 0; }
+h4 { font-size: 9.6pt; color: #333; margin: 10px 0 4px 0; }
+p { margin: 5px 0 8px 0; }
+ul, ol { margin: 5px 0 9px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+code {
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 8.2pt;
+  background: #f2f4f7;
+  color: #16325c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+blockquote {
+  margin: 9px 0;
+  padding: 8px 13px;
+  background: #f4f7fb;
+  border-left: 3.5px solid #1B365D;
+  color: #2b3a4a;
+  font-size: 8.9pt;
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 7px 0 13px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+table th {
+  background: #1B365D;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 7px;
+  border: 1px solid #1B365D;
+  text-align: left;
+}
+table td {
+  padding: 5px 7px;
+  border: 1px solid #d4dae3;
+  vertical-align: top;
+  word-break: break-word;
+}
+table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.data-table.dense { font-size: 7.4pt; }
+table.data-table.dense th, table.data-table.dense td { padding: 3.5px 5px; }
+table.meta-table { margin-bottom: 14px; }
+table.meta-table th { display: none; }
+table.meta-table td:first-child { width: 175px; background: #eef2f7; font-weight: 600; color: #1B365D; }
+.code-box, .diagram-box {
+  background: #f8f9fb;
+  border: 1px solid #d4dae3;
+  border-radius: 5px;
+  margin: 9px 0 13px 0;
+  overflow: hidden;
+}
+.code-lang, .diagram-label {
+  background: #e6ecf5;
+  color: #1B365D;
+  font-size: 7.9pt;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom: 1px solid #d4dae3;
+}
+pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  font-family: "Noto Sans Mono CJK KR", "D2Coding", monospace;
+  font-size: 7.6pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; padding: 0; color: #1f2937; font-size: inherit; }
+.footer-note {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #d4dae3;
+  font-size: 7.9pt;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-banner">
+      <div>
+        <div class="proj">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</div>
+        <div style="font-size:11pt;font-weight:700;margin-top:2px;">01. 프로젝트관리 표준 산출물</div>
+      </div>
+      <div class="doc-id">PM-02-01 · v1.0</div>
+    </div>
+    <h1>프로젝트 수행계획서</h1>
+<div class="table-wrap"><table class="meta-table"><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">내용</th></tr></thead><tbody><tr><td style="text-align:left"><strong>산출물 ID</strong></td><td style="text-align:left"><code>PM-02-01</code></td></tr><tr><td style="text-align:left"><strong>프로젝트명</strong></td><td style="text-align:left">SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축</td></tr><tr><td style="text-align:left"><strong>수행 기간</strong></td><td style="text-align:left">2026-11-17 ~ 2027-01-15 (9주)</td></tr><tr><td style="text-align:left"><strong>문서 버전 / 작성일</strong></td><td style="text-align:left"><code>v1.0</code> / 2026-12-02</td></tr><tr><td style="text-align:left"><strong>참고 기준</strong></td><td style="text-align:left"><code>docs/08-이행계획.md</code>, <code>docs/발표자료/TDMS_Kickoff_20261124.html</code></td></tr><tr><td style="text-align:left"><strong>분류</strong></td><td style="text-align:left"><code>01. 프로젝트관리 &gt; 02. 프로젝트계획</code></td></tr></tbody></table></div>
+<hr />
+<h2>1. 수행 전략 및 방법론</h2>
+<h3>1.1 점진적 수직 슬라이스(Vertical Slice) 구축 전략</h3>
+<p>본 프로젝트는 단순 조회가 아닌 파일 상태 머신·워크플로 엔진(전체 API의 88%)을 재구축하는 사업이므로, 통합 리스크를 최소화하기 위해 <strong>단계마다 완전히 동작하고 자동 검증되는 수직 슬라이스</strong> 방식(0~8단계)을 적용한다.</p>
+<ol><li><strong>계약 우선 개발 (Contract-First)</strong>: <code>@tdms/contracts</code>의 Zod 스키마 1벌을 먼저 확정하여 API 런타임 검증, Fastify 응답 직렬화 컴파일, Vue 프론트엔드 TypeScript 타입을 단일 진실(SSOT)로 동기화한다.</li><li><strong>도메인 규칙의 순수 함수화</strong>: 리비전 자동 채번·반려 글자·중복반출 분기·병합 승인 규칙(<code>D-14</code>)을 DB·파일시스템과 분리된 순수 함수(<code>packages/contracts/src/revision.ts</code>)로 구현해 단위 테스트 28건으로 고정한다.</li><li><strong>실데이터 규모 조기 검증</strong>: 소량 샘플에서 드러나지 않는 인덱스·정렬·번들 결함을 방지하기 위해 <strong>실데이터 5배 규모(52,000건)</strong>로 단계마다 실측한다.</li><li><strong>3중 동등성 검증</strong>: ① 기존 OpenAPI 스냅샷 대조 ② 화면 요소 체크리스트 ③ 2주 섀도(Shadow) 비교 운영을 통해 기능 누락 0%를 증명한다.</li></ol>
+<h3>1.2 기술 아키텍처 수행 기준</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">계층</th><th style="text-align:left">채택 기술</th><th style="text-align:left">선정 사유</th></tr></thead><tbody><tr><td style="text-align:left"><strong>OS / 런타임</strong></td><td style="text-align:left">Ubuntu 24.04 LTS / Node 22 / Python 3.12</td><td style="text-align:left">장기 지원(LTS), Windows 종속 코드(<code>taskkill</code>, VBS) 완전 제거</td></tr><tr><td style="text-align:left"><strong>DB</strong></td><td style="text-align:left">PostgreSQL 16 (<code>ltree</code>, <code>pg_trgm</code>, <code>pgcrypto</code>)</td><td style="text-align:left">폴더 트리·한글 부분일치·암호화·작업 큐를 단일 DB로 통합(미들웨어 0개)</td></tr><tr><td style="text-align:left"><strong>백엔드</strong></td><td style="text-align:left">TypeScript 5.9 + Fastify 5 + Zod 4</td><td style="text-align:left">선언형 권한·감사 기동 검증, 고속 직렬화, 스트림 파이프라인</td></tr><tr><td style="text-align:left"><strong>프론트엔드</strong></td><td style="text-align:left">Vue 3.5 + Vite 7 + TanStack Query/Virtual</td><td style="text-align:left">외부 UI 키트 없이 경량(초기 43KB gzip), 1만 행 가상 스크롤, <code>dms-*.js</code> 17종 무손실 이식</td></tr><tr><td style="text-align:left"><strong>변환 워커</strong></td><td style="text-align:left">Python 3.12 (<code>psycopg</code>, <code>ezdxf</code>, <code>PyMuPDF</code>, <code>openpyxl</code>, LibreDWG/LibreOffice)</td><td style="text-align:left">DWG/오피스 PDF 변환, 대용량 Zip/엑셀/백업 비동기 격리</td></tr><tr><td style="text-align:left"><strong>배포·전송</strong></td><td style="text-align:left">Docker Compose + Nginx (<code>X-Accel-Redirect</code>) + GitHub Actions</td><td style="text-align:left">커널 제로-카피 파일 직송, 푸시→검증→빌드→배포→자동 롤백</td></tr></tbody></table></div>
+<hr />
+<h2>2. 단계별 수행 계획 (9단계 / 9주)</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">단계</th><th style="text-align:left">명칭</th><th style="text-align:left">기간</th><th style="text-align:left">핵심 수행 내용</th><th style="text-align:left">완료 기준 (Exit Criteria)</th></tr></thead><tbody><tr><td style="text-align:left"><strong>0</strong></td><td style="text-align:left">기준선</td><td style="text-align:left">선행 ~ W1</td><td style="text-align:left">현행 소스·DB·요건서 전수 분석, 기능 인벤토리(201 API·14화면·36권한) 확정</td><td style="text-align:left"><code>RQ-01~06</code> 및 기준선 승인</td></tr><tr><td style="text-align:left"><strong>1</strong></td><td style="text-align:left">데이터</td><td style="text-align:left">선행 ~ W2</td><td style="text-align:left">36개 테이블 스키마·31개 마이그레이션(<code>0001~0032</code>)·인덱스·트리거·시드 구축</td><td style="text-align:left">52,000건 전 쿼리 &lt; 10ms</td></tr><tr><td style="text-align:left"><strong>2</strong></td><td style="text-align:left">골격</td><td style="text-align:left">선행 ~ W2</td><td style="text-align:left">모노레포(<code>contracts</code>/<code>api</code>/<code>web</code>/<code>worker</code>), 인증·TOTP·36리프+메뉴 CRUD 권한·감사·캐시</td><td style="text-align:left">기동 시 권한/감사 검증 통과</td></tr><tr><td style="text-align:left"><strong>3</strong></td><td style="text-align:left">조회</td><td style="text-align:left">선행 ~ W2</td><td style="text-align:left">TDB 조회·상세 4탭, Blob 저장·직송, 작업 큐+SSE, PDF.js + <code>dms-*.js</code> 17종 이식</td><td style="text-align:left"><code>queue-smoke</code> 6종, PDF 마크업 왕복</td></tr><tr><td style="text-align:left"><strong>4</strong></td><td style="text-align:left">워크플로</td><td style="text-align:left">선행 ~ W3</td><td style="text-align:left">TDB 반입·검수(11종 진단·분기·병합), TDB 관리(폴더/자료/짝폴더/보관함 2종)</td><td style="text-align:left"><code>import-flow</code> 27건, <code>editor-flow</code> 24건</td></tr><tr><td style="text-align:left"><strong>5</strong></td><td style="text-align:left">반출</td><td style="text-align:left">선행 ~ W3</td><td style="text-align:left">사용자별 계층 반출대기함, 비동기 Zip, 반출자료 다운로드, 반출이력·미입고·수동반납</td><td style="text-align:left"><code>distribution-flow</code> 26건 통과</td></tr><tr><td style="text-align:left"><strong>6</strong></td><td style="text-align:left">MDB</td><td style="text-align:left">선행 ~ W3</td><td style="text-align:left">MDB 조회(원본+사본 통합)·상세·관리·3종 기준목록·Tag 변경 이력(적용/원복)</td><td style="text-align:left"><code>mdb-flow</code> 34건 멱등 통과</td></tr><tr><td style="text-align:left"><strong>7</strong></td><td style="text-align:left">운영·확장</td><td style="text-align:left">선행 ~ W4</td><td style="text-align:left">시스템 로그, 사용자·권한·메뉴·스탬프·공사/업체·백업·마이페이지·도움말</td><td style="text-align:left"><code>admin-flow</code> 27건, 전 화면 23종 완료</td></tr><tr><td style="text-align:left"><strong>8</strong></td><td style="text-align:left">이행·전환</td><td style="text-align:left">W4 ~ W9</td><td style="text-align:left">기존 DB/파일 ETL 리허설(12/11), 성능·보안 점검(12/18), 섀도 2주, UAT(01/08), 전환(01/15)</td><td style="text-align:left">SHA-256 100%, UAT 승인, 인계 완료</td></tr></tbody></table></div>
+<hr />
+<h2>3. 인력 투입 계획</h2>
+<div class="table-wrap"><table class="data-table dense"><thead><tr><th style="text-align:left">역할</th><th style="text-align:right">인원</th><th style="text-align:center">W1</th><th style="text-align:center">W2</th><th style="text-align:center">W3</th><th style="text-align:center">W4</th><th style="text-align:center">W5</th><th style="text-align:center">W6</th><th style="text-align:center">W7</th><th style="text-align:center">W8</th><th style="text-align:center">W9</th><th style="text-align:right">총 M/W</th></tr></thead><tbody><tr><td style="text-align:left">수행 PM</td><td style="text-align:right">1</td><td style="text-align:center">1.0</td><td style="text-align:center">1.0</td><td style="text-align:center">0.8</td><td style="text-align:center">0.8</td><td style="text-align:center">1.0</td><td style="text-align:center">0.8</td><td style="text-align:center">0.8</td><td style="text-align:center">1.0</td><td style="text-align:center">1.0</td><td style="text-align:right">8.2</td></tr><tr><td style="text-align:left">아키텍트 / 백엔드·DB 리드</td><td style="text-align:right">1</td><td style="text-align:center">1.0</td><td style="text-align:center">1.0</td><td style="text-align:center">1.0</td><td style="text-align:center">1.0</td><td style="text-align:center">1.0</td><td style="text-align:center">0.8</td><td style="text-align:center">0.8</td><td style="text-align:center">0.6</td><td style="text-align:center">0.8</td><td style="text-align:right">8.0</td></tr><tr><td style="text-align:left">프론트엔드 / PDF 뷰어 리드</td><td style="text-align:right">1</td><td style="text-align:center">1.0</td><td style="text-align:center">1.0</td><td style="text-align:center">1.0</td><td style="text-align:center">1.0</td><td style="text-align:center">1.0</td><td style="text-align:center">0.8</td><td style="text-align:center">0.8</td><td style="text-align:center">0.8</td><td style="text-align:center">0.5</td><td style="text-align:right">7.9</td></tr><tr><td style="text-align:left">워커·인프라·이관 엔지니어</td><td style="text-align:right">1</td><td style="text-align:center">0.5</td><td style="text-align:center">0.8</td><td style="text-align:center">1.0</td><td style="text-align:center">1.0</td><td style="text-align:center">1.0</td><td style="text-align:center">1.0</td><td style="text-align:center">0.8</td><td style="text-align:center">0.8</td><td style="text-align:center">1.0</td><td style="text-align:right">7.9</td></tr><tr><td style="text-align:left">QA / 형상·산출물 담당</td><td style="text-align:right">1</td><td style="text-align:center">0.5</td><td style="text-align:center">0.8</td><td style="text-align:center">0.8</td><td style="text-align:center">1.0</td><td style="text-align:center">1.0</td><td style="text-align:center">1.0</td><td style="text-align:center">1.0</td><td style="text-align:center">1.0</td><td style="text-align:center">1.0</td><td style="text-align:right">8.1</td></tr><tr><td style="text-align:left"><strong>합계 (주간 공수)</strong></td><td style="text-align:right"><strong>5</strong></td><td style="text-align:center"><strong>4.0</strong></td><td style="text-align:center"><strong>4.6</strong></td><td style="text-align:center"><strong>4.6</strong></td><td style="text-align:center"><strong>4.8</strong></td><td style="text-align:center"><strong>5.0</strong></td><td style="text-align:center"><strong>4.4</strong></td><td style="text-align:center"><strong>4.2</strong></td><td style="text-align:center"><strong>4.2</strong></td><td style="text-align:center"><strong>4.3</strong></td><td style="text-align:right"><strong>40.1</strong></td></tr></tbody></table></div>
+<hr />
+<h2>4. 품질·보안·이관 및 전환 관리 요약</h2>
+<ul><li><strong>품질 게이트</strong>: 모든 <code>main</code> 푸시 시 <code>pnpm -r typecheck</code> → <code>pnpm -r test</code>(254건) → <code>pnpm -r build</code> 자동 실행. 실패 시 이미지 빌드·배포 즉시 차단.</li><li><strong>보안 준수</strong>: 기존 보안 진단 25건(높음 7·중간 13·낮음 5) 전수 해소 + TOTP 2차 인증(<code>AUTH_TOTP=required</code>) + 운영 환경 자동 로그인(<code>quick-login</code>) 비활성화 검증.</li><li><strong>무위험 전환</strong>: 이행 리허설 → 2주 섀도 비교 → 업무 외 시간 본 이행 → 구 시스템 대기 유지(즉시 롤백 가능) → 1주 초기 안정화 집중 지원.</li></ul>
+    <div class="footer-note">
+      <span>SK가스 G.Hub 사업장 기술자료 관리 시스템(TDMS) 재구축 프로젝트</span>
+      <span>PM-02-01 · v1.0 · 작성일 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>
